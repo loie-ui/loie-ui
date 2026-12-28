@@ -65,36 +65,30 @@
     margin-top: 49px;
   }
 }
-@media (max-width: 389px) {
+/* The wordmark and the six controls share one row. Leave room for wider
+   system fonts while keeping the icon, language and menu hit areas intact. */
+@media (max-width: 459px) {
   .site-root .welcome-top {
-    padding-inline: 6px;
+    padding-inline: 7px;
   }
   .site-root .welcome-top .brand {
-    font-size: 19px;
     gap: 3px;
+  }
+  .site-root .welcome-top .brand > span {
+    font-size: 18px;
   }
   .site-root .welcome-top .loie-mark {
     width: 25px;
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .site-root :is(.top, .welcome-top) .brand > span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    white-space: nowrap;
-    overflow: hidden;
+    display: none;
   }
 }
-@media (max-width: 449px) {
+@media (max-width: 479px) {
   .site-root :is(.top, .welcome-top):has(.site-open-actions) .brand > span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    white-space: nowrap;
-    overflow: hidden;
+    display: none;
   }
 }
 @media (max-width: 359px) {

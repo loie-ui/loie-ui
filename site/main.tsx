@@ -186,7 +186,7 @@ function Header({
   )
   return (
     <header className={welcome ? 'welcome-top' : 'top'}>
-      <a className="brand" href="#/welcome" aria-current={welcome ? 'page' : undefined}>
+      <a className="brand" aria-label="Loie UI" href="#/welcome" aria-current={welcome ? 'page' : undefined}>
         <LoieMark />
         <span>
           Loie <i>UI</i>

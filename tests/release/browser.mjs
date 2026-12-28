@@ -25,6 +25,41 @@ await withOfflineSite(async (page, base) => {
   await drawer.waitFor({ state: 'detached' })
   assert.equal(await entry.inputValue(), 'Keep this draft')
   assert.ok((await page.locator('.site-root').getAttribute('data-theme')).startsWith('external--'))
+  // The Linux fallback face can be wider than the local system font. Verify
+  // the last two controls are still usable after applying a palette.
+  const wide = await page.addStyleTag({
+    content:
+      '.welcome-top .brand {font-family: Arial, sans-serif !important; letter-spacing: .06em !important}',
+  })
+  try {
+    for (const width of [320, 360, 375, 390, 410, 459, 460]) {
+      await page.setViewportSize({ width, height: 844 })
+      await page.locator('.welcome-menu').waitFor()
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      const fits = await page.evaluate(async () => {
+        await document.fonts.ready
+        const links = ['.welcome-top .brand', '.welcome-top .repository-link', '.welcome-menu']
+        return (
+          document.documentElement.scrollWidth <= innerWidth &&
+          links.every((selector) => {
+            const control = document.querySelector(selector)
+            const rect = control.getBoundingClientRect()
+            return (
+              rect.width > 0 &&
+              rect.left >= 0 &&
+              rect.right <= innerWidth &&
+              control.contains(
+                document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2),
+              )
+            )
+          })
+        )
+      })
+      assert.ok(fits, 'Palette header clipped or obstructed at ' + width)
+    }
+  } finally {
+    await wide.evaluate((el) => el.remove())
+  }
   for (const [w, h] of [
     [320, 680],
     [390, 844],
