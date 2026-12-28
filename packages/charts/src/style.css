@@ -1,0 +1,78 @@
+.au-chart {
+  position: relative;
+  min-width: 0;
+  min-height: 156px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--au-radius, 8px);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.au-chart[data-preset='cute'] {
+  border-radius: 22px;
+}
+.au-chart[data-preset='minimal'],
+.au-chart[data-preset='ink'] {
+  border-radius: 0;
+}
+.au-chart[data-preset='retro'],
+.au-chart[data-preset='geek'] {
+  border-radius: 4px;
+}
+.au-chart:focus-visible {
+  outline: 3px solid var(--au-focus, currentColor);
+  outline-offset: 2px;
+}
+.au-chart__plot,
+.au-chart__status {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.au-chart[aria-disabled='true'] .au-chart__plot {
+  pointer-events: none;
+}
+.au-chart__status {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow: auto;
+  padding: 1em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.au-chart__readout {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: 6px;
+  max-width: calc(100% - 12px);
+  box-sizing: border-box;
+  max-height: calc(100% - 10px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.35em 0.65em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.au-chart__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  .au-chart:focus-visible {
+    outline-color: Highlight;
+  }
+  .au-chart__readout {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

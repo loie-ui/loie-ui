@@ -1,0 +1,182 @@
+.au-root,
+.au-root [data-size='medium'] {
+  --au-field-h: 42px;
+  --au-field-font: 15px;
+  --au-row-gap: 16px;
+  --au-panel-pad: 22px;
+  --au-density: 1;
+}
+.au-root[data-size='small'],
+.au-root [data-size='small'] {
+  --au-field-h: 34px;
+  --au-field-font: 13px;
+  --au-row-gap: 12px;
+  --au-panel-pad: 16px;
+  --au-density: 0.88;
+}
+.au-root[data-size='large'],
+.au-root [data-size='large'] {
+  --au-field-h: 50px;
+  --au-field-font: 17px;
+  --au-row-gap: 20px;
+  --au-panel-pad: 28px;
+  --au-density: 1.14;
+}
+.au-root {
+  font-size: var(--au-field-font);
+}
+.au-root .au-input:not(.au-multiple):not(.au-multi-source),
+.au-root .au-inline-input {
+  min-height: var(--au-field-h);
+  font-size: var(--au-field-font);
+}
+.au-root .au-inline-input > .au-input {
+  min-height: calc(var(--au-field-h) - 2px);
+}
+.au-root[data-size='small'] .au-input:not(.au-multiple) {
+  padding-block: 5px;
+}
+.au-root .au-form {
+  gap: var(--au-row-gap);
+}
+.au-root .au-dialog-body {
+  padding: var(--au-panel-pad);
+}
+.au-root .au-dialog-head,
+.au-root .au-dialog-actions {
+  padding: var(--au-row-gap) var(--au-panel-pad);
+}
+.au-root .au-table {
+  font-size: calc(var(--au-field-font) - 1px);
+}
+.au-root :is(.au-segmented, .au-tabs, .au-radios, .au-button-group, .au-steps, .au-tag) {
+  gap: calc(6px * var(--au-density));
+}
+.au-root .au-card[data-ornament='false']::before,
+.au-root .au-card[data-ornament='false'] > .au-card-title h3::after {
+  display: none;
+}
+.au-root .au-button:not([data-tone='default']) {
+  --au-primary: color-mix(in srgb, var(--semantic) 89%, var(--au-accent));
+  --au-on-primary: #fff;
+  --au-ink: color-mix(in srgb, var(--semantic) var(--au-tone, 85%), var(--au-text));
+  --au-soft: color-mix(in srgb, var(--semantic) var(--au-wash, 13%), var(--au-surface));
+  --au-line: color-mix(in srgb, var(--semantic) 64%, var(--au-surface));
+}
+.au-root .au-button:not(.au-primary):not([data-tone='default']) {
+  color: var(--au-ink);
+}
+.au-root .au-button.au-soft {
+  background: var(--au-soft);
+  color: var(--au-ink);
+  box-shadow: none;
+}
+.au-root .au-button.au-dashed {
+  border-style: dashed;
+  color: var(--au-ink);
+}
+.au-root .au-button:is(.au-text, .au-link) {
+  border-color: transparent;
+  background: none;
+  color: var(--au-ink);
+  box-shadow: none;
+}
+.au-root .au-button.au-link {
+  padding-inline: 5px;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.au-root .au-button:disabled {
+  opacity: 0.56;
+  filter: saturate(0.55);
+  cursor: not-allowed;
+}
+.au-button.au-primary[data-tone]:not([data-tone='default']) {
+  --fill: var(--au-primary);
+  background-color: var(--fill);
+  color: white;
+}
+.au-button.au-small.au-icon-only {
+  padding-inline: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .au-button.au-text:not(:disabled):hover,
+  .au-button.au-dashed:not(:disabled):hover {
+    background-color: var(--au-soft);
+  }
+  .au-button.au-soft:not(:disabled):hover {
+    border-color: var(--au-ink);
+  }
+}
+@media (pointer: coarse) {
+  .au-root .au-input:not(.au-multiple) {
+    font-size: max(16px, var(--au-field-font));
+    min-height: max(44px, var(--au-field-h));
+  }
+}
+/* Preserve semantic contrast regardless of a theme's original primary ink. */
+@scope (.au-root[data-mode=dark]) to (.au-root) {
+  :scope .au-button[data-tone]:not([data-tone='default']) {
+    --au-ink: color-mix(in srgb, var(--semantic) var(--au-tone, 34%), white);
+    --au-line: color-mix(in srgb, var(--semantic) 54%, white);
+    --au-soft: color-mix(in srgb, var(--semantic) var(--au-wash, 27%), var(--au-surface));
+  }
+}
+.au-root .au-button[data-tone='success'] {
+  --semantic: #08633e;
+}
+.au-root .au-button[data-tone='warning'] {
+  --semantic: #824400;
+}
+.au-root .au-button[data-tone='danger'] {
+  --semantic: #a52135;
+}
+.au-root .au-button[data-tone='info'] {
+  --semantic: #154b96;
+}
+.au-root .au-button.au-primary:not([data-tone='default']) {
+  --fill: var(--au-primary);
+  background-color: var(--au-primary);
+}
+.au-tabs[data-variant='card'] .au-tablist,
+.au-tabs[data-variant='pill'] .au-tablist {
+  gap: 7px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+.au-tabs:not([data-variant='line']) .au-tablist button:before,
+.au-tabs:not([data-variant='line']) .au-tablist button:after {
+  display: none;
+}
+.au-tabs[data-variant='card'] .au-tablist button {
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius) var(--au-radius) 3px 3px;
+}
+.au-tabs[data-variant='pill'] .au-tablist button {
+  border-radius: 999px;
+}
+.au-tabs[data-variant='card'] .au-tablist button[aria-selected='true'] {
+  background: var(--au-soft);
+  color: var(--au-ink);
+  border-color: var(--au-ink);
+}
+.au-tabs[data-variant='pill'] .au-tablist button[aria-selected='true'] {
+  background: var(--au-primary);
+  color: var(--au-on-primary);
+}
+.au-tabs[data-position='left'] {
+  display: grid;
+  grid-template-columns: minmax(90px, auto) 1fr;
+  gap: 18px;
+}
+.au-tabs[data-position='left'] .au-tablist {
+  flex-direction: column;
+  align-items: stretch;
+  border: 0;
+  border-inline-end: 1px solid var(--au-line);
+  margin: 0;
+}
+.au-tabs [role='tabpanel'] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

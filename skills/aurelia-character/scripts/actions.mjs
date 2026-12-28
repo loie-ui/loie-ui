@@ -1,0 +1,91 @@
+// A copied authoring skill cannot import the application, the installed UI
+// or a compiled package. Keep this fixed list in the codec's slot order.
+// tests/character/check.test.ts compares the extension lists with the codec.
+export const repertoireActions = Object.freeze([
+  'typing',
+  'nod',
+  'bow',
+  'heart',
+  'peace',
+  'wink',
+  'think',
+  'write',
+  'read',
+  'point',
+  'send',
+  'applause',
+  'idea',
+  'surprise',
+  'headphones',
+  'stretch',
+  'tea',
+  'yawn',
+  'dance',
+])
+export const carryActions = Object.freeze(['lift', 'tug'])
+export const legacyActions = Object.freeze([
+  'idle',
+  'hello',
+  'guard',
+  'saved',
+  'invalid',
+  'disabled',
+  'equip',
+  'sleep',
+  'peek',
+])
+export const idleActions = Object.freeze([
+  'ribbon',
+  'hair',
+  'tie',
+  'cuffs',
+  'button',
+  'breeze',
+  'skyline',
+  'balance',
+  'sway',
+  'shoes',
+  'daydream',
+  'drowsy',
+  'shiver',
+  'fan',
+  'hands',
+  'listen',
+  'petal',
+  'bird',
+  'painting',
+  'bubbles',
+])
+export const reactionActions = Object.freeze([
+  'password',
+  'error',
+  'warning',
+  'success',
+  'info',
+  'loading',
+  'empty',
+  'copied',
+  'upload',
+  'download',
+])
+export const routineActions = Object.freeze([
+  'routine01',
+  'routine02',
+  'routine03',
+  'routine04',
+  'routine05',
+  'routine06',
+  'routine07',
+  'routine08',
+  'routine09',
+  'routine10',
+])
+export const showActions = Object.freeze(['hearing', 'sidestep', ...routineActions])
+export const motionActions = Object.freeze([
+  ...legacyActions,
+  ...carryActions,
+  ...repertoireActions,
+  ...idleActions,
+  ...reactionActions,
+  ...showActions,
+])

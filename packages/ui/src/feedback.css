@@ -1,0 +1,335 @@
+/* Native dialog preserves locally scoped theme variables in the top layer. */
+html:has(dialog.au-dialog[open]) {
+  overflow: hidden;
+}
+.au-dialog,
+.au-hint,
+.au-bubble,
+.au-notice {
+  box-sizing: border-box;
+  color: var(--au-text);
+  background: var(--au-surface);
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius);
+  box-shadow: 0 10px 36px #0002;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.au-dialog {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 480px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 36px);
+  outline: 1px solid color-mix(in srgb, var(--au-line) 55%, transparent);
+  outline-offset: -5px;
+}
+.au-dialog:not([open]) {
+  display: none;
+}
+.au-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.au-dialog::backdrop {
+  background: #10132180;
+  backdrop-filter: blur(2px);
+}
+.au-dialog-head,
+.au-dialog-actions,
+.au-bubble-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  flex: none;
+}
+.au-dialog-head {
+  border-bottom: 1px solid var(--au-line);
+  background: linear-gradient(110deg, var(--au-soft), transparent);
+}
+.au-dialog-head svg {
+  flex: none;
+}
+.au-dialog-head h2,
+.au-bubble-title strong {
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.au-dialog-head h2 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.au-dialog-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.au-dialog-body {
+  padding: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.au-drawer {
+  position: fixed;
+  border-radius: 0;
+  margin: 0;
+  width: 410px;
+  max-height: 100dvh;
+  height: 100dvh;
+}
+.au-drawer .au-dialog-body {
+  flex: 1;
+}
+.au-drawer[data-placement='right'] {
+  margin-left: auto;
+}
+.au-drawer[data-placement='top'],
+.au-drawer[data-placement='bottom'] {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 80dvh;
+}
+.au-drawer[data-placement='bottom'] {
+  margin-top: auto;
+}
+.au-bubble-anchor {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.au-hint,
+.au-bubble {
+  position: fixed;
+  inset: auto;
+  visibility: hidden;
+  z-index: 1050;
+  max-height: calc(100dvh - 16px);
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 14px 18px;
+  margin: 0;
+  overflow: auto;
+  width: max-content;
+}
+.au-hint {
+  padding: 6px 12px;
+  background: var(--au-text);
+  color: var(--au-bg);
+  font-size: 13px;
+}
+.au-bubble-title {
+  padding: 0 0 6px;
+  gap: 20px;
+}
+.au-bubble .au-dialog-actions {
+  padding: 14px 0 0;
+  gap: 8px;
+}
+.au-toast,
+.au-notification {
+  position: fixed;
+  top: 18px;
+  translate: 0 var(--au-notice-y, 0px);
+  z-index: 1020;
+  width: max-content;
+  max-width: calc(100% - var(--au-notice-left, 0px) - var(--au-notice-right, 0px) - 32px);
+}
+.au-toast {
+  left: var(--au-notice-left, 0px);
+  right: var(--au-notice-right, 0px);
+  margin-inline: auto;
+}
+.au-notification {
+  inset-inline-end: calc(var(--au-notice-right, 0px) + 18px);
+  width: 345px;
+}
+.au-notification:dir(rtl) {
+  inset-inline-end: calc(var(--au-notice-left, 0px) + 18px);
+}
+.au-notice-scope {
+  display: contents;
+}
+/* No room yet. Keep the layout, so its height can still be measured. */
+:is(.au-toast, .au-notification)[data-waiting] {
+  visibility: hidden;
+  animation: none;
+}
+/* The close button stays on screen beside a message taller than the viewport. */
+:is(.au-toast, .au-notification) .au-notice > div {
+  max-height: calc(var(--au-notice-height, 100dvh) - 66px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Undo the browser's own popover box. The notice inside draws the surface. */
+:is(.au-toast, .au-notification)[popover] {
+  bottom: auto;
+  height: auto;
+  margin-block: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.au-notification[popover] {
+  inset-inline-start: auto;
+  margin-inline: 0;
+}
+.au-notice,
+.au-result {
+  --au-signal: var(--au-info);
+}
+.au-notice[data-status='success'],
+.au-result[data-status='success'] {
+  --au-signal: var(--au-success);
+}
+.au-notice[data-status='warning'],
+.au-result[data-status='warning'] {
+  --au-signal: var(--au-mark);
+}
+.au-notice[data-status='error'],
+.au-result[data-status='error'] {
+  --au-signal: var(--au-danger);
+}
+.au-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--au-signal) var(--au-wash, 6%), var(--au-surface));
+  border-color: color-mix(in srgb, var(--au-signal) 50%, var(--au-surface));
+  padding: 14px;
+  box-shadow: none;
+}
+.au-notice > div {
+  flex: 1;
+  min-width: 0;
+}
+.au-notice-desc {
+  font-size: 13px;
+  color: var(--au-muted);
+  margin-top: 4px;
+}
+.au-notice-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: var(--au-surface);
+  color: var(--au-signal);
+  border-radius: 50%;
+  border: 1px solid;
+}
+.au-toast .au-notice,
+.au-notification .au-notice {
+  box-shadow: 0 8px 26px #0002;
+  align-items: center;
+}
+.au-result {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+}
+.au-result h3 {
+  margin: 0;
+  line-height: 1.3;
+  font-size: 22px;
+}
+.au-result-medal {
+  position: relative;
+  display: flex;
+}
+.au-result-medal .au-notice-mark {
+  position: absolute;
+  inset-inline-end: -3px;
+  bottom: 0;
+}
+.au-spin {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 10px;
+}
+.au-spin-ring {
+  display: inline-block;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--au-line);
+  border-top-color: var(--au-primary);
+}
+.au-skeleton {
+  max-width: 100%;
+  display: grid;
+  gap: 10px;
+}
+.au-skeleton span {
+  height: 14px;
+  border-radius: 5px;
+  background: var(--au-line);
+  opacity: 0.48;
+}
+.au-skeleton span:last-child:not(:first-child) {
+  width: 62%;
+}
+.au-loading-overlay {
+  position: relative;
+  min-height: 36px;
+}
+.au-loading-veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  background: color-mix(in srgb, var(--au-surface) 88%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-spin-ring {
+    animation: au-rotate-ring 0.85s linear infinite;
+  }
+  .au-skeleton[data-animated='true'] span {
+    animation: au-fade-line 1.4s ease-in-out infinite alternate;
+  }
+  .au-dialog[open],
+  .au-notification,
+  .au-toast {
+    animation: au-appear 0.16s ease-out both;
+  }
+  .au-notification,
+  .au-toast {
+    transition: top 0.18s ease-out;
+  }
+}
+@keyframes au-appear {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes au-rotate-ring {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes au-fade-line {
+  from {
+    opacity: 0.26;
+  }
+  to {
+    opacity: 0.68;
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@loie-ui/charts",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Optional Apache ECharts components with Loie UI themes for React",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./layered.css": {
+      "types": "./dist/layered.css.d.ts",
+      "default": "./dist/layered.css"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18.2 <20",
+    "react-dom": ">=18.2 <20",
+    "@loie-ui/react": "1.0.0"
+  },
+  "dependencies": {
+    "echarts": "6.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loie-ui/loie-ui.git",
+    "directory": "packages/charts"
+  },
+  "homepage": "https://loie-ui.github.io/loie-ui/",
+  "bugs": {
+    "url": "https://github.com/loie-ui/loie-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

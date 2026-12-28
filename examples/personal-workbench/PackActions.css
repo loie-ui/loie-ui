@@ -1,0 +1,97 @@
+.loie-pack-portrait {
+  min-width: 0;
+  scroll-margin-block: 5rem 0.5rem;
+}
+/* Leave space for the controls and keep a wide gesture inside the
+   workbench lane. Enlarging a portable 128px cell too far softens faces. */
+.loie-pack-portrait:has(+ .loie-pack-actions) .au-companion[data-placement='inline'] {
+  --au-pet-height: 192px;
+}
+.loie-pack-portrait:has(+ .loie-pack-actions) .au-companion[data-variant='classic'] {
+  --au-pet-height: 224px;
+}
+.loie-pack-actions {
+  container-type: inline-size;
+  width: min(100%, 23rem);
+  margin: 10px auto 0;
+}
+.loie-pack-actions .au-button.au-small,
+.loie-pack-actions .au-segmented button {
+  min-width: 0;
+  min-height: 34px;
+  height: auto;
+  padding: 5px 3px;
+  line-height: 1.25;
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.loie-pack-actions .loie-pack-actions-toggle {
+  width: 100%;
+  gap: 6px;
+}
+.loie-pack-actions-toggle span {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.loie-pack-controls {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 5px;
+}
+.loie-pack-actions .au-segmented,
+.loie-pack-moves,
+.loie-pack-transport {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.loie-pack-actions .au-segmented {
+  gap: 2px;
+}
+.loie-pack-moves [aria-current='true'] {
+  box-shadow: inset 0 0 0 1px var(--au-cue);
+}
+.loie-pack-pick {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.loie-pack-controls .loie-pack-pick > * {
+  max-width: 100%;
+}
+.loie-pack-controls > .au-check {
+  justify-self: center;
+  min-height: 34px;
+}
+.loie-pack-controls p {
+  font-size: 12px;
+  line-height: 1.45;
+  min-height: 1.45em;
+  margin: 0;
+  color: var(--au-note, var(--au-text));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@container (width < 180px) {
+  .loie-pack-transport svg {
+    display: none;
+  }
+}
+@container (min-width: 18rem) {
+  .loie-pack-actions .au-segmented {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .loie-pack-moves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (pointer: coarse) {
+  .loie-pack-actions .au-button.au-small,
+  .loie-pack-actions .au-segmented button {
+    min-height: 42px;
+  }
+}

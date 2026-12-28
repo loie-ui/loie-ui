@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["../../packages/ui/src/forms.tsx", "*.test.tsx"]
+}

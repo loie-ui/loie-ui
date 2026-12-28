@@ -1,0 +1,50 @@
+{
+  "name": "@loie-ui/themes",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Extensible illustrated themes and scoped light and dark tokens for Loie UI",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./layered.css": {
+      "types": "./dist/layered.css.d.ts",
+      "default": "./dist/layered.css"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./*.css": {
+      "types": "./dist/*.css.d.ts",
+      "default": "./dist/*.css"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loie-ui/loie-ui.git",
+    "directory": "packages/themes"
+  },
+  "homepage": "https://loie-ui.github.io/loie-ui/",
+  "bugs": {
+    "url": "https://github.com/loie-ui/loie-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

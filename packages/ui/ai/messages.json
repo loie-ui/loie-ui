@@ -1,0 +1,714 @@
+{
+  " The earlier selection was cleared.": [
+    "之前选的也已清空。"
+  ],
+  " and ": [
+    " 和另外 "
+  ],
+  " are over ": [
+    " 都超过 "
+  ],
+  " files were added. Choose again.": [
+    " 个文件都没有选上，请重新选择。"
+  ],
+  " is over ": [
+    " 超过 "
+  ],
+  " more are over ": [
+    " 个文件都超过 "
+  ],
+  " new message": [
+    " 条新消息"
+  ],
+  " new messages": [
+    " 条新消息"
+  ],
+  ", ": [
+    "、"
+  ],
+  ". It was not added. Choose another file.": [
+    "，没有选上，请换一个文件。"
+  ],
+  ". None of the ": [
+    "，这次选的 "
+  ],
+  "Action failed. Try again.": [
+    "操作失败，请重试"
+  ],
+  "Activity": [
+    "处理记录"
+  ],
+  "Add files": [
+    "添加文件"
+  ],
+  "Add selected": [
+    "移入"
+  ],
+  "All": [
+    "全部"
+  ],
+  "Alternative requested": [
+    "已请求新版本"
+  ],
+  "Answered": [
+    "已回答"
+  ],
+  "Approve": [
+    "批准"
+  ],
+  "Approved": [
+    "已批准"
+  ],
+  "Arrow keys move, Escape cancels.": [
+    "方向键移动，Esc 取消拖动。"
+  ],
+  "Assistant": [
+    "助手"
+  ],
+  "Attachments": [
+    "附件"
+  ],
+  "Attribute": [
+    "属性"
+  ],
+  "Attributes": [
+    "属性"
+  ],
+  "Available": [
+    "可选"
+  ],
+  "Avatar": [
+    "头像"
+  ],
+  "Back to top": [
+    "回到顶部"
+  ],
+  "Bookmark": [
+    "收藏"
+  ],
+  "Breadcrumb": [
+    "面包屑"
+  ],
+  "Calendar": [
+    "日历"
+  ],
+  "Cancel": [
+    "取消"
+  ],
+  "Canceled": [
+    "已取消"
+  ],
+  "Cancellation requested": [
+    "已请求取消"
+  ],
+  "Cancelled": [
+    "已取消"
+  ],
+  "Carousel": [
+    "轮播"
+  ],
+  "Chat transcript": [
+    "对话记录"
+  ],
+  "Check your input": [
+    "检查一下输入吧"
+  ],
+  "Choose a response": [
+    "选择回应"
+  ],
+  "Choose again": [
+    "重新选择"
+  ],
+  "Choose an answer": [
+    "请选择一个回答"
+  ],
+  "Choose at least one option": [
+    "请至少选择一项"
+  ],
+  "Choose files": [
+    "选择文件"
+  ],
+  "Choose one to answer": [
+    "点选即可回答"
+  ],
+  "Choose the existing option instead": [
+    "请直接选择已有选项"
+  ],
+  "Claim": [
+    "领取"
+  ],
+  "Claimed": [
+    "已领取"
+  ],
+  "Clear files": [
+    "清空文件"
+  ],
+  "Clear filter": [
+    "清除筛选"
+  ],
+  "Clear filters": [
+    "清空筛选"
+  ],
+  "Clear selection": [
+    "清除选择",
+    "清空选择"
+  ],
+  "Clear sort": [
+    "清除排序"
+  ],
+  "Close": [
+    "关闭"
+  ],
+  "Code": [
+    "代码"
+  ],
+  "Collapse navigation": [
+    "收起导航"
+  ],
+  "Command palette": [
+    "命令面板"
+  ],
+  "Complete": [
+    "已完成",
+    "完成"
+  ],
+  "Confirm a tag first": [
+    "请先确认标签"
+  ],
+  "Confirm selection": [
+    "确认选择"
+  ],
+  "Context tokens": [
+    "上下文用量"
+  ],
+  "Conversations": [
+    "会话列表"
+  ],
+  "Copied": [
+    "已复制"
+  ],
+  "Copy": [
+    "复制"
+  ],
+  "Copy failed": [
+    "复制失败"
+  ],
+  "Countdown": [
+    "倒计时"
+  ],
+  "Ctrl / ⌘ + Enter to send": [
+    "Ctrl / ⌘ + Enter 发送"
+  ],
+  "Data table": [
+    "数据表格"
+  ],
+  "Decision submitted. Waiting for confirmation": [
+    "决定已提交，等待确认"
+  ],
+  "Desk companion": [
+    "桌宠"
+  ],
+  "Details": [
+    "详情"
+  ],
+  "Dialogue": [
+    "对话"
+  ],
+  "Directory": [
+    "目录"
+  ],
+  "Done": [
+    "完成"
+  ],
+  "Drag out, tap, or press Enter or Escape to return": [
+    "直接拖出，或轻点、按回车或 Esc 恢复悬浮"
+  ],
+  "Drag the left half to hold hands or the right half to lift a sleeve.": [
+    "拖左半边牵手，右半边提袖。"
+  ],
+  "Drag to reposition.": [
+    "拖动调整位置。"
+  ],
+  "Drop in a bottom corner to peek.": [
+    "拖到下角趴窗。"
+  ],
+  "Earlier": [
+    "上文"
+  ],
+  "End date": [
+    "结束日期"
+  ],
+  "Enlarge": [
+    "放大"
+  ],
+  "Enter for a new line": [
+    "Enter 换行"
+  ],
+  "Error": [
+    "出错"
+  ],
+  "Expand navigation": [
+    "展开导航"
+  ],
+  "Experience": [
+    "经验"
+  ],
+  "Failed": [
+    "失败"
+  ],
+  "Failed to load history. Try again.": [
+    "历史消息加载失败，请重试"
+  ],
+  "Fill to limit": [
+    "选至上限"
+  ],
+  "Filter": [
+    "筛选"
+  ],
+  "Generating": [
+    "生成中"
+  ],
+  "Generation failed. Try again.": [
+    "生成失败，请重试"
+  ],
+  "Hello there!": [
+    "见到你真好！"
+  ],
+  "Helpful": [
+    "有帮助"
+  ],
+  "Hide password": [
+    "隐藏密码"
+  ],
+  "Image preview": [
+    "图片预览"
+  ],
+  "Image unavailable": [
+    "图片不可用"
+  ],
+  "In progress": [
+    "进行中"
+  ],
+  "Invalid decision. Actions blocked.": [
+    "审批结果无效，已阻止操作"
+  ],
+  "Invalid request ID. Actions blocked.": [
+    "请求编号不匹配，已阻止操作"
+  ],
+  "Inventory": [
+    "背包"
+  ],
+  "Is any of": [
+    "属于"
+  ],
+  "Is not": [
+    "不属于"
+  ],
+  "Jump to latest": [
+    "回到最新消息"
+  ],
+  "Kept on this page only. Not confirmed yet.": [
+    "只保存在本页，还没有得到确认。"
+  ],
+  "Level": [
+    "等级"
+  ],
+  "Limit exceeded": [
+    "超出上限"
+  ],
+  "Load older messages": [
+    "加载更早的消息"
+  ],
+  "Loading": [
+    "加载中"
+  ],
+  "Loading…": [
+    "正在加载…"
+  ],
+  "Locked": [
+    "未解锁"
+  ],
+  "Main navigation": [
+    "主导航"
+  ],
+  "Mention suggestions": [
+    "提及候选"
+  ],
+  "Mentions": [
+    "提及"
+  ],
+  "Menu": [
+    "菜单"
+  ],
+  "Message": [
+    "消息内容"
+  ],
+  "Message versions": [
+    "消息版本"
+  ],
+  "Minimize Spark": [
+    "收起星点"
+  ],
+  "Minimize companion": [
+    "收起桌宠"
+  ],
+  "More options": [
+    "更多选项"
+  ],
+  "New activity": [
+    "有更新"
+  ],
+  "Next month": [
+    "下个月"
+  ],
+  "Next page": [
+    "下一页"
+  ],
+  "Next slide": [
+    "下一张"
+  ],
+  "Next version": [
+    "下一版"
+  ],
+  "No available tabs": [
+    "暂无可用选项卡"
+  ],
+  "No conversations": [
+    "暂无会话"
+  ],
+  "No data": [
+    "暂无数据",
+    "无数据"
+  ],
+  "No matches": [
+    "没有匹配项"
+  ],
+  "No matching commands": [
+    "未找到命令"
+  ],
+  "No matching content": [
+    "没有匹配的内容"
+  ],
+  "No messages yet": [
+    "还没有消息"
+  ],
+  "No portrait": [
+    "暂无立绘"
+  ],
+  "No result yet. Choosing again sends another answer.": [
+    "还没收到结果。重新选择会再提交一次。"
+  ],
+  "No versions yet": [
+    "暂无版本"
+  ],
+  "Not helpful": [
+    "没帮助"
+  ],
+  "OK": [
+    "确定"
+  ],
+  "On this page": [
+    "本页目录"
+  ],
+  "Open navigation": [
+    "打开导航"
+  ],
+  "Open source": [
+    "打开来源"
+  ],
+  "Operator": [
+    "条件"
+  ],
+  "Options": [
+    "选项"
+  ],
+  "Other": [
+    "其他"
+  ],
+  "Other, please specify": [
+    "其他，请输入"
+  ],
+  "Page {page}": [
+    "第 {page} 页"
+  ],
+  "Pagination": [
+    "分页"
+  ],
+  "Parallel group": [
+    "并行组"
+  ],
+  "Party": [
+    "队伍"
+  ],
+  "Peek over edge": [
+    "贴边探头"
+  ],
+  "Pending": [
+    "等待中"
+  ],
+  "Press Enter to add": [
+    "输入后按回车"
+  ],
+  "Previous month": [
+    "上个月"
+  ],
+  "Previous page": [
+    "上一页"
+  ],
+  "Previous screen": [
+    "向上翻一屏"
+  ],
+  "Previous slide": [
+    "上一张"
+  ],
+  "Previous version": [
+    "上一版"
+  ],
+  "Progress": [
+    "进度"
+  ],
+  "Provide a reason for rejection": [
+    "请填写拒绝理由"
+  ],
+  "Queued": [
+    "等待上传"
+  ],
+  "Quick minimize": [
+    "快速收起"
+  ],
+  "Rarity": [
+    "稀有度"
+  ],
+  "Rate response": [
+    "评价回答"
+  ],
+  "Rating": [
+    "评分"
+  ],
+  "Reason (required for rejection)": [
+    "处理理由（拒绝时必填）"
+  ],
+  "Regenerate": [
+    "重新生成"
+  ],
+  "Reject": [
+    "拒绝"
+  ],
+  "Rejected": [
+    "已拒绝"
+  ],
+  "Remove": [
+    "移除"
+  ],
+  "Remove armor": [
+    "解除机甲"
+  ],
+  "Remove attachment": [
+    "移除附件"
+  ],
+  "Remove dependent skills first": [
+    "先取消后续技能"
+  ],
+  "Remove filter": [
+    "移除筛选"
+  ],
+  "Remove selected": [
+    "移出"
+  ],
+  "Remove tag": [
+    "移除标签"
+  ],
+  "Request failed. Try again.": [
+    "请求失败，请重试"
+  ],
+  "Requires": [
+    "前置技能"
+  ],
+  "Resize panels": [
+    "调整分栏"
+  ],
+  "Rest": [
+    "休眠"
+  ],
+  "Resume floating": [
+    "恢复悬浮"
+  ],
+  "Retry": [
+    "重试"
+  ],
+  "Retry requested": [
+    "已请求重试"
+  ],
+  "Rewards": [
+    "阶段奖励"
+  ],
+  "Run timeline": [
+    "运行进度"
+  ],
+  "Running": [
+    "调用中",
+    "运行中"
+  ],
+  "Saved!": [
+    "保存好啦！"
+  ],
+  "Say hello": [
+    "打招呼"
+  ],
+  "Search": [
+    "搜索"
+  ],
+  "Search commands…": [
+    "输入关键词…"
+  ],
+  "Search options": [
+    "搜索选项"
+  ],
+  "Select all": [
+    "全选"
+  ],
+  "Select all filtered rows": [
+    "全选筛选结果"
+  ],
+  "Select an option": [
+    "请选择"
+  ],
+  "Select at least one item": [
+    "请至少选择一项"
+  ],
+  "Select current page": [
+    "全选本页"
+  ],
+  "Select one or more, then confirm": [
+    "可多选，确认后提交"
+  ],
+  "Select row": [
+    "选择行"
+  ],
+  "Selected": [
+    "已选"
+  ],
+  "Send": [
+    "发送"
+  ],
+  "Sending…": [
+    "正在提交…"
+  ],
+  "Shift + Enter for a new line": [
+    "Shift + Enter 换行"
+  ],
+  "Show Spark": [
+    "展开星点"
+  ],
+  "Show companion": [
+    "展开桌宠"
+  ],
+  "Show password": [
+    "显示密码"
+  ],
+  "Skill tree": [
+    "技能树"
+  ],
+  "Skipped": [
+    "已跳过"
+  ],
+  "Sort": [
+    "排序"
+  ],
+  "Spark": [
+    "星点"
+  ],
+  "Start date": [
+    "开始日期"
+  ],
+  "Steps": [
+    "步骤"
+  ],
+  "Still waiting for a result…": [
+    "还在等待结果…"
+  ],
+  "Stop generation": [
+    "停止生成"
+  ],
+  "Submission failed. Try again.": [
+    "提交失败，请重试"
+  ],
+  "Succeeded": [
+    "成功"
+  ],
+  "Success": [
+    "成功"
+  ],
+  "Suggested prompts": [
+    "推荐提问"
+  ],
+  "Suit up": [
+    "变身机甲"
+  ],
+  "Syncing the decision": [
+    "正在同步审批结果"
+  ],
+  "Table actions": [
+    "表格操作"
+  ],
+  "Table pages": [
+    "表格分页"
+  ],
+  "Tabs": [
+    "选项卡"
+  ],
+  "Tags": [
+    "标签"
+  ],
+  "Type @ to mention someone": [
+    "输入 @ 提及成员"
+  ],
+  "Unavailable for now": [
+    "暂时不能用哦"
+  ],
+  "Unlocked": [
+    "已解锁"
+  ],
+  "Upload failed": [
+    "上传失败"
+  ],
+  "Upload queue": [
+    "上传队列"
+  ],
+  "Uploaded": [
+    "已上传"
+  ],
+  "Uploading": [
+    "上传中"
+  ],
+  "Values": [
+    "属性值"
+  ],
+  "Verification code": [
+    "验证码"
+  ],
+  "View": [
+    "视图"
+  ],
+  "Wake up": [
+    "唤醒"
+  ],
+  "Write a message…": [
+    "输入消息…"
+  ],
+  "You": [
+    "我"
+  ],
+  "Your choice was recorded: approve": [
+    "已记录你的选择：批准"
+  ],
+  "Your choice was recorded: reject": [
+    "已记录你的选择：拒绝"
+  ],
+  "Your inventory is empty": [
+    "背包空空如也"
+  ],
+  "{count} records": [
+    "共 {count} 条"
+  ]
+}

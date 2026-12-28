@@ -1,0 +1,106 @@
+.beta-pets {
+  max-width: 1080px;
+  margin: auto;
+}
+.beta-pets h1 {
+  font: 700 clamp(34px, 3.5vw, 52px)/1.2 system-ui;
+  margin-block: 30px 12px;
+}
+.beta-pets p,
+.beta-pets .pet-status {
+  color: var(--au-muted);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.beta-pets .pet-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: clamp(19px, 3.2vw, 44px);
+  align-items: stretch;
+  margin-top: 28px;
+}
+.beta-pets form,
+.beta-player {
+  border: 1px solid var(--au-edge);
+  border-radius: 16px;
+  display: grid;
+  align-content: center;
+  gap: 19px;
+  min-width: 0;
+  min-height: 406px;
+  padding: clamp(16px, 3vw, 38px);
+  background: var(--au-surface);
+}
+.beta-player {
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: center;
+}
+.beta-pets .pet-stage-head,
+.beta-pets .pet-form-actions,
+.beta-pets h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.beta-pets .pet-stage-head {
+  justify-content: space-between;
+  width: 100%;
+}
+.beta-pets h2 {
+  font-size: 22px;
+  margin: 0;
+}
+.beta-pets footer {
+  margin: 30px auto 0;
+  padding-bottom: 2rem;
+}
+.beta-pets footer p {
+  margin-bottom: 14px;
+}
+.beta-pets a {
+  color: var(--au-ink);
+  display: inline-block;
+  margin: 4px 24px 4px 0;
+}
+.beta-pets .pet-status {
+  min-height: 1.6em;
+}
+.beta-pets .pet-status[data-invalid='true'] {
+  color: var(--au-danger);
+}
+@media (max-width: 1360px) {
+  .beta-pets[data-floating='true'] {
+    padding-inline-end: min(190px, 20vw);
+  }
+}
+@media (max-width: 850px) {
+  .beta-pets[data-floating='true'] {
+    padding-inline-end: var(--gutter, 18px);
+    padding-bottom: 0;
+  }
+  /* Reserve a lane next to the help links. The input and both actions must
+     stay on screen together when scrolling to the last line. */
+  .beta-pets[data-floating='true'] footer {
+    margin-top: 22px;
+    min-height: min(298px, calc(54dvh + 80px));
+    padding-inline-end: min(47vw, 185px);
+  }
+  .beta-pets[data-floating='true'] footer a {
+    margin-inline-end: 0;
+    display: block;
+  }
+  @media (max-width: 540px) {
+    .beta-pets[data-floating='true'] footer {
+      min-height: min(260px, calc(38dvh + 80px));
+    }
+  }
+  .beta-pets .beta-player {
+    padding-block: 18px;
+    gap: 8px;
+  }
+  .beta-pets .pet-stage-head {
+    justify-content: center;
+  }
+}

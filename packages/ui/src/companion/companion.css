@@ -1,0 +1,442 @@
+.au-companion {
+  --au-pet-height: 224px;
+  --au-pet-ratio: 0.75;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 10px;
+  padding-top: 36px;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--au-text);
+}
+.au-companion[data-variant='classic'] {
+  --au-pet-height: 304px;
+  --au-pet-ratio: 0.5;
+}
+.au-companion[data-placement='floating'] {
+  --au-pet-height: min(162px, 54dvh);
+  --au-pet-gutter: 16px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: min(150px, 100%);
+  pointer-events: none;
+  /* Clamp using the real rendered size, including the controls. Resizing and
+     collapsing need neither a resize handler nor another layout read. */
+  transform: translate3d(
+    clamp(var(--au-pet-gutter), var(--au-pet-x, 100vw), calc(100vw - 100% - var(--au-pet-gutter))),
+    clamp(8px, var(--au-pet-y, 100dvh), calc(100dvh - 100% - var(--au-pet-gutter))),
+    0
+  );
+}
+.au-companion[data-placement='floating'][data-variant='classic'] {
+  --au-pet-height: min(242px, 54dvh);
+}
+/* Use the complete 3:4 contact sheet while floating. Let ordinary
+   tall portraits keep their original hit area and aspect ratio. */
+.au-companion[data-placement='floating'][data-variant='classic']:not([data-static]) {
+  --au-pet-ratio: 0.75;
+}
+@media (min-width: 541px) {
+  .au-companion[data-placement='floating'][data-variant='classic']:not([data-static]) {
+    --au-pet-height: min(208px, 54dvh);
+  }
+}
+@media (min-width: 541px) {
+  .au-companion[data-placement='floating'][data-variant='classic']:not(
+      [data-collapsed='true'],
+      [data-peek],
+      [data-static]
+    ) {
+    width: min(158px, 100%);
+  }
+}
+.au-companion[data-collapsed='true'] {
+  padding-top: 0;
+  width: max-content;
+  max-width: 100%;
+}
+.au-companion button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.au-companion .au-companion-figure {
+  position: relative;
+  width: min(100%, calc(var(--au-pet-height) * var(--au-pet-ratio)));
+  height: var(--au-pet-height);
+  min-width: 0;
+  border-radius: 20%;
+  overflow: visible;
+}
+.au-companion-body {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.au-companion-grip,
+.au-companion-cord {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+/* Only grips with dedicated artwork get inertia and a contact marker.
+   The thread is normally length zero. It appears at viewport boundaries. */
+.au-companion[data-grip] .au-companion-grip {
+  display: block;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #ffe2a1;
+  box-shadow:
+    0 0 0 1px #5d3817b0,
+    0 0 7px #ffdd80c9,
+    inset 0 0 2px #855a21;
+}
+.au-companion[data-grip] .au-companion-grip::before {
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  content: '';
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  border: 1px solid #765221;
+  background: #fff0ad;
+}
+.au-companion[data-grip] .au-companion-cord {
+  display: block;
+  top: -1px;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(#fff2b9 0 50%, #815a2b 50%);
+}
+.au-companion[data-grip] .au-companion-body,
+.au-companion[data-settling] .au-companion-body {
+  will-change: transform;
+}
+.au-companion[data-dragging] :is(.au-companion-minimize, .au-companion-controls) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.au-companion[data-dragging] .au-companion-controls button {
+  pointer-events: none;
+}
+/* Canvas is a single complete cell. Until its first successful paint, the
+   portrait remains visible and takes the same space under the overlay. */
+.au-companion[data-atlas='true'] .au-companion-portrait,
+.au-companion-atlas {
+  object-position: center bottom;
+}
+.au-companion-atlas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+}
+.au-companion-atlas[data-clip] {
+  opacity: 1;
+}
+.au-companion-atlas[data-clip] ~ :is(.au-companion-portrait, .au-companion-fallback) {
+  opacity: 0;
+}
+.au-companion-performance[data-clip] ~ .au-ca {
+  display: none;
+}
+/* Match the original standing height for wide gestures. Only the paint extends
+   beyond the classic portrait, never the button or the application's scroll area. */
+.au-companion[data-placement='inline']:has(.au-companion-performance) {
+  overflow-x: clip;
+}
+.au-companion[data-placement='inline'] .au-companion-performance {
+  left: calc(50% - var(--au-pet-height) * 0.375);
+  right: auto;
+  width: calc(var(--au-pet-height) * 0.75);
+}
+/* The engine owns frame selection. No CSS deformation of custom artwork. */
+.au-companion:is([data-static='true'], [data-atlas='true'])
+  :is(.au-companion-figure, .au-companion-portrait, .au-companion-atlas) {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+}
+.au-companion-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.au-companion-fallback {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--au-muted);
+  background: var(--au-surface);
+  border: 1px dashed var(--au-line);
+  border-radius: var(--au-radius);
+}
+.au-companion-body > .au-companion-fallback {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+}
+.au-companion:is([data-static='true'], [data-atlas='true'])[data-collapsed='false'] {
+  padding-top: 58px;
+}
+.au-companion:is([data-static='true'], [data-atlas='true']) .au-companion-speech {
+  max-width: min(138px, 36vw);
+  white-space: normal;
+}
+.au-companion:is([data-static='true'], [data-atlas='true']) .au-companion-speech > span {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: 2.7em;
+  overflow: hidden;
+}
+/* Preserve the rest icon if a compact toolbar hides its text and the
+   first button is also the last because there is no armor portrait. */
+.au-companion:is([data-static='true'], [data-atlas='true'], [data-collapsed='true'])
+  .au-companion-controls
+  button:only-child
+  > svg {
+  display: inline-block;
+}
+.au-companion[data-placement='floating'] .au-companion-figure {
+  cursor: grab;
+  touch-action: none;
+}
+.au-companion[data-placement='floating'] .au-companion-figure:active {
+  cursor: grabbing;
+}
+.au-companion-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 3px;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--au-text);
+  background: var(--au-surface);
+  border: 1px solid var(--au-line);
+  border-radius: 22px;
+  box-shadow:
+    0 4px 12px #381d0e12,
+    0 2px 0 var(--au-edge);
+}
+.au-companion-controls button {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 18px;
+}
+.au-companion[data-placement='inline'] .au-companion-controls button {
+  padding-inline: 12px;
+}
+.au-companion-controls button[aria-pressed='true'],
+.au-companion-controls button:is(:hover, :focus-visible) {
+  background: var(--au-soft);
+  color: var(--au-ink);
+}
+.au-companion[data-collapsed='true'] .au-companion-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--au-on-primary);
+  background: var(--au-primary);
+}
+.au-companion-speech {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 150px;
+  padding: 6px 10px;
+  font:
+    600 13px/1.35 system-ui,
+    sans-serif;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: var(--au-surface);
+  border-radius: 12px;
+  border: 1px solid var(--au-line);
+  box-shadow: 0 3px 12px #2913091a;
+  pointer-events: none;
+}
+.au-companion-speech::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border: inherit;
+  border-left: 0;
+  border-top: 0;
+  transform: rotate(45deg);
+  background: inherit;
+}
+.au-companion:is([data-reaction='invalid'], [data-reaction='error']) .au-companion-speech {
+  color: var(--au-danger);
+}
+.au-companion:is([data-reaction='saved'], [data-reaction='success']) .au-companion-speech {
+  color: var(--au-success);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-companion[data-paused='false']:not([data-static], [data-atlas]) .au-companion-speech {
+    animation: au-companion-speak 0.24s var(--au-ease) both;
+  }
+  .au-companion-controls button {
+    transition:
+      color 0.16s,
+      background-color 0.16s;
+  }
+}
+@keyframes au-companion-speak {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(4px);
+  }
+}
+@media (max-width: 540px) {
+  .au-companion[data-placement='floating'] {
+    --au-pet-gutter: 10px;
+    --au-pet-height: min(122px, 38dvh);
+    width: 138px;
+  }
+  .au-companion[data-placement='floating'][data-variant='classic'] {
+    --au-pet-height: min(170px, 38dvh);
+  }
+  .au-companion[data-placement='floating'][data-collapsed='true'] {
+    width: max-content;
+  }
+  .au-companion[data-placement='floating'] .au-companion-controls button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+.au-companion-pixels[hidden] {
+  display: none;
+}
+.au-companion[data-placement='inline'][data-collapsed='true'] {
+  margin-inline: auto;
+}
+/* Anchor the shortcut to the portrait row. The speech area above and
+   the controls below never share its hit rectangle. */
+.au-companion .au-companion-minimize {
+  position: absolute;
+  grid-area: 1 / 1;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--au-line);
+  border-radius: 50%;
+  background: var(--au-surface);
+  box-shadow: 0 2px 5px #18080018;
+  color: var(--au-text);
+}
+.au-companion .au-companion-minimize:is(:hover, :focus-visible) {
+  background: var(--au-soft);
+  color: var(--au-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Keyboard focus arrives on the portrait or toolbar first. Reveal the
+     shortcut then, without leaving it visible after a pointer click. */
+  .au-companion:not(:hover, :focus-within) .au-companion-minimize,
+  .au-companion[data-peek='true']:not(:hover, :has(:focus-visible)) .au-companion-minimize {
+    display: none;
+  }
+}
+@media (hover: none) {
+  /* Ordinary floating mode already has a permanent minimize button. */
+  .au-companion[data-placement='floating']:not([data-peek-available='true']) .au-companion-minimize {
+    display: none;
+  }
+}
+/* Reuse the dock side, leaving the saved vertical position untouched. */
+.au-companion[data-placement='floating'][data-peek='true'] {
+  --au-pet-height: auto;
+  width: clamp(118px, 10vw, 148px);
+  max-width: 74dvh;
+  padding: 0;
+  gap: 0;
+  transform: translate3d(clamp(0px, var(--au-pet-x, 100vw), calc(100vw - 100%)), calc(100dvh - 100%), 0);
+}
+.au-companion[data-peek='true'] .au-companion-figure {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  min-height: 0;
+  cursor: grab;
+  pointer-events: none;
+  touch-action: none;
+  outline-offset: -4px;
+}
+.au-companion[data-peek='true'] .au-companion-portrait {
+  position: absolute;
+  inset: 0;
+}
+/* The transparent top of a peek sheet should not intercept app controls. */
+.au-companion[data-peek='true'] .au-companion-figure::after {
+  content: '';
+  position: absolute;
+  inset: 21% 0 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.au-companion[data-peek='true'] .au-companion-minimize {
+  top: max(1px, calc(21% - 30px));
+  right: 4px;
+}
+/* Animate the artwork alone so the hit area stays put on arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  .au-companion[data-peek='true'] .au-companion-body {
+    animation: au-companion-arrive 260ms cubic-bezier(0.2, 0.72, 0.25, 1);
+  }
+}
+@keyframes au-companion-arrive {
+  from {
+    translate: 0 28%;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}

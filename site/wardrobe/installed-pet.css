@@ -1,0 +1,25 @@
+/* Reserve the same sticky anchor before and after expansion. Otherwise the
+   button would jump away from the pointer when the action list opens. */
+@media (min-width: 1240px) {
+  .site-local-pet:has(.loie-pack-actions) {
+    top: max(12px, calc(100dvh - 888px));
+  }
+}
+@media (min-width: 1240px) and (max-height: 888px) {
+  .site-local-pet:has(.loie-pack-actions) {
+    position: relative;
+    top: auto;
+  }
+}
+@media (min-width: 660px) and (max-width: 1239px) {
+  .site-local-pet:has(.loie-pack-actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 23rem);
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .site-local-pet .loie-pack-actions {
+    margin-block: 3px;
+  }
+}

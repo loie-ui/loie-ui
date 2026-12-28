@@ -1,0 +1,254 @@
+/* Keep the target stationary. Let the mark, trim, and thumb respond instead. */
+.au-root {
+  --au-snap: 115ms;
+  --au-glide: 195ms;
+  --au-spring: cubic-bezier(0.2, 1.58, 0.36, 1);
+  --au-sway: 7deg;
+  --au-mark-tilt: 6deg;
+}
+.au-root[data-theme='clover'] {
+  --au-sway: 10deg;
+  --au-mark-tilt: 11deg;
+}
+.au-root[data-theme='lyre'] {
+  --au-glide: 235ms;
+  --au-sway: -11deg;
+}
+.au-root[data-theme='amber'] {
+  --au-sway: 3deg;
+  --au-mark-tilt: 0deg;
+  --au-spring: var(--au-ease);
+}
+.au-root[data-theme='cloudbell'] {
+  --au-glide: 245ms;
+  --au-sway: 14deg;
+}
+.au-root[data-theme='sakura'] {
+  --au-mark-tilt: -8deg;
+  --au-sway: -6deg;
+}
+.au-root[data-theme='verdant'] {
+  --au-mark-tilt: -10deg;
+  --au-sway: 8deg;
+}
+.au-root[data-theme='thunder'] {
+  --au-glide: 145ms;
+  --au-mark-tilt: 12deg;
+  --au-sway: -5deg;
+}
+.au-root:is([data-theme='tide'], [data-au-material='wave']) {
+  --au-glide: 240ms;
+  --au-sway: -9deg;
+  --au-mark-tilt: -6deg;
+}
+
+.au-button,
+.au-pagination button,
+.au-table-pager button,
+.au-tablist button,
+.au-menu button,
+.au-dropdown button,
+.au-segmented button,
+.au-command button,
+.au-check .au-switch,
+.au-steps button,
+.au-anchor a,
+.au-crumbs a,
+.au-crumbs button,
+.au-step-number,
+.au-tag:has(button),
+.au-link {
+  transition:
+    background-color var(--au-color-duration, var(--au-snap)) ease-out,
+    border-color var(--au-color-duration, var(--au-snap)) ease-out,
+    color var(--au-color-duration, var(--au-snap)) ease-out;
+}
+.au-button:disabled,
+.au-root .au-button:disabled > svg {
+  transition: none;
+}
+.au-button:is(.au-primary, .au-danger):enabled:active {
+  background-color: color-mix(in srgb, var(--fill), var(--au-on-primary) 14%);
+}
+.au-button:is(.au-outline, .au-ghost):enabled:active {
+  background-color: var(--au-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .au-button:enabled:is(.au-outline, .au-ghost):hover {
+    background-color: var(--au-soft);
+    color: var(--au-ink);
+  }
+  .au-button.au-outline:enabled:hover {
+    border-color: var(--au-accent);
+  }
+  .au-button:is(.au-primary, .au-danger):enabled:hover:not(:active) {
+    background-color: color-mix(in srgb, var(--fill), var(--au-on-primary) 6%);
+  }
+  .au-input:enabled:hover:not([aria-invalid='true'], :user-invalid),
+  .au-inline-input:has(input:enabled):hover {
+    border-color: var(--au-ink);
+  }
+  .au-tag:has(button:enabled:hover) {
+    background-color: color-mix(in srgb, currentColor 13%, var(--au-surface));
+  }
+  .au-table-pager button:enabled:not([aria-current]):hover {
+    background-color: var(--au-soft);
+  }
+  .au-table-order:enabled:hover,
+  .au-table-filter:hover,
+  .au-link:hover {
+    color: var(--au-ink);
+  }
+  .au-check .au-switch:enabled:hover {
+    border-color: var(--au-ink);
+  }
+  .au-steps button:enabled:hover .au-step-number {
+    border-color: var(--au-accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-switch::before {
+    transition:
+      translate var(--au-glide) cubic-bezier(0.23, 1, 0.36, 1),
+      scale var(--au-snap) var(--au-ease);
+  }
+  .au-switch:enabled:active::before {
+    scale: 1.12 0.93;
+  }
+  .au-button:enabled > svg,
+  .au-rate label svg,
+  .au-table-order span:last-child,
+  .au-table-filter svg,
+  .au-steps .au-step-number,
+  .au-pagination button > svg,
+  .au-dropdown > button > svg,
+  .au-x-icon > svg,
+  .au-x-action > svg {
+    transition:
+      translate var(--au-glide) var(--au-ease),
+      rotate var(--au-glide) var(--au-spring),
+      scale var(--au-glide) var(--au-spring);
+  }
+  .au-button:enabled:active > svg,
+  .au-x-icon:enabled:active > svg,
+  .au-steps button:enabled:active .au-step-number {
+    scale: 0.9;
+    transition-duration: 70ms;
+  }
+  .au-charm {
+    transition: rotate 360ms var(--au-spring);
+  }
+  .au-button.au-primary:before,
+  .au-button.au-primary:after {
+    transition:
+      rotate var(--au-glide) var(--au-spring),
+      scale var(--au-glide) var(--au-spring),
+      translate var(--au-glide) var(--au-ease),
+      opacity var(--au-glide);
+  }
+  .au-check input:enabled:not(.au-switch):checked,
+  .au-table-check input:enabled:checked {
+    animation: au-tick-in 180ms var(--au-ease);
+  }
+  @keyframes au-tick-in {
+    0% {
+      scale: 0.92;
+    }
+    56% {
+      scale: 1.09;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  .au-table[data-virtual] .au-table-check input:enabled:checked {
+    animation: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .au-button:enabled:hover:not(:active) > svg,
+  .au-x-icon:enabled:hover:not(:active) > svg,
+  .au-x-action:enabled:hover:not(:active) > svg {
+    scale: 1.105;
+    rotate: var(--au-mark-tilt);
+  }
+  .au-button.au-icon-only:enabled:hover:not(:active) > svg {
+    rotate: 0deg;
+    translate: 0 -1px;
+  }
+  .au-rate label:has(input:enabled):hover svg {
+    scale: 1.14;
+    rotate: var(--au-mark-tilt);
+  }
+  .au-rate label svg {
+    pointer-events: none;
+  }
+  .au-card:hover > .au-card-title > .au-charm {
+    rotate: var(--au-sway);
+  }
+  .au-table-order:enabled:hover span:last-child,
+  .au-table-filter:hover svg,
+  .au-steps button:enabled:hover .au-step-number {
+    scale: 1.1;
+  }
+  .au-tablist button:enabled:not([aria-selected='true'])::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: 10px;
+    height: 2px;
+    pointer-events: none;
+    background: var(--au-accent);
+    scale: 0 1;
+    opacity: 0;
+    transition:
+      scale var(--au-glide) var(--au-ease),
+      opacity var(--au-snap);
+  }
+  .au-tablist button:enabled:not([aria-selected='true']):hover::after {
+    scale: 1 1;
+    opacity: 0.75;
+  }
+  .au-check .au-switch:enabled:hover:not(:active)::before {
+    scale: 1.07;
+  }
+  .au-table:not([data-virtual]) .au-table-row td {
+    transition: background-color var(--au-color-duration, var(--au-snap)) ease-out;
+  }
+  @scope (.au-root) to (.au-root) {
+    :scope[data-theme='clover'] .au-button.au-primary:enabled:hover::after {
+      opacity: 0.9;
+    }
+    :scope[data-theme='lyre'] .au-button.au-primary:enabled:hover::before {
+      rotate: -12deg;
+      translate: -2px -3px;
+    }
+    :scope[data-theme='lyre'] .au-button.au-primary:enabled:hover::after {
+      rotate: 12deg;
+      translate: 2px -3px;
+    }
+    :scope[data-theme='cloudbell'] .au-button.au-primary:enabled:hover::before,
+    :scope[data-theme='cloudbell'] .au-button.au-primary:enabled:hover::after {
+      translate: 0 -3px;
+      scale: 1.11;
+    }
+    :scope[data-theme='verdant'] .au-button.au-primary:enabled:hover::before {
+      rotate: -17deg;
+      scale: 1.13;
+    }
+    :scope[data-theme='verdant'] .au-button.au-primary:enabled:hover::after {
+      rotate: 17deg;
+      scale: 1.13;
+    }
+    :scope[data-theme='thunder'] .au-button.au-primary:enabled:hover::before,
+    :scope[data-theme='thunder'] .au-button.au-primary:enabled:hover::after {
+      scale: 0.88 1.28;
+    }
+    :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:enabled:hover::before {
+      translate: 0 -3px;
+    }
+    :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:enabled:hover::after {
+      translate: 0 3px;
+    }
+  }
+}

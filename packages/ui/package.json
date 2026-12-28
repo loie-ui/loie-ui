@@ -1,0 +1,55 @@
+{
+  "name": "@loie-ui/react",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Illustrated React controls for multilingual web applications",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./layered.css": {
+      "types": "./dist/layered.css.d.ts",
+      "default": "./dist/layered.css"
+    },
+    "./manifest.json": "./ai/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "ai",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18.2 <20",
+    "react-dom": ">=18.2 <20"
+  },
+  "dependencies": {
+    "@loie-ui/themes": "1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loie-ui/loie-ui.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://loie-ui.github.io/loie-ui/",
+  "bugs": {
+    "url": "https://github.com/loie-ui/loie-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

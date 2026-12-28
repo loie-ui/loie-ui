@@ -1,0 +1,13 @@
+{
+  "id":"sample",
+  "labels":["星夜邮局","Night Post"],
+  "gem":["#fff7c4","#d38841","#733218"],
+  "frame":"M32 2L58 16V47L32 62L6 47V16Z",
+  "glyph":"M32 17L36 27L46 31L36 35L32 45L28 35L18 31L28 27Z",
+  "nib":"M0 -5L4 0L0 5L-4 0Z",
+  "charm":"M8 5H56V38H8ZM8 7L32 26L56 7",
+  "trail":[160,3,3],
+  "effect":"ginkgo",
+  "light":{"primary":"#904016","text":"#381e0f","muted":"#705346","bg":"#fff5e7","surface":"#fffbf3","line":"#c6a07d","soft":"#fae2c9","gold":"#ac6b20","radius":"12px","on-primary":"#ffffff","success":"#336818","danger":"#a62235","focus":"#1264a4","accent":"#d68443"},
+  "dark":{"primary":"#f4c571","text":"#fff3dd","muted":"#dcc2a1","bg":"#161115","surface":"#281f1d","line":"#916845","soft":"#4b3526","gold":"#ebc275","radius":"12px","on-primary":"#21140c","success":"#c0e592","danger":"#ffa4a4","focus":"#94d6ff","accent":"#faae4b"}
+}

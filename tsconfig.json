@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@loie-ui/charts": ["packages/charts/src/index.ts"],
+      "@loie-ui/charts/style.css": ["packages/charts/src/style.css"],
+      "@loie-ui/wardrobe": ["packages/wardrobe/src/index.ts"],
+      "@loie-ui/wardrobe/directory": ["packages/wardrobe/src/directory.tsx"],
+      "@loie-ui/react": ["packages/ui/src/index.ts"],
+      "@loie-ui/themes": ["packages/themes/src/index.ts"],
+      "@loie-ui/markdown": ["packages/markdown/src/index.ts"],
+      "@loie-ui/characters": ["packages/characters/src/index.ts"],
+      "@loie-ui/characters/*": ["packages/characters/src/*"]
+    },
+    "types": ["node", "vite/client"]
+  },
+  "include": ["site", "packages/*/src", "scripts/*.ts", "vite.config.ts"],
+  "exclude": ["site/public", "node_modules", "dist"]
+}

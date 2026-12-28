@@ -1,0 +1,189 @@
+# Loie UI
+
+> @loie-ui/react 1.0.0 · 124 React components with TypeScript definitions. 内置中文和英文。
+
+Read [manifest.json](./ai/manifest.json) for exact identifiers, props, related types, example imports and theme tokens. Use only the exports documented for this installed version.
+
+仪表盘请使用可选的 @loie-ui/charts 和它的 style.css。For dashboards, read node_modules/@loie-ui/charts/README.md. Use the chart components, give each plot an aria-label and keep data in the host. Never import charts from the base React package.
+
+Props include descZh/descEn and defaultKind. Prefer defaultZh/defaultEn when present. A missing literal default can mean inherited or uncontrolled state. The root provider defaults to neutral.
+
+换装和中英文按名搜索请读 [CharacterWardrobe](./ai/zh-CN/wardrobe.md)。For the optional React drawer and catalog search, see [CharacterWardrobe](./ai/en-US/wardrobe.md). Use @loie-ui/wardrobe with its style.css and createWardrobeDirectory from @loie-ui/wardrobe/directory.
+
+导入 .aur 角色包请先读[角色包指南](./ai/zh-CN/characters.md)。See [Character packs](./ai/en-US/characters.md) and [error recovery by code](./ai/character-errors.json). Use the optional @loie-ui/characters reader. Never pass file contents directly to ThemeProvider.
+
+Import `@loie-ui/react/style.css` then `@loie-ui/themes/style.css` once. Wrap the app in ThemeProvider. Use the installed local package and keep application data, network calls and persistence in the app. Never evaluate code from props or external content.
+
+For CSS cascade layers use layered.css instead of style.css across UI, themes and optional styled packages. They share the loie layer. Let the host declare layer order. Do not mix both entries.
+
+For user-created visual themes use the separate aurelia-theme skill and the ThemeProvider pack prop. Mount DeskCompanion only where requested.
+
+Start with [context.json](./ai/context.json) for versioned names and callback shapes. Open [recipes.json](./ai/recipes.json) for runnable app flows, optional packages and host responsibilities.
+
+For stream cancellation and resume see [useChatStream](./ai/en-US/useChatStream.md) · [中文](./ai/zh-CN/useChatStream.md). AIMessage and useTypewriter are documented in node_modules/@loie-ui/markdown/README.md.
+
+## Guides
+
+- [ThemeProvider](./ai/en-US/ThemeProvider.md) · [中文](./ai/zh-CN/ThemeProvider.md)
+
+- [themes](./ai/en-US/themes.md) · [中文](./ai/zh-CN/themes.md)
+
+- [i18n](./ai/en-US/i18n.md) · [中文](./ai/zh-CN/i18n.md)
+
+- [useChatStream](./ai/en-US/useChatStream.md) · [中文](./ai/zh-CN/useChatStream.md)
+
+- [useNotification](./ai/en-US/useNotification.md) · [中文](./ai/zh-CN/useNotification.md)
+
+- [companion-actions](./ai/en-US/companion-actions.md) · [中文](./ai/zh-CN/companion-actions.md)
+
+- [characters](./ai/en-US/characters.md) · [中文](./ai/zh-CN/characters.md)
+
+- [wardrobe](./ai/en-US/wardrobe.md) · [中文](./ai/zh-CN/wardrobe.md)
+
+## base
+
+- [FluidCursor](./ai/en-US/FluidCursor.md) · [流光指针](./ai/zh-CN/FluidCursor.md) — Mount once inside ThemeProvider. Cursor states follow the target. Reduced motion suppresses trails.
+- [Button](./ai/en-US/Button.md) · [按钮](./ai/zh-CN/Button.md) — Combine tone and variant, override the provider size when needed. Use type="submit" to submit a form.
+- [Icon](./ai/en-US/Icon.md) · [图标](./ai/zh-CN/Icon.md) — Line icons inherit text color. Give icon actions a button label.
+- [ElementSeal](./ai/en-US/ElementSeal.md) · [元素徽章](./ai/zh-CN/ElementSeal.md) — Use the active theme or choose a motif. Add label for meaningful images.
+- [IconButton](./ai/en-US/IconButton.md) · [图标按钮](./ai/zh-CN/IconButton.md) — Supply the accessible name of the action.
+- [CopyButton](./ai/en-US/CopyButton.md) · [复制按钮](./ai/zh-CN/CopyButton.md) — Copy text in a secure context. Use onError for failure handling.
+- [ToggleButton](./ai/en-US/ToggleButton.md) · [切换按钮](./ai/zh-CN/ToggleButton.md) — Control pressed or initialize with defaultPressed.
+- [ButtonGroup](./ai/en-US/ButtonGroup.md) · [按钮组](./ai/zh-CN/ButtonGroup.md) — Label a collection of related actions.
+- [Typography](./ai/en-US/Typography.md) · [排版](./ai/zh-CN/Typography.md) — Set the semantic element. Headings use the display face.
+- [Link](./ai/en-US/Link.md) · [链接](./ai/zh-CN/Link.md) — Navigate with an anchor. New tabs default to noopener.
+- [Kbd](./ai/en-US/Kbd.md) · [快捷键](./ai/zh-CN/Kbd.md) — Show a keyboard chord. Bind the actual shortcut in your application.
+
+## layout
+
+- [Flex](./ai/en-US/Flex.md) · [弹性布局](./ai/zh-CN/Flex.md) — Arrange items along one axis and enable wrap when needed.
+- [Grid](./ai/en-US/Grid.md) · [网格](./ai/zh-CN/Grid.md) — Use a count, CSS tracks, or responsive values from xs through xxl. CSS switches the breakpoints, so server-rendered pages start with the right columns.
+- [Stack](./ai/en-US/Stack.md) · [纵向堆叠](./ai/zh-CN/Stack.md) — Apply uniform vertical spacing.
+- [Space](./ai/en-US/Space.md) · [行内间距](./ai/zh-CN/Space.md) — Space inline content with wrapping.
+- [Divider](./ai/en-US/Divider.md) · [分隔线](./ai/zh-CN/Divider.md) — Separate sections using an optional title or vertical rule.
+- [Container](./ai/en-US/Container.md) · [内容容器](./ai/zh-CN/Container.md) — Center content inside a width limit.
+- [AspectRatio](./ai/en-US/AspectRatio.md) · [比例容器](./ai/zh-CN/AspectRatio.md) — Reserve space for media before it loads.
+- [Splitter](./ai/en-US/Splitter.md) · [分栏调节](./ai/zh-CN/Splitter.md) — Drag the handle or use arrows, Home and End.
+- [AppShell](./ai/en-US/AppShell.md) · [工作区布局](./ai/zh-CN/AppShell.md) — Desktop collapse and mobile drawer state are independent. The workspace keeps drafts across resizes. Lift navigation state to the parent to retain it across breakpoints.
+- [ScrollArea](./ai/en-US/ScrollArea.md) · [滚动区域](./ai/zh-CN/ScrollArea.md) — Set a height to reveal shadows at edges with more content. The region supports keyboard focus and native scrolling.
+
+## navigation
+
+- [PageHeader](./ai/en-US/PageHeader.md) · [页头](./ai/zh-CN/PageHeader.md) — Use breadcrumbs to show the current page and connect onBack to your router. Choose a heading level for nested pages.
+- [Breadcrumb](./ai/en-US/Breadcrumb.md) · [面包屑](./ai/zh-CN/Breadcrumb.md) — Supply links or actions in hierarchical order. The final item identifies the current page.
+- [Tabs](./ai/en-US/Tabs.md) · [选项卡](./ai/zh-CN/Tabs.md) — Use arrow keys, Home and End. With no initial value, the first enabled tab opens. An unknown controlled value shows “No matching content” with no tab selected. Set loading to show progress while waiting for a match. If value names a disabled tab its panel stays visible and keyboard navigation skips it. Hidden panels retain drafts unless destroyInactive is enabled.
+- [Menu](./ai/en-US/Menu.md) · [导航菜单](./ai/zh-CN/Menu.md) — Use value for the current page. A value outside the menu marks nothing. Navigate with up and down in vertical menus or left and right in horizontal menus.
+- [Dropdown](./ai/en-US/Dropdown.md) · [下拉菜单](./ai/zh-CN/Dropdown.md) — Browse options with arrow keys or dismiss with Escape. Control visibility with open and selection with value.
+- [Pagination](./ai/en-US/Pagination.md) · [分页](./ai/zh-CN/Pagination.md) — Set total records and pageSize. Page numbers start at 1.
+- [Steps](./ai/en-US/Steps.md) · [步骤条](./ai/zh-CN/Steps.md) — Identify each step by its stable value. A value outside the list marks no step. Add descriptions or disable steps that are not yet available.
+- [Segmented](./ai/en-US/Segmented.md) · [分段选择](./ai/zh-CN/Segmented.md) — Choose one option with a pointer or the arrow keys. A controlled value outside the options selects nothing.
+- [Anchor](./ai/en-US/Anchor.md) · [页内导航](./ai/zh-CN/Anchor.md) — Provide element IDs without hash marks. Use offset to account for a sticky header.
+- [BackTop](./ai/en-US/BackTop.md) · [回到顶部](./ai/zh-CN/BackTop.md) — Appears at the specified scroll threshold. Set target to a scroll container ref to use it instead of the window.
+- [CommandPalette](./ai/en-US/CommandPalette.md) · [命令面板](./ai/zh-CN/CommandPalette.md) — Search labels and keywords. Navigate with the arrows and confirm with Enter. The command arrives in onChange. The button keeps its name, or the one you pass as trigger. Enable the Ctrl or Cmd + K shortcut on one instance per page.
+
+## forms
+
+- [Input](./ai/en-US/Input.md) · [输入框](./ai/zh-CN/Input.md) — Pass native input attributes and read event.target.value.
+- [TextArea](./ai/en-US/TextArea.md) · [多行文本](./ai/zh-CN/TextArea.md) — Use rows and maxLength for longer text.
+- [PasswordInput](./ai/en-US/PasswordInput.md) · [密码输入](./ai/zh-CN/PasswordInput.md) — Reveal or hide the input with an accessible button.
+- [InputNumber](./ai/en-US/InputNumber.md) · [数字输入](./ai/zh-CN/InputNumber.md) — Receive a number or null for an empty field.
+- [SearchInput](./ai/en-US/SearchInput.md) · [搜索框](./ai/zh-CN/SearchInput.md) — Submit with Enter or the search icon after IME composition.
+- [Checkbox](./ai/en-US/Checkbox.md) · [复选框](./ai/zh-CN/Checkbox.md) — Use indeterminate for partial selection. Read event.target.checked.
+- [RadioGroup](./ai/en-US/RadioGroup.md) · [单选组](./ai/zh-CN/RadioGroup.md) — Select one value with native arrow-key navigation.
+- [Switch](./ai/en-US/Switch.md) · [开关](./ai/zh-CN/Switch.md) — Use boolean checked and onChange.
+- [Select](./ai/en-US/Select.md) · [选择器](./ai/zh-CN/Select.md) — Provide string values and labels, with optional disabled states.
+- [MultiSelect](./ai/en-US/MultiSelect.md) · [多选列表](./ai/zh-CN/MultiSelect.md) — Toggle options without modifier keys. Set maxCount to limit choices.
+- [AutoComplete](./ai/en-US/AutoComplete.md) · [自动补全](./ai/zh-CN/AutoComplete.md) — Offer native suggestions and accept custom text.
+- [Slider](./ai/en-US/Slider.md) · [滑块](./ai/zh-CN/Slider.md) — Drag or adjust by step with arrow keys.
+- [Rate](./ai/en-US/Rate.md) · [评分](./ai/zh-CN/Rate.md) — Select a star with radio semantics. Five levels by default.
+- [DatePicker](./ai/en-US/DatePicker.md) · [日期选择](./ai/zh-CN/DatePicker.md) — Use YYYY-MM-DD values. The native panel follows the browser locale.
+- [TimePicker](./ai/en-US/TimePicker.md) · [时间选择](./ai/zh-CN/TimePicker.md) — Use a local time string. Step is in seconds.
+- [DateRangePicker](./ai/en-US/DateRangePicker.md) · [日期区间](./ai/zh-CN/DateRangePicker.md) — Pass start and end dates. Each input constrains the other.
+- [ColorPicker](./ai/en-US/ColorPicker.md) · [取色器](./ai/zh-CN/ColorPicker.md) — Pick a hexadecimal color with a native dialog.
+- [Upload](./ai/en-US/Upload.md) · [文件选择](./ai/zh-CN/Upload.md) — Files stay local until your code sends them. One file above maxSize in bytes refuses the whole selection, and the control names the file and the limit. The accept hint only affects the system dialog, so check types and contents yourself.
+- [Form](./ai/en-US/Form.md) · [表单](./ai/zh-CN/Form.md) — Name the inputs. onFinish receives FormData after native validation.
+- [Field](./ai/en-US/Field.md) · [表单字段](./ai/zh-CN/Field.md) — Associate a label, hint or error with one input.
+- [Transfer](./ai/en-US/Transfer.md) · [穿梭框](./ai/zh-CN/Transfer.md) — Move selections between lists. Value contains the right side.
+- [TreeSelect](./ai/en-US/TreeSelect.md) · [树形选择](./ai/zh-CN/TreeSelect.md) — Expand nodes, search full paths and navigate with arrow keys.
+- [Cascader](./ai/en-US/Cascader.md) · [级联选择](./ai/zh-CN/Cascader.md) — Choose successive levels and receive the path as a string array. Siblings need unique values. Enable changeOnSelect to select a branch.
+- [AttributeSelect](./ai/en-US/AttributeSelect.md) · [属性筛选](./ai/zh-CN/AttributeSelect.md) — Compose an attribute, operator and values. Switching attributes discards stale selections.
+- [OtpInput](./ai/en-US/OtpInput.md) · [验证码](./ai/zh-CN/OtpInput.md) — Paste a code. Only digits count towards completion.
+- [UploadQueue](./ai/en-US/UploadQueue.md) · [上传队列](./ai/zh-CN/UploadQueue.md) — The host owns requests and cancellation. Use unique IDs. Increment attempt and reset progress on retry. Use updateUploadQueue to ignore canceled or stale events.
+- [TagsInput](./ai/en-US/TagsInput.md) · [标签输入](./ai/zh-CN/TagsInput.md) — Press Enter to add a tag or paste comma-separated or multiline text. Committed tags submit as repeated form entries.
+- [Mentions](./ai/en-US/Mentions.md) · [提及成员](./ai/zh-CN/Mentions.md) — Type @, navigate with arrows, press Enter to insert or Escape to dismiss. onChange receives the full text and onMention receives the chosen option.
+- [Radio](./ai/en-US/Radio.md) · [单选按钮](./ai/zh-CN/Radio.md) — Radios with a shared name are mutually exclusive and emit native change events.
+- [CheckboxGroup](./ai/en-US/CheckboxGroup.md) · [复选框组](./ai/zh-CN/CheckboxGroup.md) — Bind an array of values. Select all skips disabled items and observes the limit.
+- [ChoiceGroup](./ai/en-US/ChoiceGroup.md) · [卡片选择](./ai/zh-CN/ChoiceGroup.md) — Add icons and descriptions to a single or multiple choice. The value is always an array.
+
+## data
+
+- [Card](./ai/en-US/Card.md) · [卡片](./ai/zh-CN/Card.md) — Compose a panel with title, extra and footer.
+- [Tag](./ai/en-US/Tag.md) · [标签](./ai/zh-CN/Tag.md) — Pair text and color for status information.
+- [Empty](./ai/en-US/Empty.md) · [空状态](./ai/zh-CN/Empty.md) — Explain an empty view and offer a next action.
+- [Table](./ai/en-US/Table.md) · [表格](./ai/zh-CN/Table.md) — Track selection by rowKey. Use fixed row heights for two-axis virtualization.
+- [TableToolbar](./ai/en-US/TableToolbar.md) · [表格工具栏](./ai/zh-CN/TableToolbar.md) — Supply all selected keys across pages. Use the removed key and page 1 from one callback to refresh once. Arrow keys move between actions.
+- [VirtualList](./ai/en-US/VirtualList.md) · [虚拟列表](./ai/zh-CN/VirtualList.md) — Use fixed-height rows with stable keys and non-interactive content. Only visible and buffered options render. Navigate with arrows, Page Up, Page Down, Home and End. Enter calls onActivate.
+- [Avatar](./ai/en-US/Avatar.md) · [头像](./ai/zh-CN/Avatar.md) — Show custom content or initials when an image is missing.
+- [Badge](./ai/en-US/Badge.md) · [徽标](./ai/zh-CN/Badge.md) — Show a count or a dot alone or anchored to a child.
+- [Statistic](./ai/en-US/Statistic.md) · [统计数值](./ai/zh-CN/Statistic.md) — Localize numbers with optional currency and percentage formatting.
+- [Progress](./ai/en-US/Progress.md) · [进度条](./ai/zh-CN/Progress.md) — Pass a percentage from 0 to 100 or omit it for indeterminate progress.
+- [Descriptions](./ai/en-US/Descriptions.md) · [描述列表](./ai/zh-CN/Descriptions.md) — Lay out field names and values in responsive columns.
+- [List](./ai/en-US/List.md) · [列表](./ai/zh-CN/List.md) — Render arbitrary items. Provide stable itemKey values when reordering.
+- [Tree](./ai/en-US/Tree.md) · [树形控件](./ai/zh-CN/Tree.md) — Use arrows to navigate and expand. Select with Space or Enter. Supply unique IDs.
+- [Collapse](./ai/en-US/Collapse.md) · [折叠面板](./ai/zh-CN/Collapse.md) — Toggle panels by heading. Enable accordion for a single open section.
+- [Carousel](./ai/en-US/Carousel.md) · [轮播](./ai/zh-CN/Carousel.md) — Cycle through slides using previous and next. The first index is 0.
+- [Calendar](./ai/en-US/Calendar.md) · [日历](./ai/zh-CN/Calendar.md) — Select a YYYY-MM-DD date. Navigate with arrows or change months with Page Up and Page Down.
+- [Timeline](./ai/en-US/Timeline.md) · [时间线](./ai/zh-CN/Timeline.md) — Show an ordered sequence of events with optional icons, labels and reversal.
+- [Image](./ai/en-US/Image.md) · [图片](./ai/zh-CN/Image.md) — Lazy loading, fallback content and a native preview dialog. Supply meaningful alt text.
+- [CodeBlock](./ai/en-US/CodeBlock.md) · [代码块](./ai/zh-CN/CodeBlock.md) — Display and copy plain code text without evaluating it.
+- [Countdown](./ai/en-US/Countdown.md) · [倒计时](./ai/zh-CN/Countdown.md) — Supply a Date or Unix milliseconds. onFinish fires once when the deadline passes.
+- [Heatmap](./ai/en-US/Heatmap.md) · [热力图](./ai/zh-CN/Heatmap.md) — Compare cells by color and value. Use null for missing data.
+
+## feedback
+
+- [Modal](./ai/en-US/Modal.md) · [对话框](./ai/zh-CN/Modal.md) — Ask for a decision and optionally await a save operation.
+- [Drawer](./ai/en-US/Drawer.md) · [抽屉](./ai/zh-CN/Drawer.md) — Inspect details from the edge of the screen.
+- [Tooltip](./ai/en-US/Tooltip.md) · [文字提示](./ai/zh-CN/Tooltip.md) — Describe a control on hover or keyboard focus.
+- [Popover](./ai/en-US/Popover.md) · [气泡卡片](./ai/zh-CN/Popover.md) — Display additional context next to a trigger.
+- [Popconfirm](./ai/en-US/Popconfirm.md) · [气泡确认](./ai/zh-CN/Popconfirm.md) — Request confirmation next to the action.
+- [Alert](./ai/en-US/Alert.md) · [提示条](./ai/zh-CN/Alert.md) — Keep a message near the content it describes.
+- [Toast](./ai/en-US/Toast.md) · [轻提示](./ai/zh-CN/Toast.md) — Show a brief update. The timer starts when there is room, pauses on hover or focus and restarts on leave or blur. Rerendering the same text does not extend its lifetime. Change the key to repeat a message. Each toast keeps its theme above the topmost dialog in its document.
+- [Notification](./ai/en-US/Notification.md) · [通知](./ai/zh-CN/Notification.md) — Show a message in a page corner with scrollable details. Notifications share the toast queue in their own document. Messages in an embedded preview stay inside the preview.
+- [Spin](./ai/en-US/Spin.md) · [加载指示](./ai/zh-CN/Spin.md) — Indicate work in progress.
+- [Skeleton](./ai/en-US/Skeleton.md) · [骨架屏](./ai/zh-CN/Skeleton.md) — Reserve space before content loads.
+- [Result](./ai/en-US/Result.md) · [结果页](./ai/zh-CN/Result.md) — Summarize an outcome and offer next steps.
+- [LoadingOverlay](./ai/en-US/LoadingOverlay.md) · [加载遮罩](./ai/zh-CN/LoadingOverlay.md) — Disable covered controls while waiting for data.
+
+## ai
+
+- [ShowChoices](./ai/en-US/ShowChoices.md) · [交互问答卡](./ai/zh-CN/ShowChoices.md) — Single choices submit immediately. Confirm multiple selections together. Set allowOther for free text. Throw, reject or return false from onSubmit to keep the draft for retry. In controlled mode confirm with submitted. Return the pending promise to keep choices locked. Five seconds after the handler settles without confirmation, the user may explicitly choose again. Cancel the previous request or ignore stale results in onReselect and on question changes. For approvals set allowReselect={false} and check the outcome first.
+- [ChatTranscript](./ai/en-US/ChatTranscript.md) · [对话记录](./ai/zh-CN/ChatTranscript.md) — Keep stable IDs in chronological order. Scroll up to pause. Appended messages count once, even when streamed. Set historyPageSize to reveal local history in pages before calling onLoadOlder.
+- [ToolApproval](./ai/en-US/ToolApproval.md) · [工具审批](./ai/zh-CN/ToolApproval.md) — Use a unique id and pass result={null} until the server supplies a decision with that id. A resolved onDecision only marks submission. Rejected promises allow retry. Without result the card only says that the choice was recorded, never that it was approved. Keep pending and reason in the host when switching tickets. The server owns authorization, idempotency and execution.
+- [RunTimeline](./ai/en-US/RunTimeline.md) · [执行时间线](./ai/zh-CN/RunTimeline.md) — Use parallel to label concurrent steps. Show public progress only. Retry failed steps or request cancellation of queued and running steps. The host supplies final statuses.
+- [MessageBranches](./ai/en-US/MessageBranches.md) · [消息版本](./ai/zh-CN/MessageBranches.md) — Use arrow keys or buttons to switch versions. onRegenerate receives the active ID. Generate new content in your app and append it to items.
+- [ChatBubble](./ai/en-US/ChatBubble.md) · [消息气泡](./ai/zh-CN/ChatBubble.md) — Distinguish assistant and user messages. Set streaming until a reply is complete and put actions in footer.
+- [Sender](./ai/en-US/Sender.md) · [消息发送器](./ai/zh-CN/Sender.md) — Use submitOn for Enter, Ctrl / Cmd + Enter, or button-only submission. autoSize bounds the visible rows. IME composition and key repeat never send. The host clears a controlled draft.
+- [Citation](./ai/en-US/Citation.md) · [来源引用](./ai/zh-CN/Citation.md) — Link a numbered source. Supply children for an expandable excerpt and href for the original.
+- [ThinkingPanel](./ai/en-US/ThinkingPanel.md) · [处理进度](./ai/zh-CN/ThinkingPanel.md) — Show user-facing progress and retrieval summaries supplied by the application.
+- [ToolCall](./ai/en-US/ToolCall.md) · [工具调用](./ai/zh-CN/ToolCall.md) — Show an operation, its status and output. A retry is offered only on failure when onRetry is supplied.
+- [ConversationList](./ai/en-US/ConversationList.md) · [会话列表](./ai/zh-CN/ConversationList.md) — Navigate by stable conversation IDs with optional descriptions and disabled items.
+- [PromptList](./ai/en-US/PromptList.md) · [建议提问](./ai/zh-CN/PromptList.md) — Render shortcuts for frequent questions. onSelect receives the selected ID.
+- [AttachmentList](./ai/en-US/AttachmentList.md) · [消息附件](./ai/zh-CN/AttachmentList.md) — Display file names and sizes in bytes. Update items when handling onRemove.
+- [MessageFeedback](./ai/en-US/MessageFeedback.md) · [回答反馈](./ai/zh-CN/MessageFeedback.md) — Choose one reaction or press the selected action again to clear the vote.
+- [TokenMeter](./ai/en-US/TokenMeter.md) · [上下文用量](./ai/zh-CN/TokenMeter.md) — Display supplied token counts. Over-limit usage retains the actual reading and adds a warning.
+
+## fantasy
+
+- [DeskCompanion](./ai/en-US/DeskCompanion.md) · [桌宠](./ai/zh-CN/DeskCompanion.md) — The default inline companion follows your theme. Pass a validated skin or your own local actionSet. Set mode="floating" to enable dragging. Ask for permission before playing motion from a pixel pack.
+- [QuestCard](./ai/en-US/QuestCard.md) · [任务卡](./ai/zh-CN/QuestCard.md) — Check quest steps to advance progress. Seed with done or control the completed IDs via value.
+- [InventoryGrid](./ai/en-US/InventoryGrid.md) · [背包](./ai/zh-CN/InventoryGrid.md) — Show inventory quantities and rarity. Select a slot to read its description.
+- [CollectibleCard](./ai/en-US/CollectibleCard.md) · [收藏卡](./ai/zh-CN/CollectibleCard.md) — Show an item image, description and rarity. Persist favorite changes with onBookmark.
+- [StatPanel](./ai/en-US/StatPanel.md) · [属性面板](./ai/zh-CN/StatPanel.md) — Present named values with optional units. Add a positive max to display a numeric progress bar.
+- [AchievementBadge](./ai/en-US/AchievementBadge.md) · [成就徽章](./ai/zh-CN/AchievementBadge.md) — Communicate achievement status with both a medal and a text label.
+- [DialogueBox](./ai/en-US/DialogueBox.md) · [剧情对话](./ai/zh-CN/DialogueBox.md) — Render a speaker, dialogue and branching options. Use onSelect to advance the scene.
+- [RewardTrack](./ai/en-US/RewardTrack.md) · [阶段奖励](./ai/zh-CN/RewardTrack.md) — Enable claiming at each threshold. For real rewards, validate eligibility on the server and control claimed.
+- [SkillTree](./ai/en-US/SkillTree.md) · [技能树](./ai/zh-CN/SkillTree.md) — List prerequisite IDs in requires. Remove dependent skills before removing a prerequisite.
+- [PartyPicker](./ai/en-US/PartyPicker.md) · [队伍选择](./ai/zh-CN/PartyPicker.md) — Choose party members with checkboxes. You can still deselect members when the party is full.
+- [RarityFilter](./ai/en-US/RarityFilter.md) · [星级筛选](./ai/zh-CN/RarityFilter.md) — Use arrow keys to select a tier from 1 to 5. A value of 0 includes all tiers.
+- [LevelProgress](./ai/en-US/LevelProgress.md) · [等级进度](./ai/zh-CN/LevelProgress.md) — Show a level and its accumulated points. The bar is capped at max.
+- [JournalEntry](./ai/en-US/JournalEntry.md) · [手记条目](./ai/zh-CN/JournalEntry.md) — Pass YYYY-MM-DD or a timestamp with a time zone. Dates use the UTC calendar in the active locale.

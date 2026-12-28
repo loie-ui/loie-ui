@@ -1,0 +1,60 @@
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='clover'] .au-button:is(.au-primary, .au-outline):after {
+    position: absolute;
+    content: '';
+    inset: 3px;
+    border: 1px dashed currentColor;
+    border-radius: calc(var(--au-radius) * 0.77);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  :scope[data-theme='clover'] .au-corners {
+    border: 1px dashed var(--au-line);
+  }
+  :scope[data-theme='clover'] .au-corners:before,
+  :scope[data-theme='clover'] .au-corners:after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 36% 23%, #fffab2, #c78130 63%, #743814);
+    box-shadow: 0 1px 2px #0004;
+  }
+  :scope[data-theme='clover'] .au-corners:after {
+    left: auto;
+    top: auto;
+    bottom: 0;
+    right: 0;
+  }
+  :scope[data-theme='clover'] .au-card:before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #e46747, #ac221b 47%, #792415 50%, transparent 51%);
+    border-radius: var(--au-radius) 0 0;
+  }
+  :scope[data-theme='clover'] .au-tag {
+    border-style: dashed;
+  }
+  :scope[data-theme='clover'] .au-switch:checked:before {
+    background: radial-gradient(ellipse at center, #fc744f 0 18%, transparent 19%), #fff7e4;
+  }
+  :scope[data-theme='clover'] .au-charm {
+    padding: 5px 4px 4px;
+    top: -2px;
+    background: linear-gradient(110deg, #8f271d, #cc4932);
+    border: 1px solid #811e16;
+    border-radius: 0 0 24px 24px;
+    outline: 1px dashed #ffc294;
+    outline-offset: -4px;
+  }
+  :scope[data-theme='clover'] .au-charm svg {
+    width: 28px;
+  }
+}

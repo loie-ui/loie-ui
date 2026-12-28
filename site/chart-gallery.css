@@ -1,0 +1,241 @@
+.lc-page {
+  container: chart-studio / inline-size;
+  font-family: system-ui, 'PingFang SC', sans-serif;
+}
+.lc-heading,
+.lc-heading a,
+.lc-presets,
+.lc-presets button,
+.lc-marks,
+.lc-card > header,
+.lc-card > header button,
+.lc-day-choice,
+.lc-source > a {
+  display: flex;
+  align-items: center;
+}
+.lc-heading,
+.lc-card > header,
+.lc-day-choice {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lc-heading h1 {
+  font:
+    700 clamp(30px, 3.35cqw, 46px)/1.27 system-ui,
+    'PingFang SC',
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.lc-heading p,
+.lc-card > p,
+.lc-day-choice {
+  color: var(--au-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+.lc-heading a,
+.lc-source > a {
+  gap: 8px;
+  min-height: 42px;
+  color: var(--au-ink);
+  font-weight: 600;
+  width: fit-content;
+}
+.lc-page button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.lc-presets {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+.lc-presets button {
+  min-height: 47px;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 12px;
+  color: var(--au-text);
+  font-size: 15px;
+  font-weight: 560;
+  border: 1px solid var(--au-edge);
+  background: var(--au-surface);
+  padding: 8px 18px;
+}
+.lc-presets button[aria-pressed='true'] {
+  color: var(--au-ink);
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-color: currentColor;
+  background: var(--au-tint);
+}
+.lc-marks {
+  gap: 2px;
+  --first: var(--au-primary);
+  --middle: var(--au-mark);
+  --last: var(--au-accent);
+}
+.lc-marks i {
+  width: 8px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--first);
+}
+.lc-marks i:nth-child(2) {
+  background: var(--middle);
+}
+.lc-marks i:last-child {
+  background: var(--last);
+}
+[data-preset='cute'] .lc-marks {
+  --first: #d65787;
+  --middle: #f1b2c4;
+  --last: #806bd3;
+}
+[data-preset='geek'] .lc-marks {
+  --first: #13898f;
+  --middle: #3bcabe;
+  --last: #9c73db;
+}
+[data-preset='minimal'] .lc-marks {
+  --first: #2f353e;
+  --middle: #838f9f;
+  --last: #b9c2cf;
+}
+[data-preset='ink'] .lc-marks {
+  --first: #283936;
+  --middle: #729087;
+  --last: #b95140;
+}
+[data-preset='retro'] .lc-marks {
+  --first: #aa5326;
+  --middle: #d69e4f;
+  --last: #597889;
+}
+.lc-scenes {
+  --spacing: clamp(15px, 1.8cqw, 27px);
+  gap: var(--spacing);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.lc-card {
+  grid-column: span 3;
+  background: var(--au-surface);
+  border: 1px solid var(--au-edge);
+  border-radius: 16px;
+  padding: var(--spacing);
+  min-width: 0;
+}
+.lc-card:first-child {
+  grid-column: span 4;
+}
+.lc-card:nth-child(2) {
+  grid-column: span 2;
+}
+.lc-card > header {
+  margin-bottom: 16px;
+  gap: 0 14px;
+}
+.lc-card > header h2 {
+  font:
+    650 clamp(17px, 1.45cqw, 21px)/1.45 system-ui,
+    'PingFang SC',
+    sans-serif;
+  margin: 0;
+}
+.lc-card > header button,
+.lc-day-choice button {
+  font-size: 14px;
+  min-height: 39px;
+  gap: 7px;
+  padding: 2px 1px;
+  color: var(--au-ink);
+  font-weight: 570;
+}
+.lc-card > header button {
+  font-size: 13px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.lc-day-choice button:disabled {
+  color: var(--au-muted);
+}
+.lc-card > p,
+.lc-day-choice {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.lc-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lc-source p {
+  margin: 0;
+  line-height: 1.7;
+}
+.lc-source .au-d-code {
+  margin: 0;
+  max-height: 45vh;
+  overflow: auto;
+}
+@media (hover: hover) {
+  .lc-page button:not(:disabled):hover {
+    color: var(--au-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@container chart-studio (max-width:1050px) {
+  .lc-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lc-card:first-child,
+  .lc-card:nth-child(2) {
+    grid-column: span 3;
+  }
+}
+@container chart-studio (max-width:745px) {
+  .lc-scenes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lc-card,
+  .lc-card:first-child,
+  .lc-card:nth-child(2) {
+    grid-column: 1;
+  }
+}
+@container chart-studio (max-width:510px) {
+  .lc-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 13px 0 19px;
+  }
+  .lc-presets button {
+    padding-inline: 6px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .lc-marks i {
+    width: 6px;
+    height: 15px;
+  }
+  .lc-day-choice {
+    gap: 0 8px;
+  }
+}
+@media (forced-colors: active) {
+  .lc-presets button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}

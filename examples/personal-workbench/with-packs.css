@@ -1,0 +1,63 @@
+.loie-pack-workspace {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  row-gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.loie-pack-desk {
+  width: min(100%, 44rem);
+  min-width: 0;
+}
+.loie-pack-desk .loie-task-preferences {
+  margin-bottom: 12px;
+}
+.loie-pack-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  min-height: 32px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--au-muted);
+  overflow-wrap: anywhere;
+}
+.loie-pack-summary bdi {
+  color: var(--au-text);
+  font-weight: 600;
+}
+.loie-pack-companion {
+  width: min(100%, 13rem);
+  min-width: 0;
+  background: radial-gradient(closest-side, var(--au-soft), transparent);
+}
+@media (width < 77rem) {
+  .loie-pack-companion:has(.loie-pack-actions) {
+    width: min(100%, 23rem);
+  }
+}
+/* Reserve space beside the editor only when both fit at their natural widths. */
+@media (min-width: 77rem) {
+  .loie-pack-workspace {
+    grid-template-columns: 1fr 44rem 1fr;
+  }
+  .loie-pack-desk {
+    grid-column: 2;
+  }
+  .loie-pack-companion {
+    width: min(calc(100% - 2rem), 13rem);
+    grid-column: 3;
+    position: sticky;
+    top: 1rem;
+    justify-self: start;
+    margin-block-start: 5rem;
+    margin-inline-start: clamp(12px, 2vw, 40px);
+  }
+}
+@media (min-width: 77rem) and (max-height: 780px) {
+  .loie-pack-companion:has(.loie-pack-actions) {
+    position: static;
+  }
+}

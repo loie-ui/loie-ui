@@ -1,0 +1,102 @@
+{
+  "classic": {
+    "idle": {
+      "src": "./loie-corner/classic-idle.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    },
+    "hello": {
+      "src": "./loie-corner/classic-hello.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "typing": {
+      "src": "./loie-corner/classic-typing.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "invalid": {
+      "src": "./loie-corner/classic-invalid.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "disabled": {
+      "src": "./loie-corner/classic-disabled.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "saved": {
+      "src": "./loie-corner/classic-saved.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "password": {
+      "src": "./loie-corner/classic-password.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "error": {
+      "src": "./loie-corner/classic-error.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "warning": {
+      "src": "./loie-corner/classic-warning.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "success": {
+      "src": "./loie-corner/classic-success.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "copied": {
+      "src": "./loie-corner/classic-copied.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "lift": {
+      "src": "./loie-motion/classic-lift.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    },
+    "tug": {
+      "src": "./loie-motion/classic-tug.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    },
+    "peek": {
+      "src": "./loie-motion/classic-peek.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    }
+  }
+}

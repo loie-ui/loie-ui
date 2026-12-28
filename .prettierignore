@@ -1,0 +1,14 @@
+.local
+artifacts
+dist
+node_modules
+design
+site/generated
+site/public
+packages/ui/ai
+packages/*/dist
+package-lock.json
+
+packages/themes/src/extensions.ts
+packages/themes/src/extensions.css
+packages/themes/src/generated

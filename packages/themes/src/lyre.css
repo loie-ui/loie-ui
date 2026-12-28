@@ -1,0 +1,57 @@
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='lyre'] .au-corners {
+    border-color: var(--au-gold);
+    border-radius: 30px 6px;
+  }
+  :scope[data-theme='lyre'] .au-corners:before,
+  :scope[data-theme='lyre'] .au-corners:after {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 2px;
+    width: 62px;
+    height: 19px;
+    border: 2px solid var(--au-gold);
+    border-width: 3px 0 0 4px;
+    border-radius: 100% 0;
+    transform: skewX(-20deg);
+    background: linear-gradient(165deg, #31b19b, transparent 53%);
+  }
+  :scope[data-theme='lyre'] .au-corners:after {
+    right: 2px;
+    bottom: -7px;
+    left: auto;
+    top: auto;
+    transform: rotate(180deg);
+  }
+  :scope[data-theme='lyre'] .au-button.au-primary {
+    border-radius: 100px;
+    border: 2px solid #d4b66d;
+  }
+  :scope[data-theme='lyre'] .au-primary:not(.au-small):after,
+  :scope[data-theme='lyre'] .au-primary:not(.au-small):before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 12%;
+    width: 16px;
+    height: 55%;
+    border-radius: 0 100%;
+    box-shadow: 0 3px #af8a47;
+    background: linear-gradient(45deg, #fcf4c6, white 44%, #967540 48%, #fffbdf 55%);
+    pointer-events: none;
+  }
+  :scope[data-theme='lyre'] .au-button.au-primary:after {
+    left: auto;
+    right: -5px;
+    transform: scaleX(-1);
+  }
+  :scope[data-theme='lyre'] .au-switch:before {
+    border-radius: 65% 27% 55% 38%;
+  }
+  :scope[data-theme='lyre'] .au-card-title h3:after {
+    box-shadow: 0 -2px var(--au-accent);
+    transform: skewY(-2deg);
+    opacity: 0.65;
+  }
+}

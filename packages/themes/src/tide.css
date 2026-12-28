@@ -1,0 +1,114 @@
+@scope (.au-root) to (.au-root) {
+  :scope:is([data-theme='tide'], [data-au-material='wave']) {
+    --tide-rail: color-mix(in srgb, var(--au-gold) 52%, var(--au-line));
+    --tide-scallop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 54'%3E%3Cpath d='M2 52V11Q2 2 12 2H80Q54 14 35 10Q11 19 2 52Z' fill='%23165289' stroke='%23b48335' stroke-width='1.6'/%3E%3Cpath d='M2 33Q8 12 29 6L10 7Q3 8 2 33ZM12 5Q34 10 63 5Z' fill='%2368b4e2'/%3E%3Cpath d='M4 40Q14 14 38 10Q50 14 70 6' fill='none' stroke='%23f6d284' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='6.5' fill='%23fff9dc' stroke='%23b38533' stroke-width='1.7'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%23dbedff'/%3E%3Ccircle cx='14.5' cy='13.5' r='1.7' fill='white'/%3E%3C/svg%3E");
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-card {
+    border: 1px solid var(--tide-rail);
+    border-radius: 16px 16px 7px 7px;
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--au-soft) 62%, transparent),
+      transparent 22%
+    );
+    box-shadow:
+      inset 0 -3px var(--au-primary),
+      0 6px 14px #00216013;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-corners {
+    border-color: var(--au-line);
+    border-radius: 11px 11px 4px 4px;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-corners::before,
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-corners::after {
+    content: '';
+    position: absolute;
+    width: 69px;
+    height: 47px;
+    top: -7px;
+    left: -7px;
+    background: var(--tide-scallop) center/contain no-repeat;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-corners::after {
+    right: -7px;
+    left: auto;
+    transform: scaleX(-1);
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-charm {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: 0;
+    align-self: flex-start;
+    margin-top: calc(-1 * clamp(18px, 1.8vw, 32px) - 4px);
+    margin-inline: auto clamp(6px, 3cqi, 20px);
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-charm:last-child {
+    margin-inline-end: 12%;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:not(.au-icon-only, .au-small) {
+    padding-inline: max(24px, 1.55em);
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary.au-large:not(.au-icon-only) {
+    padding-inline: 1.85em;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-charm svg {
+    width: 46px;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-card-title h3::after {
+    height: 8px;
+    background: radial-gradient(
+        ellipse at 50% 0,
+        transparent 54%,
+        var(--tide-rail) 59% 70%,
+        transparent 76%
+      )
+      0 0 / 22px 7px repeat-x;
+    border: 0;
+    border-radius: 0;
+    transform: none;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button:is(.au-primary, .au-outline) {
+    border-radius: 9px 9px 17px 17px;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary {
+    border-color: var(--tide-rail);
+    background-image: linear-gradient(180deg, #ffffff16, transparent 48%, #011a4116 51%, transparent);
+    box-shadow:
+      inset 0 1px #fff6,
+      inset 0 -3px #0002,
+      0 2px 0 var(--tide-rail),
+      0 4px 8px #001a4027;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:not(.au-icon-only, .au-small)::before,
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:not(.au-icon-only, .au-small)::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 4px);
+    left: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px #b98c3e,
+      0 1px 3px #00173655;
+    background: radial-gradient(circle at 36% 30%, white 18%, #cfe9fc 54%, #7c9fd0 82%);
+    pointer-events: none;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-button.au-primary:not(.au-icon-only, .au-small)::after {
+    left: auto;
+    right: 6px;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-switch::before {
+    background: radial-gradient(circle at 38% 33%, white 15%, #d8efff 49%, #8cb0cd 77%);
+    box-shadow:
+      0 0 0 1px var(--tide-rail),
+      0 1px 3px #0003;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-tag {
+    border-radius: 14px;
+  }
+  :scope:is([data-theme='tide'], [data-au-material='wave']) .au-table-pager button[aria-current] {
+    box-shadow: inset 0 -3px var(--tide-rail);
+  }
+}

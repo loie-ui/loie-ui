@@ -1,0 +1,299 @@
+.site-root .top .brand {
+  gap: 5px;
+  font-family: system-ui, 'PingFang SC', sans-serif;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  font-size: clamp(24px, 2.1vw, 34px);
+}
+.site-root .brand i {
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: -0.055em;
+}
+.site-root .top .brand > .loie-mark {
+  display: block;
+  width: clamp(36px, 3.5vw, 57px);
+  height: auto;
+  line-height: 0;
+  transform-origin: 50% 42%;
+}
+.site-root .loie-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site-root .top .open-packs span {
+  display: none;
+}
+@media (min-width: 1370px) {
+  .site-root .top .open-packs {
+    display: flex;
+    gap: 7px;
+    width: auto;
+    padding-inline: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .site-root .top .open-packs span {
+    display: inline;
+  }
+}
+.site-root .journal-kicker,
+.site-root .journal-launch,
+.site-root .journal-launch > a,
+.site-root .getting-started-links {
+  display: flex;
+  align-items: center;
+}
+.site-root .journal-kicker {
+  gap: 8px;
+  padding-block: 5px;
+  margin-block: 0 11px;
+  font-weight: 660;
+  line-height: 1.3;
+  font-size: clamp(13px, 1.05vw, 17px);
+  color: var(--au-ink);
+  letter-spacing: 0.035em;
+}
+.site-root .mast-copy h1 {
+  margin-bottom: 16px;
+}
+.site-root .journal-launch {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.site-root .journal-launch > button {
+  min-width: clamp(146px, 12vw, 196px);
+}
+.site-root .journal-launch > a {
+  box-sizing: border-box;
+  min-height: 46px;
+  line-height: 1.4;
+  padding: 9px 17px;
+  gap: 9px;
+  font-weight: 630;
+  border-radius: var(--au-radius);
+  background: var(--au-surface);
+  border: 1px solid var(--au-line);
+  color: var(--au-text);
+  box-shadow: 0 2px var(--au-edge);
+}
+.site-root .journal-launch > a:hover {
+  text-decoration: none;
+  border-color: var(--au-ink);
+  color: var(--au-ink);
+}
+.site-root .journal-launch a svg {
+  transition: transform 180ms var(--au-ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-root .brand:hover .loie-mark {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  .site-root .journal-launch a:hover > svg:last-child {
+    transform: translateX(3px);
+  }
+}
+.site-root .getting-started-links {
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.site-root .pack-note {
+  margin-block: 18px;
+  padding: 14px 18px;
+  border-inline-start: 3px solid var(--au-ink);
+  background: var(--au-surface);
+  color: var(--au-text);
+  overflow-wrap: anywhere;
+  max-width: 74ch;
+}
+.site-root .pack-note a {
+  font-weight: 650;
+}
+.site-root .api-ref {
+  margin-block: var(--section-space) var(--block-space);
+  container-type: inline-size;
+}
+.site-root .api-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-bottom: 16px;
+}
+.site-root .api-tools > h2 {
+  margin: 0;
+}
+.api-tools h2 small {
+  margin-inline-start: 8px;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  color: var(--au-muted);
+  font-variant-numeric: tabular-nums;
+}
+.api-tools .api-search {
+  width: min(100%, 21rem);
+  min-width: 0;
+}
+.api-ref .props {
+  table-layout: fixed;
+  line-height: 1.6;
+}
+.site-root .api-ref .props :is(td, th) {
+  padding: 14px 16px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.site-root .api-ref .props thead th:first-child {
+  width: 21%;
+}
+.site-root .api-ref .props thead th:nth-child(2) {
+  width: 31%;
+}
+.site-root .api-ref .props thead th:nth-child(3) {
+  width: 26%;
+}
+.site-root .api-ref .props tbody th {
+  background: none;
+  font-weight: 600;
+}
+.site-root .api-ref .props tbody td:last-child {
+  font-size: 13px;
+}
+.api-ref .props tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.api-ref .props th code {
+  color: var(--au-ink);
+}
+.api-ref .props td code {
+  font-size: 0.91em;
+}
+.api-no-match {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  flex-wrap: wrap;
+}
+@container (max-width: 750px) {
+  .api-tools .api-search {
+    width: 100%;
+  }
+  .site-root .api-ref .props,
+  .site-root .api-ref .props tbody {
+    display: block;
+  }
+  .api-ref .props thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .api-ref .props tbody tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-bottom: var(--rule);
+  }
+  .api-ref .props tbody tr:last-child {
+    border-bottom: none;
+  }
+  .site-root .api-ref .props tbody tr > :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .api-ref .props td[data-label] {
+    font-size: 13px;
+    color: var(--au-muted);
+  }
+  .api-ref .props td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    margin-inline-end: 10px;
+  }
+}
+@media (max-width: 730px) {
+  .site-root .masthead::after {
+    /* Keep the title readable when a narrow crop moves bright art under it. */
+    background: linear-gradient(
+      90deg,
+      var(--au-surface),
+      color-mix(in srgb, var(--au-surface) 86%, transparent) min(45%, 158px),
+      transparent min(87%, 355px)
+    );
+  }
+  .site-root[data-theme='neutral'] .scene .panorama {
+    object-position: 51% center;
+  }
+  .site-root .top .lang {
+    padding-inline-end: 4px;
+  }
+  .site-root .top .seals {
+    gap: clamp(0px, 0.55vw, 5px);
+    padding-inline: 6px;
+  }
+  .site-root .seals button {
+    width: clamp(30px, 8.95vw, 44px);
+    min-width: clamp(30px, 8.95vw, 44px);
+  }
+  .site-root .seals button svg {
+    width: clamp(23px, 7.1vw, 31px);
+  }
+  .site-root .journal-kicker {
+    font-size: 12px;
+    margin-bottom: 5px;
+    padding-block: 4px;
+  }
+  .site-root .mast-copy h1 {
+    margin-bottom: 8px;
+  }
+  .site-root .journal-launch {
+    gap: 9px;
+  }
+  .site-root .journal-launch > button {
+    min-width: 0;
+    min-height: 42px;
+  }
+  .site-root .journal-launch > a {
+    font-size: 14px;
+    gap: 6px;
+    min-height: 42px;
+    padding: 7px 12px;
+  }
+}
+@media (max-width: 410px) {
+  .site-root .top .brand {
+    font-size: 22px;
+    gap: 3px;
+  }
+  .site-root .top .brand > .loie-mark {
+    width: 31px;
+  }
+  .site-root .journal-launch > a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .site-root .top .brand {
+    font-size: 19px;
+  }
+  .site-root .top .brand > .loie-mark {
+    width: 27px;
+  }
+  .site-root .top .seals {
+    gap: 0;
+  }
+  .site-root .journal-launch > button {
+    padding-inline: 12px !important;
+  }
+}

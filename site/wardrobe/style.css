@@ -1,0 +1,53 @@
+.wardrobe-directory,
+.wardrobe-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.wardrobe-entry {
+  border-block-start: 1px solid var(--au-line);
+  padding-top: 15px;
+  gap: 6px;
+}
+.wardrobe-list-title,
+.wardrobe-entry-actions,
+.wardrobe-link,
+.wardrobe-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wardrobe-list-title {
+  justify-content: space-between;
+  font-size: 16px;
+}
+.wardrobe-swatches {
+  gap: 4px;
+}
+.wardrobe-swatches i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in srgb, var(--au-text) 22%, transparent);
+  border-radius: 50%;
+}
+.wardrobe-directory .wardrobe-entry-actions {
+  gap: 6px;
+  padding-block: 4px;
+}
+.wardrobe-entry-actions small {
+  margin-inline-end: auto;
+  color: var(--au-muted);
+  font-size: 13px;
+}
+.wardrobe-entry-actions .au-button {
+  padding-inline: 11px;
+}
+.wardrobe-link > :first-child {
+  flex: 1 1 148px;
+  min-width: 0;
+}
+.wardrobe-directory .au-button,
+.wardrobe-link input {
+  min-height: 36px;
+}

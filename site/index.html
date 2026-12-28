@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffbf3" />
+    <style>
+      html[data-loie-boot-dark] {
+        background: #13192b;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      // Match the app's saved preference before blocking styles and modules.
+      // Only a fixed flag is applied. No stored value becomes markup or CSS.
+      try {
+        const mode = JSON.parse(localStorage.getItem('aurelia.prefs.v1') || '{}')?.mode
+        if (mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.setAttribute('data-loie-boot-dark', '')
+      } catch {}
+    </script>
+    <title>Loie UI</title>
+    <meta
+      name="description"
+      content="Loie UI 是一套支持角色包换装的 React 组件库，提供可交互示例、工作台模板与中英文开发文档。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./loie.svg" />
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

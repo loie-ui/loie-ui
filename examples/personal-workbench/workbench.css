@@ -1,0 +1,108 @@
+.loie-tasks {
+  container: tasks / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 36px);
+  color: var(--au-text);
+  background: var(--au-surface);
+  border: 1px solid var(--au-edge);
+  border-radius: var(--au-radius);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--au-text) 6%, transparent);
+  overflow-wrap: anywhere;
+}
+.loie-task-heading,
+.loie-task-entry,
+.loie-task-tools,
+.loie-task-error,
+.loie-task-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.loie-task-heading h1 {
+  font-family: var(--au-display);
+  font-size: clamp(1.5rem, 5cqi, 2rem);
+  line-height: 1.25;
+  margin: 0;
+}
+.loie-task-heading span {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.loie-task-heading span,
+.loie-task-empty,
+.loie-tasks > small,
+.loie-task-list [data-done='true'] bdi {
+  color: var(--au-muted);
+}
+.loie-task-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+.loie-task-tools {
+  justify-content: space-between;
+}
+.loie-task-tools > :first-child {
+  min-width: 0;
+}
+.loie-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.loie-task-list > li {
+  border-block-start: 1px solid var(--au-edge);
+  padding-block: 8px;
+  flex-wrap: nowrap;
+}
+.loie-task-list label {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+}
+.loie-task-list input {
+  flex-shrink: 0;
+}
+.loie-task-list bdi {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.loie-task-list [data-done='true'] bdi {
+  text-decoration: line-through;
+}
+.loie-task-empty {
+  border-block: 1px solid var(--au-edge);
+  padding-block: 36px;
+  text-align: center;
+  margin: 0;
+}
+.loie-task-error {
+  margin: 0;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--au-danger);
+}
+.loie-task-error p {
+  flex-basis: 100%;
+  margin: 0;
+}
+@container tasks (max-width: 23rem) {
+  .loie-task-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .loie-task-tools {
+    column-gap: 4px;
+  }
+  .loie-task-tools .loie-task-undo {
+    min-width: 40px;
+    padding-inline: 0;
+    margin-inline-start: auto;
+  }
+  .loie-task-undo span {
+    display: none;
+  }
+}

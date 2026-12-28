@@ -1,0 +1,48 @@
+{
+  "name": "@loie-ui/characters",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Bounded character pack exchange and optional local collection for Loie UI",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./collection": {
+      "types": "./dist/collection.d.ts",
+      "import": "./dist/collection.js"
+    },
+    "./directory": {
+      "types": "./dist/directory.d.ts",
+      "import": "./dist/directory.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loie-ui/loie-ui.git",
+    "directory": "packages/characters"
+  },
+  "homepage": "https://loie-ui.github.io/loie-ui/",
+  "bugs": {
+    "url": "https://github.com/loie-ui/loie-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

@@ -1,0 +1,272 @@
+.au-wf {
+  --au-wf-pad: 16px;
+  --au-wf-gap: 12px;
+  --au-wf-mark: color-mix(in srgb, var(--au-note) 38%, var(--au-text));
+  --au-wf-rail: color-mix(in srgb, var(--au-line) 75%, transparent);
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius);
+  padding: var(--au-wf-pad);
+  background: var(--au-surface);
+  color: var(--au-text);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: start;
+  container: au-workflow / inline-size;
+}
+.au-wf[data-size='small'] {
+  --au-wf-pad: 11px;
+  --au-wf-gap: 8px;
+  font-size: 13px;
+}
+.au-wf[data-size='large'] {
+  --au-wf-pad: 20px;
+  --au-wf-gap: 16px;
+  font-size: 17px;
+}
+.au-wf :where(.au-wf-tools, .au-wf-buttons) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.au-wf .au-wf-tools {
+  justify-content: space-between;
+}
+.au-wf small {
+  font-size: max(0.86em, 12px);
+  color: var(--au-muted);
+}
+.au-wf [role='alert'] {
+  display: block;
+  color: var(--au-danger);
+  font-size: max(0.9em, 13px);
+}
+.au-wf strong > svg,
+.au-run-copy small > svg {
+  margin-inline-end: 0.45em;
+}
+.au-wf .au-button:focus-visible,
+.au-transcript-log:focus-visible,
+.au-branches [role='group']:focus-visible {
+  outline: 2px solid var(--au-focus);
+  outline-offset: 3px;
+}
+
+.au-wf .au-transcript-tools {
+  min-height: 31px;
+}
+.au-transcript-tools > strong {
+  flex: 1 1 100px;
+}
+.au-transcript-window[data-above] .au-transcript-log {
+  box-shadow: inset 0 10px 10px -10px color-mix(in srgb, var(--au-text) 25%, transparent);
+}
+.au-transcript-window {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--au-wf-gap);
+  min-height: 90px;
+}
+.au-transcript-log {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  border-block-start: 1px solid var(--au-wf-rail);
+  scrollbar-color: var(--au-line) transparent;
+  scrollbar-width: thin;
+}
+.au-transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--au-wf-gap);
+  padding-block: var(--au-wf-gap);
+  padding-inline: 4px 12px;
+}
+.au-transcript-row {
+  min-width: 0;
+  display: flow-root;
+}
+.au-transcript-row img {
+  max-width: 100%;
+}
+.au-transcript-log > p {
+  text-align: center;
+  color: var(--au-muted);
+}
+.au-transcript-window .au-transcript-latest {
+  flex: none;
+  align-self: end;
+  margin: 6px 3px 3px;
+  max-width: calc(100% - 6px);
+  white-space: normal;
+  background: var(--au-surface);
+  border-color: var(--au-wf-mark);
+  color: var(--au-wf-mark);
+  box-shadow: 0 3px 13px #13142025;
+}
+.au-transcript-latest span[id] {
+  margin-inline-end: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+.au-approval,
+.au-branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--au-wf-gap);
+}
+.au-approval .au-wf-tools strong {
+  font-size: 1.08em;
+}
+.au-approval .au-wf-tools code {
+  background: var(--au-soft);
+  border-radius: 5px;
+  color: var(--au-wf-mark);
+  padding: 3px 8px;
+  font-size: max(0.85em, 12px);
+}
+.au-approval .au-wf-buttons {
+  justify-content: flex-end;
+  gap: 12px;
+}
+.au-approval label {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+.au-approval textarea {
+  margin-block-start: calc(-0.35 * var(--au-wf-gap));
+}
+.au-approval-result {
+  border-radius: var(--au-radius);
+  background: color-mix(in srgb, var(--au-success) var(--au-wash, 9%), var(--au-surface));
+  color: var(--au-success);
+  padding: var(--au-wf-pad);
+}
+.au-approval-result[data-result='rejected'] {
+  color: var(--au-danger);
+  background: color-mix(in srgb, var(--au-danger) var(--au-wash, 8%), var(--au-surface));
+}
+.au-approval-result p {
+  white-space: pre-wrap;
+  color: var(--au-text);
+  margin: 5px 0 0;
+}
+.au-run {
+  margin: 0;
+  list-style: none;
+}
+.au-run > li {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--au-wf-gap);
+  position: relative;
+  --au-step-color: var(--au-muted);
+}
+.au-run > li[data-status='running'] {
+  --au-step-color: var(--au-wf-mark);
+}
+.au-run > li[data-status='success'] {
+  --au-step-color: var(--au-success);
+}
+.au-run > li[data-status='error'] {
+  --au-step-color: var(--au-danger);
+}
+.au-run > li:not(:last-child) {
+  padding-block-end: calc(1.6 * var(--au-wf-gap));
+}
+.au-run > li:not(:last-child):before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 27px;
+  bottom: 0;
+  width: 1px;
+  background: var(--au-wf-rail);
+}
+.au-run-dot {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: color-mix(in srgb, var(--au-step-color) 8%, var(--au-surface));
+  color: var(--au-step-color);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, currentColor 64%, transparent);
+}
+.au-run-copy {
+  display: flex;
+  align-items: center;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+  min-width: 0;
+}
+.au-run-copy small[role='status'] {
+  color: var(--au-step-color);
+}
+.au-run-copy .au-parallel {
+  color: var(--au-wf-mark);
+  background: var(--au-soft);
+  border-radius: 5px;
+  padding-inline: 5px;
+}
+.au-run-copy > div {
+  flex-basis: 100%;
+  color: var(--au-muted);
+  font-size: 0.95em;
+}
+.au-step-action {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+.au-branches [role='group'] {
+  font-variant-numeric: tabular-nums;
+  gap: 4px;
+}
+.au-branches .au-wf-tools {
+  border-block-start: 1px solid var(--au-wf-rail);
+  padding-block-start: var(--au-wf-gap);
+}
+@container au-workflow (max-width:360px) {
+  .au-run > li {
+    grid-template-columns: 27px minmax(0, 1fr);
+    row-gap: 5px;
+  }
+  .au-step-action {
+    grid-column: 2;
+    justify-items: start;
+  }
+  .au-approval .au-wf-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .au-approval .au-button {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-run-dot {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .au-run [data-status='running'] > .au-run-dot {
+    animation: au-wf-enter 0.34s var(--au-ease);
+  }
+  @keyframes au-wf-enter {
+    from {
+      transform: scale(0.85);
+      opacity: 0.8;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

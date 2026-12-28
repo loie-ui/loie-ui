@@ -1,0 +1,276 @@
+{
+  "version": "1.0.0",
+  "base": "./examples/",
+  "recipes": [
+    {
+      "id": "pack-switcher",
+      "zh": "给已有页面加角色选择",
+      "en": "Add a character picker to an existing page",
+      "keywords": [
+        "换肤",
+        "桌宠",
+        "目录",
+        "角色包",
+        "character",
+        "catalog",
+        "CharacterWardrobe"
+      ],
+      "uses": [
+        "Button",
+        "DeskCompanion"
+      ],
+      "optional": [
+        "@loie-ui/wardrobe",
+        "@loie-ui/characters"
+      ],
+      "files": [
+        "pack-switcher.tsx"
+      ],
+      "hostOwns": [
+        "approved catalog",
+        "per-account namespace",
+        "form state",
+        "companion position"
+      ],
+      "checks": [
+        "Only preview after a click and install after a second confirmation",
+        "Keep the form mounted and preserve draft, selection and focus",
+        "With a companion visible, click each input and switch at narrow widths"
+      ]
+    },
+    {
+      "id": "stream-and-choose",
+      "zh": "给现有表单接入流式回复、停止和选择",
+      "en": "Stream, stop and choose beside an existing form",
+      "keywords": [
+        "AI 助手",
+        "流式",
+        "停止",
+        "选项",
+        "assistant",
+        "cancel",
+        "choices"
+      ],
+      "uses": [
+        "Button",
+        "Sender",
+        "ShowChoices"
+      ],
+      "hooks": [
+        "useChatStream"
+      ],
+      "optional": [
+        "@loie-ui/markdown"
+      ],
+      "files": [
+        "stream-and-choose.tsx"
+      ],
+      "hostOwns": [
+        "transport frames",
+        "stable message IDs",
+        "offered actions",
+        "commit and retry"
+      ],
+      "checks": [
+        "Stop a partial reply and ignore later packets",
+        "Preserve the next draft during streaming and theme switches",
+        "Reject a missing or mismatched receipt, and let the user retry",
+        "Check that the message and retry control are visible before any automated clicks",
+        "Preserve original input lengths and save a long note without truncation",
+        "Never apply choices belonging to a previous response"
+      ]
+    },
+    {
+      "id": "ticket-copilot",
+      "zh": "工单问答与审批",
+      "en": "Ticket conversations and approval",
+      "keywords": [
+        "客服",
+        "工单",
+        "流式",
+        "断流续传",
+        "chat",
+        "tool approval",
+        "resume"
+      ],
+      "uses": [
+        "Table",
+        "Input",
+        "ChatTranscript",
+        "Sender",
+        "Citation",
+        "ToolApproval",
+        "ToolCall",
+        "ShowChoices",
+        "ChatBubble"
+      ],
+      "hooks": [
+        "useChatStream"
+      ],
+      "optional": [
+        "@loie-ui/markdown"
+      ],
+      "files": [
+        "copilot.tsx",
+        "copilot-session.ts",
+        "copilot.css"
+      ],
+      "hostOwns": [
+        "transport",
+        "actor authorization",
+        "idempotency",
+        "persistent history"
+      ],
+      "checks": [
+        "Keep bulk selection and internal notes separate from the active ticket",
+        "Switch tickets while streaming",
+        "Reject a late chunk after cancellation",
+        "Resume a partial answer at the last contiguous sequence",
+        "Retry in place without duplicating questions",
+        "Preserve the approval reason and draft while switching",
+        "Recheck an assignment without executing it again",
+        "Confirm a decision only once"
+      ]
+    },
+    {
+      "id": "stream-transport",
+      "zh": "接收 SSE 与 NDJSON 消息",
+      "en": "Read SSE and NDJSON messages",
+      "keywords": [
+        "续传",
+        "序号",
+        "SSE",
+        "NDJSON",
+        "useChatStream",
+        "readChatStream"
+      ],
+      "uses": [],
+      "hooks": [
+        "useChatStream"
+      ],
+      "optional": [],
+      "files": [
+        "read-chat-stream.ts"
+      ],
+      "hostOwns": [
+        "authenticated fetch",
+        "normalize provider events",
+        "stable message IDs",
+        "server replay"
+      ],
+      "checks": [
+        "Split UTF-8 across reads",
+        "Duplicate frame",
+        "Missing frame",
+        "Missing completion",
+        "Abort active reader"
+      ]
+    },
+    {
+      "id": "remote-table",
+      "zh": "服务端分页、筛选和跨页勾选",
+      "en": "Server paging and cross-page selection",
+      "keywords": [
+        "远程分页",
+        "服务端排序",
+        "筛选",
+        "remote",
+        "priority",
+        "row keys"
+      ],
+      "uses": [
+        "Table",
+        "Modal",
+        "Switch"
+      ],
+      "optional": [],
+      "files": [
+        "remote-table.tsx",
+        "remote-table.css"
+      ],
+      "hostOwns": [
+        "request cancellation",
+        "total",
+        "permissions",
+        "authoritative selection keys"
+      ],
+      "checks": [
+        "Open page 3",
+        "Sort then go back",
+        "Abort stale fetch",
+        "Check an ID across two pages",
+        "Read the primary action at 320px"
+      ]
+    },
+    {
+      "id": "streaming-markdown",
+      "zh": "分块接收与打字回显",
+      "en": "Chunked Markdown and typewriter playback",
+      "keywords": [
+        "增量",
+        "打字机",
+        "markdown",
+        "streaming",
+        "SSE"
+      ],
+      "uses": [
+        "Button",
+        "Space"
+      ],
+      "optional": [
+        "@loie-ui/markdown"
+      ],
+      "files": [
+        "stream-demo.tsx"
+      ],
+      "hostOwns": [
+        "decode transport frames",
+        "validate source IDs",
+        "cancel upstream"
+      ],
+      "checks": [
+        "Pause and resume",
+        "Complete a split code fence",
+        "Switch locale",
+        "Stop without replaying prior chunks"
+      ]
+    },
+    {
+      "id": "approval",
+      "zh": "模型调用前的人工确认",
+      "en": "User approval for tools",
+      "keywords": [
+        "审批",
+        "授权",
+        "approval",
+        "deny"
+      ],
+      "uses": [
+        "ToolApproval",
+        "ToolCall"
+      ],
+      "hooks": [
+        "useChatStream"
+      ],
+      "optional": [
+        "@loie-ui/markdown"
+      ],
+      "files": [
+        "copilot.tsx",
+        "copilot-session.ts",
+        "copilot.css"
+      ],
+      "hostOwns": [
+        "authorization on server",
+        "decision result",
+        "audit log",
+        "idempotency"
+      ],
+      "checks": [
+        "Verify approval ID and actor",
+        "Reject double submit",
+        "Handle network failure without implying approval"
+      ]
+    }
+  ]
+}

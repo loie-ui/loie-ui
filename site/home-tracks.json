@@ -1,0 +1,90 @@
+{
+  "classic": {
+    "idle": {
+      "src": "./loie-motion/classic-idle.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    },
+    "hello": {
+      "src": "./loie-motion/classic-hello.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "typing": {
+      "src": "./loie-motion/classic-typing.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "invalid": {
+      "src": "./loie-motion/classic-invalid.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "saved": {
+      "src": "./loie-motion/classic-saved.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "password": {
+      "src": "./loie-motion/classic-password.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    }
+  },
+  "chibi": {
+    "idle": {
+      "src": "./loie-motion/chibi-idle.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12
+    },
+    "hello": {
+      "src": "./loie-motion/chibi-hello.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "typing": {
+      "src": "./loie-motion/chibi-typing.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "invalid": {
+      "src": "./loie-motion/chibi-invalid.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "saved": {
+      "src": "./loie-motion/chibi-saved.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    },
+    "password": {
+      "src": "./loie-motion/chibi-password.webp",
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 18
+    }
+  }
+}

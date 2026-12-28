@@ -1,0 +1,252 @@
+/* The official site's host is deliberately separate from the optional
+   companion in an application. Neither a theme nor a pack sets its z-index. */
+.site-corner:not([hidden]),
+.site-corner .site-corner-theme {
+  display: contents;
+}
+.site-corner[hidden],
+body:has(dialog[open]) .site-corner {
+  display: none;
+}
+.site-corner[data-avoid-focus] .site-buddy {
+  visibility: hidden;
+}
+.site-corner[data-crossing] .site-buddy[data-settling] button,
+.site-corner[data-crossing] .site-buddy[data-settling] .au-companion-controls::after {
+  pointer-events: none;
+}
+/* Leave a clear landing space after the last action on dense pages. Only
+   the website reserves it. Exported templates keep their original layout. */
+.site-root .site-stage:has(+ .site-corner) > :is(.page, .example, .journal, .guide) {
+  padding-block-end: calc(144px + env(safe-area-inset-bottom, 0px));
+}
+.site-root .site-corner .site-buddy[data-placement='floating'] {
+  --corner-edge: max(12px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px));
+  --au-pet-gutter: var(--corner-edge);
+  --au-pet-y: calc(100dvh - 100% - max(10px, env(safe-area-inset-bottom, 0px)) - var(--site-rise, 0px));
+  --corner-bound: min(clamp(144px, 13.4vw, 210px), 38dvh);
+  --corner-size: var(--corner-bound);
+  z-index: 4;
+  color: var(--au-text);
+}
+.site-root .site-corner .site-buddy[data-placement='floating']:not([data-peek], [data-collapsed='true']) {
+  --au-pet-height: var(--corner-size);
+  --au-pet-ratio: 0.75;
+  width: var(--corner-bound);
+  grid-template-columns: 100%;
+  padding-top: 40px;
+  gap: 0;
+}
+/* Keep a fixed outer measurement in crowded corners. Only the active figure
+   and its hit area shrink, so ResizeObserver cannot alternate the two sizes. */
+.site-root
+  .site-corner[data-compact]
+  .site-buddy[data-placement='floating']:not([data-peek], [data-collapsed='true']) {
+  --corner-size: 78px;
+}
+.site-corner[data-compact] .site-buddy:not([data-peek]) .au-companion-figure {
+  justify-self: end;
+  margin-inline-end: 8px;
+}
+.site-corner[data-compact] .site-buddy:not([data-peek]) .au-companion-speech {
+  max-width: 138px;
+  left: auto;
+  right: -8px;
+  translate: none;
+}
+.site-corner[data-compact] .site-buddy .au-companion-speech::after {
+  left: auto;
+  right: 26px;
+}
+.site-root
+  .site-corner[data-compact]
+  .site-buddy:not([data-peek], [data-collapsed='true'])
+  .au-companion-controls {
+  left: auto;
+  right: 76px;
+  bottom: 6px;
+}
+.site-root .site-corner[data-compact] .site-buddy:not([data-peek]) .au-companion-minimize {
+  top: -28px;
+}
+.site-corner .site-buddy:not([data-peek]) .au-companion-figure {
+  grid-area: 1 / 1;
+}
+.site-corner
+  .site-buddy:not([data-peek], [data-grip])
+  .au-companion-performance:not([data-clip='peek'], [data-clip='lift'], [data-clip='tug']),
+.site-corner .site-buddy:not([data-peek]) .au-ca .au-loie-portrait {
+  position: absolute;
+  inset: 0 auto auto calc(50% - var(--corner-size) / 2);
+  height: var(--corner-size);
+  width: var(--corner-size);
+  margin: 0;
+  mask-image: linear-gradient(#000 92%, transparent);
+  filter: drop-shadow(0 3px 5px #0818391a);
+}
+.site-corner .site-buddy:not([data-peek]) .au-ca .au-loie-portrait {
+  aspect-ratio: auto;
+  background: var(--corner-still, none) center bottom / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+}
+.site-corner[data-mark] .site-buddy:not([data-peek]) .au-ca .au-loie-portrait {
+  background-size: 44%;
+  background-position: center;
+}
+.site-corner .au-loie-accent,
+.site-corner .au-loie-portrait::before,
+.site-corner .au-loie-portrait::after {
+  display: none;
+}
+.site-corner .au-companion-speech {
+  max-width: min(156px, var(--corner-size));
+  font-size: 13px;
+  line-height: 1.3;
+}
+.site-corner .site-buddy:not([data-collapsed='true']) .au-companion-controls {
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 0;
+  display: flex;
+  margin: auto;
+  width: max-content;
+  border: 1px solid var(--au-edge);
+  box-shadow: 0 3px 11px #071b3615;
+}
+.site-corner .site-buddy:not([data-peek]) .au-companion-minimize {
+  top: 1px;
+  right: 0;
+  width: 32px;
+  height: 32px;
+}
+.site-corner .site-buddy:not([data-collapsed='true']):not(:hover, :focus-within) .au-companion-controls,
+.site-corner .site-buddy[data-dragging] .au-companion-controls {
+  visibility: hidden;
+  pointer-events: none;
+}
+.site-corner .site-buddy[data-collapsed='true'] .au-companion-controls {
+  border: 1px solid var(--au-edge);
+  background: var(--au-surface);
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: 0 4px 14px #0e173226;
+}
+.site-corner .site-buddy[data-collapsed='true'] .au-companion-controls button {
+  background: var(--corner-logo) center/28px auto no-repeat;
+  width: 44px;
+  height: 44px;
+}
+.site-corner .site-buddy[data-collapsed='true'] .au-companion-controls button svg {
+  opacity: 0;
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .site-root .site-corner .site-buddy[data-placement='floating'] {
+    --corner-bound: min(clamp(100px, 25vw, 140px), 38dvh);
+    --corner-edge: max(5px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px));
+  }
+  .site-corner .au-companion-speech {
+    font-size: 12px;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+  .site-corner .au-companion-speech svg {
+    display: none;
+  }
+  .site-corner .site-buddy:not([data-peek]) .au-companion-minimize {
+    right: 0;
+    top: -15px;
+  }
+}
+@media (hover: none) {
+  .site-root .site-corner .site-buddy:not([data-dragging]) .au-companion-minimize {
+    display: inline-flex;
+  }
+  .site-corner .site-buddy .au-companion-minimize:after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+}
+@media (forced-colors: active) {
+  .site-corner .site-buddy[data-collapsed='true'] .au-companion-controls button {
+    background: none;
+  }
+  .site-corner .site-buddy[data-collapsed='true'] .au-companion-controls button svg {
+    opacity: 1;
+  }
+}
+
+/* Only validated, immutable pixel planes are handed to the corner player.
+   The host owns the window. Gesture cells keep their original contact geometry. */
+.site-corner[data-source='pack']
+  .site-buddy:not([data-peek], [data-grip])
+  .au-companion-body
+  > :is(.au-companion-portrait, .au-companion-atlas):not(
+    [data-clip='peek'],
+    [data-clip='lift'],
+    [data-clip='tug']
+  ) {
+  position: absolute;
+  inset: 0 auto auto calc(50% - var(--corner-size) / 2);
+  width: var(--corner-size);
+  height: var(--corner-size);
+  object-fit: contain;
+  object-position: center bottom;
+  mask-image: linear-gradient(#000 94%, transparent);
+}
+.site-corner[data-source='pack'][data-portrait='full']
+  .site-buddy:not([data-peek], [data-grip])
+  .au-companion-body
+  > :is(.au-companion-portrait, .au-companion-atlas):not(
+    [data-clip='peek'],
+    [data-clip='lift'],
+    [data-clip='tug']
+  ) {
+  /* Show the upper part of a reviewed full-body sheet in the same square
+     dock. This never changes the pack, the selected variant or its consent. */
+  object-fit: cover;
+  object-position: center top;
+}
+/* Armor can add a third button. Expand toward the page interior, leaving
+   the face and drag target clear even on a 320px touch screen. */
+.site-root .site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls {
+  --corner-tools-edge: calc(var(--corner-size) * 0.91);
+  inset-inline: auto;
+  right: var(--corner-tools-edge);
+  bottom: 4px;
+  max-width: none;
+  flex-wrap: nowrap;
+}
+.site-root
+  .site-corner[data-source='pack'][data-docked-left]
+  .site-buddy[data-collapsed='false']
+  .au-companion-controls {
+  right: auto;
+  left: var(--corner-tools-edge);
+}
+.site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 100%;
+  width: 12px;
+  pointer-events: auto;
+}
+.site-corner[data-source='pack'][data-docked-left]
+  .site-buddy[data-collapsed='false']
+  .au-companion-controls::after {
+  left: auto;
+  right: 100%;
+}
+.site-corner[data-source='pack'] .site-buddy:not([data-collapsed='true']) .au-companion-controls button {
+  min-width: 30px;
+  min-height: 32px;
+}
+@media (hover: none) {
+  .site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}

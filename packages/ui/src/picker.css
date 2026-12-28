@@ -1,0 +1,355 @@
+.au-pick {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  color: var(--au-text);
+}
+.au-pick > .au-input.au-select {
+  width: 100%;
+  margin: 0;
+  min-height: var(--au-field-h, 42px);
+  font-size: var(--au-field-font, 1em);
+}
+.au-pick:has(.au-pick-clear) > .au-input.au-select:not([size]) {
+  padding-inline-end: 68px;
+}
+.au-pick[data-open] > .au-input.au-select {
+  border-color: var(--au-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--au-primary) 16%, transparent);
+}
+.au-pick-clear {
+  position: absolute;
+  inset-inline-end: 35px;
+  top: calc(50% - 13px);
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--au-muted);
+  border-radius: 50%;
+}
+.au-pick-clear:hover {
+  background: var(--au-soft);
+}
+.au-pick > .au-input.au-multi-source {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* A tap on the transparent native list must open the picker. Chromium
+   otherwise selects the invisible option under the finger before click. */
+.au-pick > .au-multi-source > option {
+  pointer-events: none;
+}
+.au-pick-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--au-field-h);
+  padding: 5px 42px 5px 10px;
+  border-radius: var(--au-radius);
+  border: 1px solid var(--au-rim);
+  background: var(--au-surface) var(--au-select-indicator) right 14px center/16px no-repeat;
+  pointer-events: none;
+}
+.au-pick-tags:dir(rtl) {
+  background-position: left 14px center;
+  padding-inline: 10px 42px;
+}
+.au-pick:has(.au-pick-clear) .au-pick-tags {
+  padding-inline-end: 64px;
+}
+.au-pick-tags > span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9em;
+  padding: 2px 9px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--au-soft);
+  color: var(--au-ink);
+  border-radius: calc(var(--au-radius) * 0.6);
+}
+.au-pick-tags > small {
+  color: var(--au-muted);
+  font-size: 0.94em;
+}
+.au-multi-source:focus-visible + .au-pick-tags,
+.au-pick[data-open] .au-pick-tags {
+  outline: 2px solid var(--au-focus);
+  outline-offset: 1px;
+}
+.au-multi-source:disabled + .au-pick-tags {
+  opacity: 0.55;
+}
+.au-pick-popup {
+  position: fixed;
+  inset: auto;
+  visibility: hidden;
+  z-index: 1300;
+  margin: 0;
+  max-width: calc(100vw - 20px);
+  padding: 6px;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 6px;
+  isolation: isolate;
+  box-shadow:
+    0 12px 36px #1a0f2221,
+    0 3px 6px #1a0f2214,
+    inset 0 0 0 2px var(--au-surface),
+    inset 0 0 0 3px var(--au-edge);
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius);
+  background: var(--au-surface);
+  color: var(--au-text);
+  font: inherit;
+  font-size: var(--au-field-font, 15px);
+  line-height: 1.45;
+  transform-origin: top center;
+}
+.au-pick-popup:popover-open {
+  display: flex;
+}
+.au-pick-popup:not([popover]) {
+  display: flex;
+}
+.au-pick-popup[data-side='top'] {
+  transform-origin: bottom center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-pick-popup[data-side] {
+    animation: au-pick-enter 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes au-pick-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.985) translateY(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.au-pick-find,
+.au-pick-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-inline: 6px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--au-edge);
+  color: var(--au-muted);
+}
+.au-pick-find input {
+  border: 0;
+  outline: none !important;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--au-text);
+  font: inherit;
+}
+.au-pick-find:focus-within {
+  border-color: var(--au-ink);
+}
+@media (forced-colors: active) {
+  .au-pick-find:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.au-pick-summary {
+  border: 0;
+  border-top: 1px solid var(--au-edge);
+  justify-content: space-between;
+  font-size: 0.87em;
+  padding-block: 4px;
+}
+.au-pick-summary button {
+  border: 0;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: var(--au-ink);
+  background: var(--au-soft);
+  border-radius: var(--au-radius);
+}
+.au-pick-columns {
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--au-line) transparent;
+}
+.au-pick-column {
+  min-width: min(136px, 75%);
+  flex: 1 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.au-pick-column + .au-pick-column {
+  border-inline-start: 1px solid var(--au-edge);
+}
+.au-pick-group,
+.au-pick-empty {
+  padding: 10px 12px 6px;
+  color: var(--au-muted);
+  font-size: 0.84em;
+  letter-spacing: 0.025em;
+}
+.au-pick-empty {
+  flex: 1;
+  text-align: center;
+  padding-block: 26px;
+}
+.au-pick-popup [role='option'] {
+  border-radius: max(4px, calc(var(--au-radius) * 0.67));
+  display: flex;
+  align-items: center;
+  min-height: var(--au-field-h, 40px);
+  padding: 7px 12px;
+  gap: 9px;
+  margin: 2px;
+  cursor: pointer;
+  transition:
+    background-color var(--au-color-duration, 0.12s) ease,
+    color var(--au-color-duration, 0.12s) ease;
+  position: relative;
+}
+.au-pick-popup [role='option'][aria-selected='true'] {
+  background: var(--au-soft);
+  color: var(--au-ink);
+  font-weight: 650;
+}
+.au-pick-popup [role='option'][data-parent] {
+  color: var(--au-ink);
+  background: color-mix(in srgb, var(--au-tint) 66%, transparent);
+}
+.au-pick-popup [role='option'][data-active] {
+  outline: 1px solid var(--au-line);
+  outline-offset: -1px;
+}
+.au-pick-popup [role='option'][aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .au-pick-popup [role='option'][aria-disabled='false']:hover {
+    background: color-mix(in srgb, var(--au-tint) 70%, var(--au-surface));
+    color: var(--au-ink);
+  }
+  .au-pick-popup [role='option']:hover .au-pick-label {
+    transform: translateX(2px);
+  }
+}
+.au-pick-label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  transition: transform 0.14s var(--au-ease);
+}
+.au-pick-label small {
+  display: block;
+  font-size: 0.82em;
+  font-weight: 400;
+  color: var(--au-muted);
+}
+.au-pick-expander,
+.au-pick-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.au-pick-expander {
+  height: 26px;
+  width: 22px;
+  border-radius: 6px;
+}
+.au-pick-expander:hover {
+  background: var(--au-edge);
+}
+.au-pick-box {
+  border: 1px solid var(--au-line);
+  border-radius: 5px;
+}
+.au-pick-popup [aria-selected='true'] .au-pick-box {
+  background: var(--au-primary);
+  color: var(--au-on-primary);
+  border-color: var(--au-primary);
+}
+.au-attributes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 12px;
+  align-items: start;
+}
+@container (max-width:520px) {
+  .au-attributes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .au-attributes > :nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 620px) {
+  .au-attributes {
+    grid-template-columns: 1fr;
+  }
+  .au-pick-find input {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .au-pick-popup [role='option'],
+  .au-pick > .au-input.au-select,
+  .au-pick-tags {
+    min-height: 44px;
+  }
+}
+.au-cascade-back {
+  display: none;
+}
+.au-pick-popup [aria-setsize] .au-pick-label {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (max-width: 490px) {
+  .au-pick-columns[data-cascade='true'] .au-pick-column:not(:last-child) {
+    display: none;
+  }
+  .au-pick-columns[data-cascade='true'] .au-pick-column:last-child {
+    border: 0;
+  }
+  .au-cascade-back {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: start;
+    border: 0;
+    border-bottom: 1px solid var(--au-edge);
+    color: var(--au-ink);
+    background: none;
+    padding: 8px;
+  }
+}

@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+}
+.shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+.shop-top,
+.shop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.shop-top h1 {
+  margin: 0 auto 0 0;
+  font-size: 22px;
+}
+.shop h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.shop p {
+  margin: 8px 0 0;
+}
+.shop-row + *,
+* + .shop-row {
+  margin-top: 10px;
+}
+.shop section {
+  min-width: 0;
+}
+.shop .au-d-image {
+  width: 160px;
+}

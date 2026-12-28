@@ -1,0 +1,154 @@
+/* Explicit entry next to the pack picker. The trigger is not inside the
+   draggable overlay, so it survives a crowded page or a minimized pet. */
+.site-root .settings .site-open-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  color: var(--au-ink);
+  background: var(--au-soft);
+  border: 1px solid var(--au-edge);
+  border-radius: 999px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  font:
+    600 14px/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.site-root .settings .site-open-actions:hover {
+  color: var(--au-text);
+  border-color: var(--au-focus);
+}
+.site-actions-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 18px;
+}
+.site-actions-body .loie-pack-actions {
+  margin-top: 0;
+}
+.site-actions-body .loie-pack-portrait {
+  scroll-margin-block: 6px;
+  align-self: center;
+}
+.site-actions-body[data-bust] .loie-pack-portrait .au-companion[data-placement='inline'] {
+  --au-pet-height: min(228px, 42dvh);
+  --au-pet-ratio: 1;
+}
+/* Bust sheets are square. Keep the full painted cell instead of the
+   narrower 3:4 crop used for standing performances. */
+.site-actions-body[data-bust] .au-companion[data-placement='inline'] .au-companion-performance {
+  inset-inline: 0;
+  width: 100%;
+}
+.site-actions-body .loie-pack-controls {
+  padding: 0;
+  gap: 12px;
+}
+.site-actions-body .loie-pack-moves {
+  gap: 7px;
+}
+.site-actions-dialog .site-actions-note {
+  margin: 18px 0 0;
+  padding-block-start: 12px;
+  border-top: 1px solid var(--au-edge);
+  color: var(--au-muted);
+  line-height: 1.6;
+  font-size: 13px;
+}
+@media (max-width: 1359px) {
+  .site-root .settings .site-open-actions span {
+    display: none;
+  }
+  .site-root .settings .site-open-actions {
+    padding: 0;
+  }
+}
+@media (max-width: 650px) {
+  .site-actions-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .site-actions-dialog .au-dialog-body {
+    padding: 12px 14px 18px;
+  }
+  .site-actions-dialog .site-actions-body .loie-pack-portrait .au-companion[data-placement='inline'] {
+    --au-pet-height: clamp(104px, 22dvh, 174px);
+    padding-block-start: 32px;
+  }
+  .site-actions-body .loie-pack-controls {
+    gap: 8px;
+  }
+  .site-actions-dialog .au-dialog-head {
+    padding: 10px 16px;
+  }
+  .site-actions-body .loie-pack-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+  }
+  .site-actions-body .loie-pack-controls > * {
+    grid-column: 1 / -1;
+  }
+  .site-actions-body .loie-pack-controls > .au-check {
+    grid-column: 1;
+    gap: 6px;
+  }
+  .site-actions-body .loie-pack-controls > .au-check + .loie-pack-transport {
+    grid-column: 2;
+  }
+  .site-actions-body .loie-pack-actions .au-segmented {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .site-actions-body:lang(en) .loie-pack-actions .au-segmented {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .site-actions-body .loie-pack-moves {
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .site-actions-dialog .site-actions-note {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 415px) {
+  .site-actions-dialog .loie-pack-transport svg {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (min-width: 500px) {
+  .site-actions-dialog .site-actions-body {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  }
+  .site-actions-body .loie-pack-actions .au-segmented {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 445px) {
+  .site-root .settings .site-open-actions {
+    min-width: 30px;
+    min-height: 30px;
+  }
+  .site-root .welcome-top .settings .site-open-actions {
+    margin-inline-start: 3px;
+  }
+}
+@media (max-width: 389px) {
+  .site-root :is(.top, .welcome-top):has(.site-open-actions) .brand > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .site-root :is(.top, .welcome-top):has(.site-open-actions) .brand .loie-mark {
+    display: block;
+    width: 26px;
+  }
+}

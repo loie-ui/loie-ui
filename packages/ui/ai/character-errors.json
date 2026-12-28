@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "package": "@loie-ui/characters",
+  "version": "1.0.0",
+  "errors": [
+    {
+      "code": "MAGIC",
+      "source": "file",
+      "descZh": "文件头或容器版本无法识别。",
+      "descEn": "Unknown file header or container version.",
+      "recoveryZh": "确认选择了 .aur，并向作者核对适用的读取器版本。",
+      "recoveryEn": "Select the .aur file and check the reader version with the author."
+    },
+    {
+      "code": "FORMAT",
+      "source": "file",
+      "descZh": "清单格式标识不匹配。",
+      "descEn": "Unexpected manifest format.",
+      "recoveryZh": "使用兼容的角色包导出器重新导出。",
+      "recoveryEn": "Export with a compatible character pack writer."
+    },
+    {
+      "code": "SCHEMA",
+      "source": "file",
+      "descZh": "清单版本不支持当前内容。",
+      "descEn": "Unsupported manifest schema for this content.",
+      "recoveryZh": "检查读取器与所需功能对应的版本。",
+      "recoveryEn": "Check the reader and the schema required for the features in use."
+    },
+    {
+      "code": "CHECKSUM",
+      "source": "file",
+      "descZh": "文件校验和不匹配。",
+      "descEn": "The checksum does not match.",
+      "recoveryZh": "停止导入，从可信来源重新获取文件。",
+      "recoveryEn": "Stop the import and obtain a fresh copy from a trusted source."
+    },
+    {
+      "code": "LENGTH",
+      "source": "file",
+      "descZh": "文件被截断或含多余字节。",
+      "descEn": "Truncated file or extra bytes.",
+      "recoveryZh": "核对完整文件长度并重新下载。",
+      "recoveryEn": "Check the file length and download the complete file."
+    },
+    {
+      "code": "SIZE",
+      "source": "file",
+      "descZh": "文件、清单或缓冲区超出允许范围。",
+      "descEn": "Invalid file, manifest or buffer size.",
+      "recoveryZh": "单文件最多 16 MiB。减小资源并使用非共享缓冲区。",
+      "recoveryEn": "Keep each file within 16 MiB. Reduce assets and use an unshared buffer."
+    },
+    {
+      "code": "CRYPTO",
+      "source": "file",
+      "descZh": "当前环境无法完成摘要校验。",
+      "descEn": "The environment could not verify the digest.",
+      "recoveryZh": "保留原文件，检查安全上下文和摘要能力。换站点后可能需要重新导入。",
+      "recoveryEn": "Keep the file and check secure context and digest support. Changing origin may require a fresh import."
+    },
+    {
+      "code": "UTF8",
+      "source": "file",
+      "descZh": "清单不是有效的 UTF-8。",
+      "descEn": "Manifest is not valid UTF-8.",
+      "recoveryZh": "使用 UTF-8 重新导出。",
+      "recoveryEn": "Export the manifest as UTF-8."
+    },
+    {
+      "code": "JSON",
+      "source": "file",
+      "descZh": "清单中的 JSON 不合法或使用了不支持的值。",
+      "descEn": "Malformed JSON or unsupported JSON value.",
+      "recoveryZh": "检查清单结构并重新导出。",
+      "recoveryEn": "Check the manifest structure and export again."
+    },
+    {
+      "code": "DEPTH",
+      "source": "file",
+      "descZh": "清单嵌套层级过多。",
+      "descEn": "The manifest is nested too deeply.",
+      "recoveryZh": "按当前清单结构移除多余层级。",
+      "recoveryEn": "Remove nesting outside the supported schema."
+    },
+    {
+      "code": "DUPLICATE",
+      "source": "file",
+      "descZh": "清单存在重复字段。",
+      "descEn": "The manifest contains duplicate fields.",
+      "recoveryZh": "同一对象中每个字段只保留一个。",
+      "recoveryEn": "Keep each property once per object."
+    },
+    {
+      "code": "FIELDS",
+      "source": "file",
+      "descZh": "对象含未知、缺少或无效字段。",
+      "descEn": "Unexpected, missing or invalid field.",
+      "recoveryZh": "检查 field 指向的对象，只传允许的数据属性。",
+      "recoveryEn": "Check the object at field and use only supported data properties."
+    },
+    {
+      "code": "ARRAY",
+      "source": "file",
+      "descZh": "列表格式或长度不符。",
+      "descEn": "Invalid list shape or length.",
+      "recoveryZh": "检查条目数和空缺索引。",
+      "recoveryEn": "Check the number of entries and remove array holes."
+    },
+    {
+      "code": "ENUM",
+      "source": "file",
+      "descZh": "选项值超出允许范围。",
+      "descEn": "Unsupported option.",
+      "recoveryZh": "使用当前类型列出的值。",
+      "recoveryEn": "Use a value from the current type."
+    },
+    {
+      "code": "ID",
+      "source": "file",
+      "descZh": "发布方或包标识不合法。",
+      "descEn": "Invalid publisher or pack ID.",
+      "recoveryZh": "检查标识格式和保留名称。",
+      "recoveryEn": "Check identifier format and reserved names."
+    },
+    {
+      "code": "VERSION",
+      "source": "file",
+      "descZh": "内容版本格式不正确。",
+      "descEn": "Invalid content version.",
+      "recoveryZh": "使用三段数字版本，例如 1.0.0。",
+      "recoveryEn": "Use a three-part numeric version such as 1.0.0."
+    },
+    {
+      "code": "TEXT",
+      "source": "file",
+      "descZh": "显示文本不符合字符、长度或语言要求。",
+      "descEn": "Invalid display characters, length or language pair.",
+      "recoveryZh": "按字段限制修正文本和双语名称。",
+      "recoveryEn": "Correct the field text and bilingual names."
+    },
+    {
+      "code": "REQUIRED",
+      "source": "file",
+      "descZh": "读取器不认识某个必需能力。",
+      "descEn": "A required capability is unknown.",
+      "recoveryZh": "升级读取器，或请作者导出兼容版本。",
+      "recoveryEn": "Upgrade the reader or request a compatible export."
+    },
+    {
+      "code": "CAPABILITY",
+      "source": "file",
+      "descZh": "功能声明缺失、重复或与资源不符。",
+      "descEn": "Capability declarations are missing, duplicated or inconsistent.",
+      "recoveryZh": "核对 required、optional 与实际资源。",
+      "recoveryEn": "Compare required and optional capabilities with the actual assets."
+    },
+    {
+      "code": "SLOTS",
+      "source": "file",
+      "descZh": "立绘或动作的资源槽与声明不一致。",
+      "descEn": "Asset slots disagree with the declared features.",
+      "recoveryZh": "检查两种比例的配对资源及其依赖。",
+      "recoveryEn": "Check paired assets for both variants and their dependencies."
+    },
+    {
+      "code": "COLOR",
+      "source": "file",
+      "descZh": "色值格式无效。",
+      "descEn": "Invalid colour format.",
+      "recoveryZh": "使用六位十六进制颜色 #RRGGBB。",
+      "recoveryEn": "Use six-digit hexadecimal colours in #RRGGBB form."
+    },
+    {
+      "code": "CONTRAST",
+      "source": "file",
+      "descZh": "色对对比度不足。",
+      "descEn": "Insufficient colour contrast.",
+      "recoveryZh": "调整对应前景和底色，普通文字至少 4.5∶1，焦点至少 3∶1。",
+      "recoveryEn": "Adjust both colours. Meet 4.5:1 for normal text and 3:1 for focus."
+    },
+    {
+      "code": "POLARITY",
+      "source": "file",
+      "descZh": "正文亮暗方向与模式不匹配。",
+      "descEn": "Text polarity does not match the mode.",
+      "recoveryZh": "浅色模式用深字，深色模式用浅字。",
+      "recoveryEn": "Use darker text for light mode and lighter text for dark mode."
+    },
+    {
+      "code": "VIVID_PAIR",
+      "source": "file",
+      "descZh": "高饱和红蓝色搭配影响阅读。",
+      "descEn": "Saturated red and blue compete for attention.",
+      "recoveryZh": "降低饱和度，检查实际文字与背景。",
+      "recoveryEn": "Reduce saturation and inspect the rendered text and background."
+    },
+    {
+      "code": "RADIUS",
+      "source": "file",
+      "descZh": "基础圆角超出范围。",
+      "descEn": "Radius is outside the supported range.",
+      "recoveryZh": "使用 2 至 20 的整数像素值。",
+      "recoveryEn": "Use an integer between 2 and 20 pixels."
+    },
+    {
+      "code": "DIMENSIONS",
+      "source": "file",
+      "descZh": "图像或动作尺寸不合规。",
+      "descEn": "Invalid image or clip dimensions.",
+      "recoveryZh": "核对当前读取器的宽、高和像素预算。",
+      "recoveryEn": "Check width, height and total pixels against the reader limits."
+    },
+    {
+      "code": "PIXELS",
+      "source": "file",
+      "descZh": "像素数据不符合声明。",
+      "descEn": "Invalid pixel data.",
+      "recoveryZh": "核对 RGBA 通道和字节长度。",
+      "recoveryEn": "Check RGBA channels and byte length."
+    },
+    {
+      "code": "TRANSPARENT",
+      "source": "file",
+      "descZh": "立绘或动作帧完全透明。",
+      "descEn": "A portrait or frame is fully transparent.",
+      "recoveryZh": "检查每一帧都有可见内容。",
+      "recoveryEn": "Verify that every frame has visible content."
+    },
+    {
+      "code": "MOTION_IDLE",
+      "source": "file",
+      "descZh": "动作轨道缺少待机片段。",
+      "descEn": "A motion track is missing its idle clip.",
+      "recoveryZh": "给每条轨道提供 idle，或移除空轨道。",
+      "recoveryEn": "Provide idle for every track or remove empty tracks."
+    },
+    {
+      "code": "MOTION_TIMING",
+      "source": "file",
+      "descZh": "动作帧数或帧率不合规。",
+      "descEn": "Invalid frame count or playback rate.",
+      "recoveryZh": "按动作限制调整 frames 和 fps。",
+      "recoveryEn": "Adjust frames and fps to the clip limits."
+    },
+    {
+      "code": "MOTION_PALETTE",
+      "source": "file",
+      "descZh": "动作调色板结构不合法。",
+      "descEn": "Invalid motion palette.",
+      "recoveryZh": "核对调色板格式和透明色项。",
+      "recoveryEn": "Check palette layout and the transparent entry."
+    },
+    {
+      "code": "MOTION_INDICES",
+      "source": "file",
+      "descZh": "索引帧数据长度不正确。",
+      "descEn": "Invalid indexed frame data.",
+      "recoveryZh": "核对帧数、宽高与索引数据。",
+      "recoveryEn": "Check frame count, dimensions and indices."
+    },
+    {
+      "code": "STORAGE_UNAVAILABLE",
+      "source": "collection",
+      "descZh": "本地存储不可用。",
+      "descEn": "Storage is unavailable.",
+      "recoveryZh": "检查浏览器权限和可用空间，保留原件再重读。",
+      "recoveryEn": "Check permissions and free space. Keep the original file and retry reading."
+    },
+    {
+      "code": "STORAGE_INVALID",
+      "source": "collection",
+      "descZh": "存储选项或本地目录无效。",
+      "descEn": "Invalid storage options or catalog.",
+      "recoveryZh": "核对存储选项。仅从内存集合转存，目录损坏时保留原件并检查备份。",
+      "recoveryEn": "Check the storage options. Transfer only from memory. For an invalid catalog, preserve the originals and check backups."
+    },
+    {
+      "code": "BROWSER_CONFLICT",
+      "source": "collection",
+      "descZh": "浏览器已有不同的角色包、备份或搭配，未覆盖。",
+      "descEn": "The browser already holds different packs, backups or selections. Nothing was replaced.",
+      "recoveryZh": "保留当前页面，可先导出本次使用的包，再单独核对浏览器中的记录。",
+      "recoveryEn": "Keep this page open. Export the session packs and review the browser collection separately."
+    },
+    {
+      "code": "LIMIT",
+      "source": "collection",
+      "descZh": "本地仓库或待处理数据达到限制。",
+      "descEn": "A collection or pending input limit was reached.",
+      "recoveryZh": "等待当前操作完成，核对总容量和包数。",
+      "recoveryEn": "Wait for current work to finish and check collection size and count."
+    },
+    {
+      "code": "STALE",
+      "source": "collection",
+      "descZh": "预览之后内容或所选版本已变。",
+      "descEn": "Content or selection changed since preview.",
+      "recoveryZh": "重新读取、预览，再请用户确认。",
+      "recoveryEn": "Reload the catalog and preview again before asking for confirmation."
+    },
+    {
+      "code": "VERSION_CONFLICT",
+      "source": "collection",
+      "descZh": "同一版本已有不同内容。",
+      "descEn": "The installed version has different bytes.",
+      "recoveryZh": "核对来源和摘要，请作者发布新版本。",
+      "recoveryEn": "Compare source and digest. Request a new release from the author."
+    },
+    {
+      "code": "DOWNGRADE",
+      "source": "collection",
+      "descZh": "安装目标早于已装版本。",
+      "descEn": "The requested version is older than the installed one.",
+      "recoveryZh": "检查是否有可回退版本，向用户确认。",
+      "recoveryEn": "Check whether rollback is available and ask before reverting."
+    },
+    {
+      "code": "NOT_FOUND",
+      "source": "collection",
+      "descZh": "请求的记录不存在。",
+      "descEn": "The requested record is missing.",
+      "recoveryZh": "重新读取清单并核对 publisher/id。",
+      "recoveryEn": "Reload the list and verify publisher/id."
+    },
+    {
+      "code": "NO_COMPANION",
+      "source": "collection",
+      "descZh": "所选包没有可用桌宠。",
+      "descEn": "This pack has no usable companion.",
+      "recoveryZh": "改为仅配色、关闭桌宠或选择另一份立绘。",
+      "recoveryEn": "Use colours only, disable the companion or choose another skin."
+    },
+    {
+      "code": "NO_ROLLBACK",
+      "source": "collection",
+      "descZh": "没有可用的上一版本。",
+      "descEn": "There is no usable previous version.",
+      "recoveryZh": "保留当前版本，核实其他备份。",
+      "recoveryEn": "Keep the current version and verify other backups."
+    },
+    {
+      "code": "REVOKED",
+      "source": "collection",
+      "descZh": "该摘要已被宿主停用。",
+      "descEn": "The host has revoked this digest.",
+      "recoveryZh": "停止应用，向发布方取得获准的新版本。",
+      "recoveryEn": "Stop activation and request an approved release."
+    },
+    {
+      "code": "CLOSED",
+      "source": "collection",
+      "descZh": "本地集合已关闭。",
+      "descEn": "The collection is closed.",
+      "recoveryZh": "由宿主为新会话重新创建集合。",
+      "recoveryEn": "Create a collection for the new session."
+    },
+    {
+      "code": "CANCELLED",
+      "source": "directory",
+      "descZh": "本次预览已取消。",
+      "descEn": "The preview was cancelled.",
+      "recoveryZh": "保留原主题，等待用户再次操作。",
+      "recoveryEn": "Keep the current theme and wait for another request."
+    },
+    {
+      "code": "DIRECTORY_ENTRY",
+      "source": "directory",
+      "descZh": "目录条目或超时配置不合法。",
+      "descEn": "Invalid catalog entry or timeout.",
+      "recoveryZh": "核对固定版本、字节数、指纹和超时时间。",
+      "recoveryEn": "Check release, bytes, fingerprint and timeout."
+    },
+    {
+      "code": "DIRECTORY_CONTEXT",
+      "source": "directory",
+      "descZh": "当前环境不支持同源目录预览。",
+      "descEn": "The current origin cannot preview catalog files.",
+      "recoveryZh": "检查安全上下文与同源部署。",
+      "recoveryEn": "Check secure context and same-origin hosting."
+    },
+    {
+      "code": "DIRECTORY_UNAVAILABLE",
+      "source": "directory",
+      "descZh": "站点未提供可用的包文件。",
+      "descEn": "Pack unavailable from this site.",
+      "recoveryZh": "核对部署和响应状态，保留现有主题。",
+      "recoveryEn": "Check deployment and response status. Keep the current theme."
+    },
+    {
+      "code": "DIRECTORY_LENGTH",
+      "source": "directory",
+      "descZh": "下载长度和目录记录不同。",
+      "descEn": "Downloaded size differs from the catalog.",
+      "recoveryZh": "停止导入并核对目录与文件。",
+      "recoveryEn": "Stop the import and compare the catalog with the file."
+    },
+    {
+      "code": "DIRECTORY_TIMEOUT",
+      "source": "directory",
+      "descZh": "读取目录文件超时。",
+      "descEn": "Catalog download timed out.",
+      "recoveryZh": "检查网络，在用户要求时重试预览。",
+      "recoveryEn": "Check connectivity. Retry the preview on request."
+    },
+    {
+      "code": "DIRECTORY_CHANGED",
+      "source": "directory",
+      "descZh": "下载内容与固定版本不一致。",
+      "descEn": "Downloaded content does not match the pinned release.",
+      "recoveryZh": "停止安装，重新核实目录和摘要。",
+      "recoveryEn": "Stop installation and verify the catalog and digest."
+    }
+  ]
+}

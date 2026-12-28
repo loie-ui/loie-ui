@@ -1,0 +1,275 @@
+.loie-lab {
+  --lab-rule: color-mix(in srgb, var(--au-line) 52%, transparent);
+  --lab-pad: clamp(16px, 1.85cqi, 30px);
+  --lab-meta: max(13px, calc(var(--au-field-font) - 2px));
+  --lab-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  width: 100%;
+  min-width: 0;
+  container: lab / inline-size;
+  color: var(--au-text);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.loie-lab :is(h2, h3, h4, p) {
+  margin: 0;
+}
+.loie-lab .loie-lab-header,
+.loie-lab .loie-lab-heading,
+.loie-lab .loie-lab-fields label > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.loie-lab .loie-lab-header {
+  margin-block-end: clamp(20px, 2.15cqi, 34px);
+  gap: 16px 24px;
+}
+.loie-lab .loie-lab-header h2 {
+  font:
+    680 clamp(28px, 3.2cqi, 44px) / 1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.loie-lab-header p {
+  margin-block-start: 8px;
+  color: var(--au-muted);
+}
+.loie-lab-board {
+  display: grid;
+  grid-template-columns: minmax(266px, 0.73fr) repeat(2, minmax(0, 1fr));
+  background: var(--au-surface);
+  border: 1px solid var(--lab-rule);
+  border-radius: var(--au-radius);
+  box-shadow: 0 10px 30px -20px var(--lab-rule);
+}
+.loie-lab-inputs,
+.loie-lab-variant {
+  min-width: 0;
+  padding: var(--lab-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--au-row-gap);
+}
+.loie-lab-inputs {
+  background: color-mix(in srgb, var(--au-tint) 48%, var(--au-surface));
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+.loie-lab-variant {
+  border-inline-start: 1px solid var(--lab-rule);
+}
+.loie-lab-heading {
+  min-height: 34px;
+}
+.loie-lab-heading :is(h3, h4),
+.loie-lab-actions small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 1em;
+  font-weight: 660;
+}
+.loie-lab-heading h3 > svg,
+.loie-lab-heading h4 > svg {
+  color: var(--au-ink);
+}
+.loie-lab-letter {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  font: 700 16px / 1 var(--lab-mono);
+  background: var(--au-primary);
+  color: var(--au-on-primary);
+  border-radius: 7px;
+}
+.loie-lab-variant[data-version='B'] .loie-lab-letter {
+  color: var(--au-chosen);
+  background: var(--au-soft);
+  border: 1px solid var(--au-rim);
+}
+.loie-lab-count > span:last-child,
+.loie-lab-fields code {
+  color: var(--au-muted);
+  font: 450 var(--lab-meta) / 1.4 var(--lab-mono);
+}
+.loie-lab-count,
+.loie-lab-keys {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--lab-meta);
+  color: var(--au-muted);
+}
+.loie-lab-count {
+  margin-block-start: calc(-0.5 * var(--au-row-gap));
+}
+.loie-lab-bars {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-end: 6px;
+}
+.loie-lab-bars i {
+  width: 5px;
+  height: 0.78em;
+  background: var(--lab-rule);
+  border-radius: 1px;
+}
+.loie-lab-bars [data-used='true'] {
+  background: var(--au-ink);
+}
+.loie-lab-insert,
+.loie-lab-keys kbd {
+  font-size: var(--lab-meta);
+}
+.loie-lab-keys {
+  gap: 18px;
+  justify-content: end;
+  margin-block-start: 18px;
+}
+.loie-lab-keys kbd {
+  font-family: var(--lab-mono);
+}
+.loie-lab-fields {
+  display: grid;
+  gap: var(--au-row-gap);
+}
+.loie-lab-fields label {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  font-size: var(--lab-meta);
+  font-weight: 580;
+}
+.loie-lab-fields label > span {
+  gap: 0 8px;
+}
+.loie-lab-fields code {
+  color: var(--au-ink);
+}
+.loie-lab :is(input, textarea) {
+  font-weight: 400;
+}
+.loie-lab .loie-lab-variant > textarea {
+  line-height: 1.7;
+  padding: 12px 14px;
+}
+.loie-lab [role='alert'] {
+  color: var(--au-danger);
+  font-weight: 500;
+  font-size: var(--lab-meta);
+}
+.loie-lab-actions {
+  padding-block-start: calc(1.4 * var(--au-row-gap));
+}
+.loie-lab-actions small {
+  margin-block-start: 14px;
+  color: var(--au-muted);
+  font-size: var(--lab-meta);
+  font-weight: 400;
+  justify-content: center;
+  text-align: center;
+}
+.loie-lab-result {
+  border-block-start: 1px solid var(--lab-rule);
+  padding-block-start: var(--au-row-gap);
+}
+.loie-lab-heading [role='status'] {
+  font-weight: 440;
+  font-size: var(--lab-meta);
+  color: var(--au-muted);
+}
+.loie-lab-heading [data-lab-state='done'] {
+  color: var(--au-success);
+}
+.loie-lab-result p {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  margin-block-start: 13px;
+  min-height: 7.4em;
+  max-height: 18.5em;
+  overflow: auto;
+}
+.loie-lab-result mark {
+  color: var(--au-chosen);
+  background: var(--au-soft);
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.loie-lab-result p[aria-busy='true']::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  margin-inline-start: 2px;
+  background: var(--au-ink);
+}
+@container lab (max-width: 980px) {
+  .loie-lab-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loie-lab-inputs {
+    grid-column: 1 / -1;
+    border-end-start-radius: 0;
+    border-start-end-radius: inherit;
+    border-block-end: 1px solid var(--lab-rule);
+  }
+  .loie-lab-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .loie-lab-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding-block-start: 0;
+  }
+  .loie-lab-actions > button {
+    max-width: max-content;
+    min-width: min(200px, 100%);
+  }
+  .loie-lab-actions small {
+    margin-block-start: 0;
+  }
+  .loie-lab-variant[data-version='A'] {
+    border-inline-start: 0;
+  }
+}
+@container lab (max-width: 660px) {
+  .loie-lab-board,
+  .loie-lab-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .loie-lab-variant[data-version='B'] {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--lab-rule);
+  }
+  .loie-lab-actions {
+    justify-content: center;
+  }
+  .loie-lab-actions > button {
+    max-width: 100%;
+  }
+  .loie-lab .loie-lab-variant > textarea {
+    field-sizing: content;
+    min-height: 9.5em;
+    max-height: 22em;
+  }
+  .loie-lab-result p {
+    min-height: 0;
+  }
+}
+@media (pointer: coarse) {
+  .loie-lab-keys {
+    display: none;
+  }
+}

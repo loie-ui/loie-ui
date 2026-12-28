@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="标志">
+<defs>
+<mask id="ribbon" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="256" cy="256" r="76" fill="#000"/></mask>
+<mask id="button" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/></mask>
+</defs>
+<g transform="translate(256 256) scale(1.13) translate(-256 -256)">
+<g mask="url(#ribbon)" fill="#E5484D"><path d="M92 112 C70 104 46 124 52 150 C62 190 78 222 98 256 C78 290 62 322 52 362 C46 388 70 408 92 400 C150 380 206 334 250 286 L250 226 C206 178 150 132 92 112 Z"/><path d="M92 112 C70 104 46 124 52 150 C62 190 78 222 98 256 C78 290 62 322 52 362 C46 388 70 408 92 400 C150 380 206 334 250 286 L250 226 C206 178 150 132 92 112 Z" transform="translate(512 0) scale(-1 1)"/></g>
+<circle cx="256" cy="256" r="60" fill="#F2B23E" mask="url(#button)"/><circle cx="237.4" cy="237.4" r="9.3" fill="#7A4A00"/><circle cx="237.4" cy="274.6" r="9.3" fill="#7A4A00"/><circle cx="274.6" cy="237.4" r="9.3" fill="#7A4A00"/><circle cx="274.6" cy="274.6" r="9.3" fill="#7A4A00"/>
+</g>
+</svg>

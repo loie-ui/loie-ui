@@ -1,0 +1,43 @@
+/* Keep a neutral island quiet even inside an illustrated workspace. */
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='neutral'] {
+    --au-display: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --au-spring: var(--au-ease);
+    --au-row-line: color-mix(in srgb, var(--au-line) 34%, var(--au-surface));
+  }
+  :scope[data-theme='neutral'] :is(.au-card, .au-dialog, .au-table) {
+    border-color: var(--au-row-line);
+  }
+  :scope[data-theme='neutral'] .au-card {
+    box-shadow: 0 2px 5px color-mix(in srgb, var(--au-text) 5%, transparent);
+  }
+  :scope[data-theme='neutral'] .au-card-title h3 {
+    font-size: 1.15em;
+    letter-spacing: -0.01em;
+  }
+  :scope[data-theme='neutral'] .au-x {
+    --ax-title: var(--au-display);
+  }
+  :scope[data-theme='neutral'] .au-dialog-head > svg[aria-hidden='true'] {
+    display: none;
+  }
+  :scope[data-theme='neutral'] .au-button {
+    box-shadow: none;
+    background-image: none;
+  }
+  :scope[data-theme='neutral'] .au-input {
+    box-shadow: none;
+  }
+  :scope[data-theme='neutral'] .au-tablist button[aria-selected='true']::before {
+    display: none;
+  }
+  :scope[data-theme='neutral'] .au-menu button[aria-current]::before {
+    width: 3px;
+    height: 1em;
+    transform: none;
+    border-radius: 2px;
+  }
+  :scope[data-theme='neutral'] :is(.au-switch, .au-slider, .au-input, .au-tag) {
+    font-variant-numeric: tabular-nums;
+  }
+}

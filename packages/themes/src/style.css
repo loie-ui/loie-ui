@@ -1,0 +1,18 @@
+@import './clover.css';
+@import './lyre.css';
+@import './amber.css';
+@import './cloudbell.css';
+@import './sakura.css';
+@import './verdant.css';
+@import './thunder.css';
+@import './tide.css';
+@import './extensions.css';
+@import './neutral.css';
+@media (hover: hover) and (pointer: fine) {
+  .au-root[data-cursor='quill'] :is(button:not(:disabled), a[href], summary) {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 25Q5 8 24 2L22 10L17 11L20 13Q15 20 7 20Z' stroke='%236b451f' fill='%23fff2ce' stroke-width='2'/%3E%3Cpath d='M3 24L19 7' stroke='%23bd852d' stroke-width='2'/%3E%3C/svg%3E")
+        2 25,
+      pointer;
+  }
+}

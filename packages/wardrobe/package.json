@@ -1,0 +1,56 @@
+{
+  "name": "@loie-ui/wardrobe",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Optional React drawer for reviewing and applying data-only Loie UI character packs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./directory": {
+      "types": "./dist/directory.d.ts",
+      "import": "./dist/directory.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./layered.css": {
+      "types": "./dist/layered.css.d.ts",
+      "default": "./dist/layered.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "peerDependencies": {
+    "@loie-ui/characters": "1.0.0",
+    "@loie-ui/react": "1.0.0",
+    "react": ">=18.2 <20",
+    "react-dom": ">=18.2 <20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loie-ui/loie-ui.git",
+    "directory": "packages/wardrobe"
+  },
+  "homepage": "https://loie-ui.github.io/loie-ui/",
+  "bugs": {
+    "url": "https://github.com/loie-ui/loie-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

@@ -1,0 +1,48 @@
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='cloudbell'] .au-button.au-primary {
+    border: 1px solid var(--au-gold);
+    border-radius: 24px 24px 11px 11px;
+  }
+  :scope[data-theme='cloudbell'] .au-button.au-primary:not(.au-small):after,
+  :scope[data-theme='cloudbell'] .au-button.au-primary:not(.au-small):before {
+    content: '';
+    position: absolute;
+    inset: auto auto 1px -4px;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #eed3a0;
+    background: radial-gradient(ellipse at 60% 65%, white, transparent 58%), var(--au-primary);
+    pointer-events: none;
+  }
+  :scope[data-theme='cloudbell'] .au-button.au-primary:not(.au-small):after {
+    right: -4px;
+    left: auto;
+  }
+  :scope[data-theme='cloudbell'] .au-corners {
+    border: 1px solid var(--au-gold);
+    border-radius: 22px;
+  }
+  :scope[data-theme='cloudbell'] .au-corners:before,
+  :scope[data-theme='cloudbell'] .au-corners:after {
+    content: '';
+    position: absolute;
+    inset: auto auto -6px -6px;
+    width: 82px;
+    height: 36px;
+    background:
+      radial-gradient(circle at 20% 60%, var(--au-soft) 6%, var(--au-accent) 8% 16%, transparent 18%),
+      radial-gradient(ellipse at 40% 90%, var(--au-primary), var(--au-soft) 40%, transparent 43%);
+    border-bottom-left-radius: 15px;
+  }
+  :scope[data-theme='cloudbell'] .au-corners:after {
+    inset: -6px -6px auto auto;
+    transform: rotate(180deg);
+  }
+  :scope[data-theme='cloudbell'] :is(.au-input, .au-inline-input) {
+    border-radius: 18px 8px;
+  }
+  :scope[data-theme='cloudbell'] .au-switch:checked:before {
+    background: radial-gradient(circle, #fefeff 32%, #9eb7f4 38%, #fff 55%);
+  }
+}

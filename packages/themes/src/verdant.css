@@ -1,0 +1,95 @@
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='verdant'] {
+    --leaf-metal: color-mix(in srgb, var(--au-gold) 63%, var(--au-line));
+    --leaf-inlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 87 50'%3E%3Cpath d='M5 50Q4 4 45 5H85M6 38Q11 8 45 6' fill='none' stroke='%23bd943d' stroke-width='1.2'/%3E%3Cpath d='M10 25Q8 5 34 2Q29 18 10 25Z' fill='%239aba43' stroke='%23577d30'/%3E%3Cpath d='M28 6L11 23M21 12L21 8M17 17L24 16' fill='none' stroke='%23f2f4b4' stroke-linecap='round'/%3E%3Cpath d='M34 6Q42 18 60 9Q51 3 34 6Z' fill='%2392b545' stroke='%235c8330'/%3E%3Cpath d='M6 20Q0 27 4 41Q14 35 6 20Z' fill='%2375992a' stroke='%235e8430'/%3E%3Ccircle cx='9' cy='14' r='3.1' fill='%23ffeda0' stroke='%23ad7529'/%3E%3C/svg%3E");
+  }
+  :scope[data-theme='verdant'] .au-card {
+    border-radius: 35px 10px;
+    background-image: radial-gradient(
+      ellipse at 0 0,
+      color-mix(in srgb, var(--au-soft) 58%, transparent),
+      transparent 47%
+    );
+  }
+  :scope[data-theme='verdant'] .au-corners {
+    border-color: color-mix(in srgb, var(--leaf-metal) 62%, transparent);
+    border-radius: 30px 6px;
+  }
+  :scope[data-theme='verdant'] .au-corners::before,
+  :scope[data-theme='verdant'] .au-corners::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 46px;
+    top: -5px;
+    left: -5px;
+    background: var(--leaf-inlay) center/contain no-repeat;
+  }
+  :scope[data-theme='verdant'] .au-corners::after {
+    inset: auto -5px -5px auto;
+    transform: rotate(180deg);
+  }
+  :scope[data-theme='verdant'] .au-charm {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: 0;
+    align-self: flex-start;
+    margin-top: calc(-1 * clamp(18px, 1.8vw, 32px) - 4px);
+    margin-inline: auto clamp(6px, 3cqi, 20px);
+  }
+  :scope[data-theme='verdant'] .au-charm:last-child {
+    margin-inline-end: 12%;
+  }
+  :scope[data-theme='verdant'] .au-button.au-primary:not(.au-icon-only, .au-small) {
+    padding-inline: max(24px, 1.55em);
+  }
+  :scope[data-theme='verdant'] .au-button.au-primary.au-large:not(.au-icon-only) {
+    padding-inline: 1.85em;
+  }
+  :scope[data-theme='verdant'] .au-charm svg {
+    width: 47px;
+  }
+  :scope[data-theme='verdant'] .au-card-title h3::after {
+    border-top-color: var(--leaf-metal);
+    border-radius: 0 100%;
+    transform: skewY(3deg);
+  }
+  :scope[data-theme='verdant'] .au-button:is(.au-primary, .au-outline) {
+    border-radius: 21px 6px;
+  }
+  :scope[data-theme='verdant'] .au-button.au-primary {
+    border-color: var(--leaf-metal);
+    box-shadow:
+      inset 0 1px 0 #fffdc54d,
+      0 2px 0 color-mix(in srgb, var(--au-primary), #4c3816 44%),
+      0 4px 8px #253a1419;
+  }
+  :scope[data-theme='verdant'] .au-button.au-primary:not(.au-icon-only, .au-small)::before,
+  :scope[data-theme='verdant'] .au-button.au-primary:not(.au-icon-only, .au-small)::after {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 14px;
+    left: 3px;
+    bottom: 4px;
+    border-radius: 100% 0;
+    background: linear-gradient(134deg, #c0de69 43%, #fff6b7 45% 53%, #96b941 56%);
+    box-shadow: 0 0 0 1px #577e2d;
+    pointer-events: none;
+  }
+  :scope[data-theme='verdant'] .au-button.au-primary:not(.au-icon-only, .au-small)::after {
+    inset: 4px 3px auto auto;
+    transform: rotate(180deg);
+  }
+  :scope[data-theme='verdant'] :is(.au-input, .au-inline-input, .au-tag, .au-table-pager button) {
+    border-radius: 13px 4px;
+  }
+  :scope[data-theme='verdant'] .au-switch {
+    border-radius: 17px 5px;
+  }
+  :scope[data-theme='verdant'] .au-switch::before {
+    border-radius: 80% 16%;
+    background: linear-gradient(135deg, #fffff5 45%, #9ab958 47% 53%, #ffffe4 55%);
+  }
+}

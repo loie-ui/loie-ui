@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+}
+.loie-task-app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(12px, 4vw, 64px) clamp(12px, 3vw, 32px);
+}
+.loie-task-preferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  width: min(100%, 44rem);
+  margin: 0 auto 20px;
+}
+@media (max-width: 35rem) {
+  .loie-task-preferences {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .loie-task-preferences > :first-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,64 @@
+name: Library checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: 22
+            react: 19
+          - node: 24
+            react: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm run pack:local
+      - run: npm run test:public
+      - run: node scripts/consumer.mjs
+        env:
+          AURELIA_REACT_MAJOR: ${{ matrix.react }}
+      - run: npm run test:character-consumers
+        env:
+          AURELIA_REACT_MAJOR: ${{ matrix.react }}
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: |
+          npm run preview:offline
+          npm run test:onboarding
+          npm run test:personal
+          npm run test:wardrobe-consumer -- --browser
+          node tests/picker/label-activation.mjs
+          node scripts/markdown-consumer.mjs --browser
+          npm run test:release
+          npm run test:reactions
+          npm run test:corner
+          npm run test:pages
+          npm run test:theme-app
+          npm run test:companion
+          npm run test:template-consumer
+          npm run test:charts
+          npm run test:copilot
+          npm run test:interaction
+          npm run test:responsive
+          npm run test:characters
+        env:
+          AURELIA_REACT_MAJOR: ${{ matrix.react }}

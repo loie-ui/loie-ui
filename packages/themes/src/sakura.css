@@ -1,0 +1,57 @@
+@scope (.au-root) to (.au-root) {
+  :scope[data-theme='sakura'] .au-card {
+    border: 3px double var(--au-ink);
+  }
+  :scope[data-theme='sakura'] .au-corners {
+    border-color: var(--au-ink);
+  }
+  :scope[data-theme='sakura'] .au-corners:before,
+  :scope[data-theme='sakura'] .au-corners:after {
+    content: '';
+    position: absolute;
+    inset: -7px auto auto -7px;
+    width: 44px;
+    height: 44px;
+    background: repeating-linear-gradient(65deg, #c8dcff 2%, #729ce3 16%, #345d9d 19%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    border-radius: 5px;
+  }
+  :scope[data-theme='sakura'] .au-corners:after {
+    inset: auto -7px -7px auto;
+    transform: rotate(180deg);
+  }
+  :scope[data-theme='sakura'] .au-charm svg {
+    width: 66px;
+  }
+  :scope[data-theme='sakura'] .au-button.au-primary {
+    box-shadow:
+      inset 0 -3px var(--au-primary),
+      inset 0 -5px #ffffffbd,
+      inset 0 -6px var(--au-primary),
+      inset 0 -7px #ffffffbd,
+      0 3px 5px #001b6138;
+    padding-bottom: 4px;
+  }
+  :scope[data-theme='sakura'] .au-input:focus {
+    border-bottom-color: var(--au-accent);
+  }
+  :scope[data-theme='sakura'] .au-switch {
+    border-radius: 6px;
+  }
+  :scope[data-theme='sakura'] .au-switch:before {
+    border-radius: 4px;
+    box-shadow:
+      inset 0 -3px #eda0bf,
+      0 2px 3px #2233;
+  }
+  :scope[data-theme='sakura'] .au-card-title h3:after {
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--au-ink), var(--au-soft));
+    border-top-color: var(--au-ink);
+    height: 4px;
+    background-position: bottom;
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    transform: none;
+  }
+}
