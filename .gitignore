@@ -79,3 +79,16 @@ site/public/templates/
 !/site/public/companion-reel/chibi-v1.webm
 !/site/public/companion-reel/chibi-poster-v1.webp
 !/site/public/companion-reel/chibi-chapters-v1.webp
+/site/public/role-switch/*
+!/site/public/role-switch/desktop-zh-v1.mp4
+!/site/public/role-switch/desktop-zh-v1.webm
+!/site/public/role-switch/desktop-zh-v1.webp
+!/site/public/role-switch/desktop-en-v1.mp4
+!/site/public/role-switch/desktop-en-v1.webm
+!/site/public/role-switch/desktop-en-v1.webp
+!/site/public/role-switch/mobile-zh-v1.mp4
+!/site/public/role-switch/mobile-zh-v1.webm
+!/site/public/role-switch/mobile-zh-v1.webp
+!/site/public/role-switch/mobile-en-v1.mp4
+!/site/public/role-switch/mobile-en-v1.webm
+!/site/public/role-switch/mobile-en-v1.webp

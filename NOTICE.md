@@ -16,6 +16,12 @@ Loie UI recorded the README previews from the running examples. The planner feat
 
 ## Companions
 
+[角色切换实录 / Pack switch recording](https://loie-ui.github.io/loie-ui/#/welcome/switch) · [文件清单 / Recordings](scripts/site-switch.json)
+
+Loie UI 录制同一份待办从默认小白瓷切换到 DeepSeek，再恢复默认搭配的实际操作。桌面、手机布局及中英文各自录制。录制时已经导入 DeepSeek 半身包，演示页面另行提供按文件摘要匹配的本地高清动作图集。只播放录屏不安装角色包。此演示与封面使用小白瓷和 DeepSeek 的美术。DeepSeek 原设[上善无形](https://www.bilibili.com/opus/1231977657712771073)、女仆二设 [ZipZipPipe](https://www.bilibili.com/opus/1247156596114456581)，Loie UI 改绘、整理动作图集并录屏。该录屏与封面按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 分享。仅限非商业使用，请保留署名及变更说明。权利与移除联系见下方。
+
+Loie UI captured the same draft as the app switches from Xiaobaici to DeepSeek and back, using a previously imported DeepSeek bust pack and separate local HD sheets. This silent recording and its poster credit 上善无形 for the original whale and ZipZipPipe for the maid design, with art adaptations, motion sheets and capture by Loie UI. Shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). No pack is installed by watching.
+
 [11 位桌宠轮播 / Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [录屏文件清单 / Media inventory](scripts/site-reel.json)
 
 官网免费展示 Loie UI 的无声操作录屏。标准版与 Q 版各 88 秒。将原录屏裁为方形，按角色各剪取三段动作，重新编排并截取封面和章节缩略图。各段分别保留原作与改绘者的权利。软件 MIT 许可不授予角色、商标或录屏的商业使用权。第三方角色均为非官方同人，项目与相关公司及原作者无隶属或代言关系。

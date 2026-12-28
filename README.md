@@ -2,7 +2,7 @@
 
 **不做千篇一律，做你自己喜欢的组件库。**
 
-[在线体验](https://loie-ui.github.io/loie-ui/) · [组件文档](https://loie-ui.github.io/loie-ui/#/components) · [应用模板](https://loie-ui.github.io/loie-ui/#/templates) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [11 位桌宠轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [English](README.en.md)
+[在线体验](https://loie-ui.github.io/loie-ui/) · [看角色切换](https://loie-ui.github.io/loie-ui/#/welcome/switch) · [组件文档](https://loie-ui.github.io/loie-ui/#/components) · [应用模板](https://loie-ui.github.io/loie-ui/#/templates) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [11 位桌宠轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [English](README.en.md)
 
 Loie UI 是一套面向开发者和 AI 编码助手的 React 组件库。用同一套表格、表单和对话组件搭页面，换个角色包就能换配色和桌宠。切换外观时，写到一半的草稿和勾选的任务还在。
 

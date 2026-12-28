@@ -119,7 +119,7 @@ const useRoute = () => {
     return () => window.removeEventListener('hashchange', onChange)
   }, [route])
   const [section, name] = route.split('/')
-  if (section === 'welcome' && name === 'companions') return [section, name]
+  if (section === 'welcome' && (name === 'companions' || name === 'switch')) return [section, name]
   return section === 'home' || section === 'workbench' || Object.hasOwn(labels, section)
     ? [section, name]
     : ['welcome']
@@ -186,7 +186,12 @@ function Header({
   )
   return (
     <header className={welcome ? 'welcome-top' : 'top'}>
-      <a className="brand" aria-label="Loie UI" href="#/welcome" aria-current={welcome ? 'page' : undefined}>
+      <a
+        className="brand"
+        aria-label="Loie UI"
+        href="#/welcome"
+        aria-current={welcome ? 'page' : undefined}
+      >
         <LoieMark />
         <span>
           Loie <i>UI</i>
@@ -681,6 +686,7 @@ function Shell() {
         {route === 'welcome' ? (
           <Welcome
             linked={name === 'companions'}
+            switching={name === 'switch'}
             setTheme={(theme) => update({ theme })}
             openPacks={openPacks}
             look={look}

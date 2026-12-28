@@ -134,7 +134,10 @@ export async function checkProjectSite(page, base, { withPlanner = false } = {})
         }
       }
     }
-    if (withPlanner) await checkCompanions(page, base, requests)
+    if (withPlanner) {
+      await checkCompanions(page, base, requests)
+      await checkSwitchFilm(page, base, requests)
+    }
     assert.deepEqual(failures, [])
     assert.equal(
       downloads,
@@ -216,4 +219,99 @@ async function checkCompanions(page, base, requests) {
       media().every((s) => /^companion-reel\/(classic|chibi)-v1\.(mp4|webm)$/.test(s)),
   )
   console.log('PASS films · source links, deep link, lazy 11 chapters, style, pause, loop and credits')
+}
+
+// The switch recording is separate from the gallery and the live wardrobe.
+// Jumping between chapters must not install a pack or change a real draft.
+async function checkSwitchFilm(page, base, requests) {
+  const root = page.locator('.switch-film')
+  const media = root.locator('video')
+  const tabs = root.locator('.switch-chapters button')
+  const downloads = () => requests.filter((path) => /^role-switch\/.*\.(mp4|webm)$/.test(path))
+  const viewport = page.viewportSize()
+  await page.setViewportSize({ width: 1440, height: 900 })
+  try {
+    await page.goto(base + '#/welcome/switch')
+    await page.reload()
+    await page.waitForFunction(() => document.activeElement?.id === 'switch-title' && scrollY > 0)
+    assert.equal(await media.getAttribute('src'), null)
+    assert.deepEqual(downloads(), [])
+    assert.equal(await tabs.count(), 4)
+    const draft = page.locator('.live-add input')
+    await draft.fill('My own draft')
+    const theme = await page.locator('.site-root').getAttribute('data-theme')
+    await page.goto(base + '#/welcome')
+    await page.locator('.switch-teaser').click()
+    await page.waitForFunction(
+      () => {
+        const v = document.querySelector('.switch-film video')
+        return (
+          v.readyState >= 2 &&
+          !v.paused &&
+          v.currentTime > 0.1 &&
+          v.videoWidth === 1920 &&
+          v.videoHeight === 1200
+        )
+      },
+      null,
+      { timeout: 20000 },
+    )
+    assert.equal(page.url(), base + '#/welcome/switch')
+    assert.equal(await media.evaluate((v) => v.muted && v.playsInline && !v.loop), true)
+    await tabs.nth(2).click()
+    await page.waitForFunction(() => {
+      const v = document.querySelector('.switch-film video')
+      return (
+        v.currentTime >= 8 &&
+        !v.paused &&
+        !v.seeking &&
+        document.querySelectorAll('.switch-chapters button')[2].hasAttribute('aria-current')
+      )
+    })
+    await root.locator('.switch-bar button').first().click()
+    assert(await media.evaluate((v) => v.paused))
+    await root.locator('input[type=range]').press('End')
+    await page.waitForFunction(() => document.querySelector('.switch-film video').currentTime > 20)
+    await tabs.nth(3).click()
+    await page.waitForFunction(() => {
+      const v = document.querySelector('.switch-film video')
+      return !v.paused && v.currentTime >= 15 && v.currentTime < 20 && !v.seeking
+    })
+    assert.equal(await draft.inputValue(), 'My own draft')
+    assert.equal(await page.locator('.site-root').getAttribute('data-theme'), theme)
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await page.waitForFunction(() => document.querySelector('.switch-film video').paused)
+    assert.equal(new Set(downloads()).size, 1)
+    const previous = await media.elementHandle()
+    await page.locator('header .lang').click()
+    await page.waitForFunction((el) => !el.isConnected && el.paused && !el.hasAttribute('src'), previous)
+    await previous.dispose()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.waitForFunction(() => document.querySelector('.switch-film').dataset.format === 'mobile')
+    assert.equal(await media.getAttribute('src'), null)
+    await tabs.nth(2).click()
+    await page.waitForFunction(
+      () => {
+        const v = document.querySelector('.switch-film video')
+        return (
+          !v.paused && v.videoWidth === 860 && v.videoHeight === 1864 && v.currentTime >= 8 && !v.seeking
+        )
+      },
+      null,
+      { timeout: 20000 },
+    )
+    assert.equal(new Set(downloads()).size, 2)
+    assert(
+      downloads().every((path) => /^role-switch\/(desktop|mobile)-(zh|en)-v1\.(mp4|webm)$/.test(path)),
+    )
+    assert.equal(await draft.inputValue(), 'My own draft')
+    await page.goto(base + '#/components')
+    await page.locator('.guide').waitFor()
+    await page.locator('header .lang').click()
+    console.log(
+      'PASS switch film · lazy, real dimensions, playback, chapters, position, language, cleanup, draft and theme',
+    )
+  } finally {
+    await page.setViewportSize(viewport)
+  }
 }

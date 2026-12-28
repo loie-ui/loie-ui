@@ -1,0 +1,18 @@
+{
+  "desktop-zh": {
+    "duration": 20.958,
+    "chapters": [0, 3, 8.49, 15.61]
+  },
+  "desktop-en": {
+    "duration": 22.167,
+    "chapters": [0, 3, 9.63, 16.76]
+  },
+  "mobile-zh": {
+    "duration": 21.792,
+    "chapters": [0, 3, 9.37, 16.43]
+  },
+  "mobile-en": {
+    "duration": 22.125,
+    "chapters": [0, 3, 9.7, 16.73]
+  }
+}

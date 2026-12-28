@@ -2,7 +2,7 @@
 
 **Skip the default. Build a UI you love.**
 
-[Live site](https://loie-ui.github.io/loie-ui/) · [Components](https://loie-ui.github.io/loie-ui/#/components) · [Templates](https://loie-ui.github.io/loie-ui/#/templates) · [Character packs](https://github.com/loie-ui/loie-ui-packs) · [Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [中文](README.md)
+[Live site](https://loie-ui.github.io/loie-ui/) · [Watch a pack switch](https://loie-ui.github.io/loie-ui/#/welcome/switch) · [Components](https://loie-ui.github.io/loie-ui/#/components) · [Templates](https://loie-ui.github.io/loie-ui/#/templates) · [Character packs](https://github.com/loie-ui/loie-ui-packs) · [Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [中文](README.md)
 
 Loie UI gives developers and coding assistants a shared set of React components for forms, tables and chat. A character pack changes the palette and companion while keeping your draft and selections in place.
 

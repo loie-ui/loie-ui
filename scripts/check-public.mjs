@@ -50,7 +50,7 @@ for (const name of packages) {
   const content = execFileSync('tar', ['-xOzf', file], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
   assert.ok(
     !content.includes(retiredScope) &&
-      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|companion-reel\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
+      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|companion-reel\/|role-switch\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
         content,
       ),
     pkg.name,
@@ -80,26 +80,45 @@ const expectedReel = ['classic', 'chibi'].flatMap((edition) =>
     (suffix) => 'companion-reel/' + edition + suffix,
   ),
 )
-assert.deepEqual(Object.keys(reels).sort(), expectedReel.sort())
-for (const folder of ['site/public', 'dist']) {
-  const entries = await readdir(join(folder, 'companion-reel'), { withFileTypes: true })
-  assert.equal(entries.length, expectedReel.length)
-  for (const entry of entries) {
-    const name = 'companion-reel/' + entry.name
-    assert.ok(entry.isFile() && Object.hasOwn(reels, name), name)
-    assert.equal(
-      createHash('sha256')
-        .update(await readFile(join(folder, name)))
-        .digest('hex'),
-      reels[name],
-      name,
-    )
+const switchFilms = JSON.parse(await readFile('scripts/site-switch.json', 'utf8'))
+const expectedSwitch = ['desktop', 'mobile'].flatMap((layout) =>
+  ['zh', 'en'].flatMap((lang) =>
+    ['mp4', 'webm', 'webp'].map((ext) => 'role-switch/' + layout + '-' + lang + '-v1.' + ext),
+  ),
+)
+for (const [directory, approved, expected] of [
+  ['companion-reel', reels, expectedReel],
+  ['role-switch', switchFilms, expectedSwitch],
+]) {
+  assert.deepEqual(Object.keys(approved).sort(), expected.sort())
+  for (const folder of ['site/public', 'dist']) {
+    const entries = await readdir(join(folder, directory), { withFileTypes: true })
+    assert.equal(entries.length, expected.length)
+    for (const entry of entries) {
+      const name = directory + '/' + entry.name
+      assert.ok(entry.isFile() && Object.hasOwn(approved, name), name)
+      assert.equal(
+        createHash('sha256')
+          .update(await readFile(join(folder, name)))
+          .digest('hex'),
+        approved[name],
+        name,
+      )
+    }
   }
 }
 for (const path of await readdir('dist', { recursive: true })) {
   const normalized = path.replaceAll('\\', '/')
-  if (Object.hasOwn(brand, normalized) || Object.hasOwn(reels, normalized)) continue
-  assert.doesNotMatch(normalized, /^(?:companion-reel|branding|loie-motion|loie-home|loie-corner)\//)
+  if (
+    Object.hasOwn(brand, normalized) ||
+    Object.hasOwn(reels, normalized) ||
+    Object.hasOwn(switchFilms, normalized)
+  )
+    continue
+  assert.doesNotMatch(
+    normalized,
+    /^(?:companion-reel|role-switch|branding|loie-motion|loie-home|loie-corner)\//,
+  )
   if (forbidden.test(path))
     assert.match(path, /^template-previews[\\/][a-z-]+-(?:zh-CN|en-US)-(?:light|dark)\.webp$/)
 }

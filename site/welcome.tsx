@@ -9,7 +9,8 @@ import {
   useTheme,
   type ThemeName,
 } from '@loie-ui/react'
-import { CompanionReel, ReelLink } from './companion-reel'
+import { CompanionReel } from './companion-reel'
+import { RoleSwitch, SwitchLink, type SwitchHandle } from './role-switch'
 import type { WardrobeLook } from '@loie-ui/wardrobe'
 import { Showcase, QuickTour } from './showcase'
 
@@ -272,12 +273,14 @@ function Portrait() {
 
 export function Welcome({
   linked,
+  switching,
   setTheme,
   openPacks,
   look,
   covered,
 }: {
   linked: boolean
+  switching: boolean
   setTheme: ChangeTheme
   openPacks: () => void
   look: WardrobeLook
@@ -285,13 +288,16 @@ export function Welcome({
 }) {
   const { t, locale } = useTheme()
   const hero = useRef<HTMLElement>(null)
+  const movie = useRef<SwitchHandle>(null)
   const demo = useRef<HTMLElement>(null)
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   useDepth(hero)
   const tryReactions = () => {
     const panel = demo.current
     panel?.querySelector<HTMLElement>('input[type=password]')?.focus({ preventScroll: true })
-    panel?.scrollIntoView({ block: 'start', behavior: reduce ? 'instant' : 'smooth' })
+    // Do not scrub past a whole movie before showing the password reaction.
+    const far = (panel?.getBoundingClientRect().top ?? 0) > window.innerHeight
+    panel?.scrollIntoView({ block: 'start', behavior: reduce || far ? 'instant' : 'smooth' })
   }
   return (
     <main className="welcome">
@@ -335,10 +341,11 @@ export function Welcome({
             </button>
           </div>
           <Colors setTheme={setTheme} />
-          <ReelLink />
+          <SwitchLink player={movie} />
         </div>
         <Portrait />
       </section>
+      <RoleSwitch key={locale} ref={movie} linked={switching} covered={covered} />
       <Showcase section={demo} openPacks={openPacks} look={look} covered={covered} />
       <CompanionReel covered={covered} linked={linked} />
       <QuickTour openPacks={openPacks} />

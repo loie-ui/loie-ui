@@ -230,7 +230,7 @@ function useCornerSpace(stage: HTMLElement | null, route: string) {
     intro?.addEventListener('animationend', settled)
     intro?.addEventListener('animationcancel', settled)
     // On short screens both demos can intersect. Keep the corner clear until both leave.
-    const demos = stage.querySelectorAll('.welcome-actor, .welcome-film, .reel-stage')
+    const demos = stage.querySelectorAll('.welcome-actor, .welcome-film, .reel-stage, .switch-player')
     const visibleDemos = new Set<Element>()
     const observer =
       demos.length && typeof IntersectionObserver !== 'undefined'
@@ -373,11 +373,13 @@ function useSitePoster(stage: HTMLElement | null, route: string, dark: boolean, 
 }
 
 export function SiteCompanion({ stage, route, modalOpen, look, rotate }: SiteCompanionProps) {
-  const { t, resolvedMode } = useTheme()
+  const { t, resolvedMode, locale } = useTheme()
   const skin = look.companion
   const frame = skin ? verifiedFrame(look.companionFingerprint) : 'half'
   const identity = skin ? (look.companionFingerprint ?? skin.id) : 'site'
-  const { host, covered, yielding } = useCornerSpace(stage, route + '|' + identity)
+  // Localized films remount on language changes. Observe the replacement,
+  // otherwise a stale player could keep the corner empty after navigation.
+  const { host, covered, yielding } = useCornerSpace(stage, route + '|' + identity + '|' + locale)
   const [folded, setFolded] = useState(initialFold)
   const fold = (value: boolean) => {
     setFolded(value)
