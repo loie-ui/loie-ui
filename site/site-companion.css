@@ -15,16 +15,27 @@ body:has(dialog[open]) .site-corner {
 .site-corner[data-crossing] .site-buddy[data-settling] .au-companion-controls::after {
   pointer-events: none;
 }
-/* Leave a clear landing space after the last action on dense pages. Only
-   the website reserves it. Exported templates keep their original layout. */
+/* Keep the full-size dock and the website's landing space on the same
+   scale. Neither the library nor exported templates reserve page space. */
+.site-root {
+  --corner-bound: min(clamp(144px, 13.4vw, 210px), 38dvh);
+}
 .site-root .site-stage:has(+ .site-corner) > :is(.page, .example, .journal, .guide) {
   padding-block-end: calc(144px + env(safe-area-inset-bottom, 0px));
+}
+/* A wrapping composer can grow after the viewport changes. Allow the 78px
+   compact portrait to stay clear through one extra 48px row, plus the 40px
+   control area, 12px gutter and 8px separation. Keep this space stable when
+   the portrait yields or shrinks, so it never changes the scroll position. */
+.site-root .site-stage:has(+ .site-corner) > :is(.page, .example, .guide):has(.au-x-sender) {
+  padding-block-end: calc(
+    max(var(--corner-bound), 78px + 48px) + 60px + env(safe-area-inset-bottom, 0px)
+  );
 }
 .site-root .site-corner .site-buddy[data-placement='floating'] {
   --corner-edge: max(12px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px));
   --au-pet-gutter: var(--corner-edge);
   --au-pet-y: calc(100dvh - 100% - max(10px, env(safe-area-inset-bottom, 0px)) - var(--site-rise, 0px));
-  --corner-bound: min(clamp(144px, 13.4vw, 210px), 38dvh);
   --corner-size: var(--corner-bound);
   z-index: 4;
   color: var(--au-text);
@@ -141,8 +152,10 @@ body:has(dialog[open]) .site-corner {
   opacity: 0;
 }
 @media (max-width: 760px), (max-height: 500px) {
-  .site-root .site-corner .site-buddy[data-placement='floating'] {
+  .site-root {
     --corner-bound: min(clamp(100px, 25vw, 140px), 38dvh);
+  }
+  .site-root .site-corner .site-buddy[data-placement='floating'] {
     --corner-edge: max(5px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px));
   }
   .site-corner .au-companion-speech {

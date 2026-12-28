@@ -301,18 +301,60 @@ try {
       await composer.waitFor()
       await composer.fill('keep my draft')
       await composer.blur()
-      for (const width of [320, 375, 430, 768, 1280]) {
-        await mobile.setViewportSize({ width, height: 780 })
-        await mobile.evaluate(() =>
-          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
-        )
+      const verifyComposer = async (width, gap) => {
+        // Measure the new layout: resizing can rewrap the prompt row and change
+        // the document height. Scroll just once, then verify the actual location.
+        await mobile.evaluate(async (gap) => {
+          await document.fonts.ready
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+          window.scrollTo({
+            top: document.documentElement.scrollHeight - innerHeight - gap,
+            behavior: 'instant',
+          })
+        }, gap)
         await mobile.waitForTimeout(240)
+        const state = await mobile.evaluate(() => {
+          const dock = document.querySelector('.site-corner')
+          const box = (selector) => {
+            const rect = document.querySelector(selector)?.getBoundingClientRect()
+            return rect && [rect.x, rect.y, rect.width, rect.height].map(Math.round)
+          }
+          return {
+            viewport: [innerWidth, innerHeight],
+            remaining: document.documentElement.scrollHeight - innerHeight - scrollY,
+            pet: box('.site-buddy'),
+            sender: box('.au-x-sender'),
+            hidden: dock?.hidden,
+            yielding: dock?.hasAttribute('data-avoid-focus'),
+            compact: dock?.hasAttribute('data-compact'),
+          }
+        })
+        console.log('Composer layout', { width, gap, ...state })
+        assert.deepEqual(state.viewport, [width, 780])
+        assert.ok(Math.abs(state.remaining - gap) <= 1, 'Composer scroll position changed after layout')
         await clearTarget(mobile.locator('.au-x-sender button'))
         await clearTarget(composer)
         await pet.waitFor({ state: 'visible' })
+        assert.ok(
+          await finger.evaluate((el) => {
+            const r = el.getBoundingClientRect()
+            return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+          }),
+          'The companion must still be reachable',
+        )
         assert.equal(await composer.inputValue(), 'keep my draft')
       }
+      for (const width of [320, 375, 430, 768, 1280]) {
+        await mobile.setViewportSize({ width, height: 780 })
+        await verifyComposer(width, 0)
+      }
       pass('send button and draft are clear at five widths, including touch')
+      // Keep the controls usable if one extra row appears after reaching the end.
+      for (const width of [768, 1280]) {
+        await mobile.setViewportSize({ width, height: 780 })
+        await verifyComposer(width, 48)
+      }
+      pass('the companion leaves the composer usable one line above the end')
     } finally {
       await touch.close()
     }
