@@ -254,6 +254,28 @@ try {
       await clip(mobile, 'idle')
       await clearTarget(mobile.locator('.welcome-primary'))
       await shot(mobile, 'cold-en', true)
+      // Wider fallback fonts used to stack the two buttons over the only
+      // free corner. Exercise the actual hit areas as well as the artwork.
+      const wider = await mobile.addStyleTag({
+        content:
+          '.welcome * { font-family: Arial, sans-serif !important; letter-spacing: .06em !important }',
+      })
+      try {
+        await mobile.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        )
+        const primary = mobile.locator('.welcome-primary')
+        const watch = mobile.locator('.welcome-watch')
+        const [left, right] = await Promise.all([primary.boundingBox(), watch.boundingBox()])
+        assert.ok(left && right && left.height >= 44 && right.height >= 44)
+        assert.ok(Math.abs(left.y - right.y) < 2 && left.x + left.width < right.x)
+        await clearTarget(primary)
+        await clearTarget(watch)
+        await clip(mobile, 'idle')
+        await shot(mobile, 'wide-font-en', true)
+      } finally {
+        await wider.evaluate((node) => node.remove())
+      }
       const start = await finger.boundingBox()
       await mobile.mouse.move(start.x + start.width / 2, start.y + start.height / 2)
       await mobile.mouse.down()

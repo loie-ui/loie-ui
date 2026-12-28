@@ -872,6 +872,39 @@
     gap: 8px;
   }
 }
+/* Wider fallback fonts can stack the two actions on a short phone and
+   leave no unoccupied edge for the companion below the theme swatches. */
+@container homepage (max-width: 380px) {
+  .welcome-intro {
+    padding-block-start: 22px;
+  }
+  .welcome h1:lang(en) {
+    font-size: min(8.2cqw, 30px);
+  }
+  .welcome-intro p {
+    margin-top: 12px;
+  }
+  .welcome-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    margin-top: 18px;
+  }
+  .site-root .welcome-actions > * {
+    padding-inline: 7px;
+    gap: 6px;
+    min-width: 0;
+    font-size: 14px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .welcome-actions:lang(en) svg {
+    display: none;
+  }
+  .welcome-colors {
+    margin-top: 12px;
+  }
+}
 @media (forced-colors: active) {
   .welcome-themes button span {
     forced-color-adjust: none;

@@ -19,8 +19,8 @@ export function wardrobeGuide(zh: boolean) {
       ? '从 @loie-ui/wardrobe 导入换装抽屉。使用本地文件预览、安装、选择和卸载角色包。已有工作区只需把外观交给原有 ThemeProvider。'
       : 'Import the optional drawer from @loie-ui/wardrobe. Preview, install, select and remove local packs. Apply the returned look to the existing ThemeProvider.',
     zh
-      ? '请使用同一构建中的四个本地包，在 React 18.2 或 19 的应用目录执行以下命令。'
-      : 'Use all four local archives from the same build in a React 18.2 or 19 application.',
+      ? '在 React 18.2 或 19 项目中安装同一版本的四个包。'
+      : 'Install the same version of all four packages in a React 18.2 or 19 app.',
     command,
     zh
       ? example

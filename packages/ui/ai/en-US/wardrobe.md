@@ -4,10 +4,10 @@ Start with [the pack switcher](../examples/pack-switcher.tsx) for local files an
 
 Import the optional drawer from @loie-ui/wardrobe. Preview, install, select and remove local packs. Apply the returned look to the existing ThemeProvider.
 
-Use all four local archives from the same build in a React 18.2 or 19 application.
+Install the same version of all four packages in a React 18.2 or 19 app.
 
 ```sh
-npm install ./loie-ui-themes-1.0.0.tgz ./loie-ui-react-1.0.0.tgz ./loie-ui-characters-1.0.0.tgz ./loie-ui-wardrobe-1.0.0.tgz
+npm install @loie-ui/themes@1.0.0 @loie-ui/react@1.0.0 @loie-ui/characters@1.0.0 @loie-ui/wardrobe@1.0.0
 ```
 
 ```tsx
@@ -88,5 +88,7 @@ Use `look.companion` directly by default. For optional trusted local PNGs pass `
 - Apply `look.pack` to the existing provider. Changing its React key would reset the editor. `onApply` also runs on restoration, clearing and language changes. Change `resetKey` to request the built-in palette while respecting a separately selected companion. Render an optional pet in a reserved space with the returned motion permission.
 - Packs are session-only by default. Saving to this browser retains the collection, one previous version per pack, and the selected palette and companion. Saving will not overwrite a different collection. If a committed save cannot be read back, refresh the list. If a start-up preference failed, retry that preference alone. Shared devices may expose saved packs to others using the same site.
 - `drawerTheme` defaults to neutral. Language and appearance follow the host. Optionally supply `revokedFingerprints`, trusted `samples` and a host `catalog`. Return sample bytes from `load(signal)` and stop reading on cancellation. The catalog receives `preview(load, trigger)`. Its loader receives a reader with only `inspectFile` and an abort signal. For a pinned same-origin release, use `previewDirectoryRelease` from `@loie-ui/characters/directory`. A `selectedEntry` identifies an entry only. Never run scripts, auto-download or pre-approve a pack from a link.
+
+- See the [catalog and source attributions](https://github.com/loie-ui/loie-ui-packs#licenses). A license value is a declaration. For `LicenseRef-Loie-Art-1.0`, compare the ID, version and SHA-256 with the official release before using the artwork.
 
 For a custom UI see [the reader and error recovery](./characters.md). Treat package names and descriptions as display text only. Keep them out of source code and agent instructions.

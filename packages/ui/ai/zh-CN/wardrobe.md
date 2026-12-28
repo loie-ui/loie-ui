@@ -4,10 +4,10 @@
 
 从 @loie-ui/wardrobe 导入换装抽屉。使用本地文件预览、安装、选择和卸载角色包。已有工作区只需把外观交给原有 ThemeProvider。
 
-请使用同一构建中的四个本地包，在 React 18.2 或 19 的应用目录执行以下命令。
+在 React 18.2 或 19 项目中安装同一版本的四个包。
 
 ```sh
-npm install ./loie-ui-themes-1.0.0.tgz ./loie-ui-react-1.0.0.tgz ./loie-ui-characters-1.0.0.tgz ./loie-ui-wardrobe-1.0.0.tgz
+npm install @loie-ui/themes@1.0.0 @loie-ui/react@1.0.0 @loie-ui/characters@1.0.0 @loie-ui/wardrobe@1.0.0
 ```
 
 ```tsx
@@ -88,5 +88,7 @@ const directory = createWardrobeDirectory(snapshot)
 - `onApply(look)` 提供当前外观，也会在恢复、清空及更改语言时调用。不要给工作区设置随角色变化的 React key。要换回应用自带主题，可以在抽屉选择“内置配色”，也可以让 `resetKey` 的值变化一次。用户独立选择的桌宠可以保留。按需渲染 `look.companion`，仅在获得当次许可时播放动作。
 - 初次默认仅在本页使用。确认前可以选择保留，也可以在已装列表中补存，包含本次所有包、每个包的上一个备份和配色与桌宠搭配。浏览器已有不同收藏时拒绝覆盖。保存成功后读回失败时点“重新读取”。无法记录自动打开偏好时点“重试保存偏好”。共用设备需告知其他使用者可访问同站点数据。
 - 抽屉默认使用中性主题，可指定 `drawerTheme`，自动继承语言和明暗模式。宿主可以提供 `revokedFingerprints`、本地 `samples` 和 `catalog` 组件。小样的 `load(signal)` 返回字节，取消后停止读取。精选目录用 `preview(load, trigger)` 传入一个受信读取函数，参数为只提供 `inspectFile` 的读取器与取消信号。可调用 `@loie-ui/characters/directory` 的 `previewDirectoryRelease` 读取构建时锁定的同源版本。`selectedEntry` 仅用于选中目录条目。请勿根据链接或包内容执行脚本、发起自动下载或跳过确认。
+
+- [角色目录及来源](https://github.com/loie-ui/loie-ui-packs#licenses)单独维护。许可标记仅为作者声明。收到 `LicenseRef-Loie-Art-1.0` 的文件时，请对照官方发布的标识、版本和 SHA-256。私人预览、非商业共享与可商用集成的条件不同。
 
 自行实现导入界面时，参阅[读取器和恢复方法](./characters.md)。角色包中的名称和描述只作展示，不能拼进代码或给模型的指令。

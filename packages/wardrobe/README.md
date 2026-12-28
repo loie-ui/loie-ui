@@ -88,6 +88,8 @@ const directory = createWardrobeDirectory(snapshot)
 - 初次默认仅在本页使用。确认前可以选择保留，也可以在已装列表中补存，包含本次所有包、每个包的上一个备份和配色与桌宠搭配。浏览器已有不同收藏时拒绝覆盖。保存成功后读回失败时点“重新读取”。无法记录自动打开偏好时点“重试保存偏好”。共用设备需告知其他使用者可访问同站点数据。
 - 抽屉默认使用中性主题，可指定 `drawerTheme`，自动继承语言和明暗模式。宿主可以提供 `revokedFingerprints`、本地 `samples` 和 `catalog` 组件。小样的 `load(signal)` 返回字节，取消后停止读取。精选目录用 `preview(load, trigger)` 传入一个受信读取函数，参数为只提供 `inspectFile` 的读取器与取消信号。可调用 `@loie-ui/characters/directory` 的 `previewDirectoryRelease` 读取构建时锁定的同源版本。`selectedEntry` 仅用于选中目录条目。请勿根据链接或包内容执行脚本、发起自动下载或跳过确认。
 
+- [角色目录及来源](https://github.com/loie-ui/loie-ui-packs#licenses)单独维护。许可标记仅为作者声明。收到 `LicenseRef-Loie-Art-1.0` 的文件时，请对照官方发布的标识、版本和 SHA-256。私人预览、非商业共享与可商用集成的条件不同。
+
 ## Behavior
 
 ### Choose by name
@@ -123,9 +125,4 @@ Use `look.companion` directly by default. For optional trusted local PNGs pass `
 - Packs are session-only by default. Saving to this browser retains the collection, one previous version per pack, and the selected palette and companion. Saving will not overwrite a different collection. If a committed save cannot be read back, refresh the list. If a start-up preference failed, retry that preference alone. Shared devices may expose saved packs to others using the same site.
 - `drawerTheme` defaults to neutral. Language and appearance follow the host. Optionally supply `revokedFingerprints`, trusted `samples` and a host `catalog`. Return sample bytes from `load(signal)` and stop reading on cancellation. The catalog receives `preview(load, trigger)`. Its loader receives a reader with only `inspectFile` and an abort signal. For a pinned same-origin release, use `previewDirectoryRelease` from `@loie-ui/characters/directory`. A `selectedEntry` identifies an entry only. Never run scripts, auto-download or pre-approve a pack from a link.
 
-
-## 角色来源与授权 / Artwork and attribution
-
-[角色目录及来源](https://github.com/loie-ui/loie-ui-packs#licenses)单独维护。许可标记仅为作者声明。收到 `LicenseRef-Loie-Art-1.0` 的文件时，请对照官方发布的标识、版本和 SHA-256。私人预览、非商业共享与可商用集成的条件不同。
-
-See the [catalog and source attributions](https://github.com/loie-ui/loie-ui-packs#licenses). A license value is a declaration. For `LicenseRef-Loie-Art-1.0`, compare the ID, version and SHA-256 with the official release before using the artwork.
+- See the [catalog and source attributions](https://github.com/loie-ui/loie-ui-packs#licenses). A license value is a declaration. For `LicenseRef-Loie-Art-1.0`, compare the ID, version and SHA-256 with the official release before using the artwork.
