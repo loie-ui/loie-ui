@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DeskCompanion, ThemeProvider, useTheme } from '@loie-ui/react'
-import { useWardrobeSkin, type WardrobeLook } from '@loie-ui/wardrobe'
+import { useWardrobeSkin } from '@loie-ui/wardrobe'
+import type { SiteLook as WardrobeLook } from './cast/roles'
 import { hostArt } from './wardrobe/host-art'
 import { verifiedFrame } from './wardrobe/companion'
 import { actionClearance, nearestFreeTop, type ActionRegion } from './corner-space'
@@ -232,17 +233,33 @@ function useCornerSpace(stage: HTMLElement | null, route: string) {
     // On short screens both demos can intersect. Keep the corner clear until both leave.
     const demos = stage.querySelectorAll('.welcome-actor, .welcome-film, .reel-stage, .switch-player')
     const visibleDemos = new Set<Element>()
+    // A sliver of the next section may appear below the portrait. Let the
+    // normal control collision check place the companion above that poster.
+    // Once the visitor starts playback, always keep the whole frame clear.
+    const movie = stage.querySelector<HTMLVideoElement>('.switch-player video')
+    let movieVisible = false
+    const refresh = () => {
+      inDemo = visibleDemos.size > 0 || !!(movieVisible && movie && !movie.paused)
+      setCovered(inDemo)
+      schedule()
+    }
+    movie?.addEventListener('play', refresh)
+    movie?.addEventListener('pause', refresh)
     const observer =
       demos.length && typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) visibleDemos.add(entry.target)
-              else visibleDemos.delete(entry.target)
-            }
-            inDemo = visibleDemos.size > 0
-            setCovered(inDemo)
-            schedule()
-          })
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                const isMovie = entry.target.classList.contains('switch-player')
+                if (isMovie) movieVisible = entry.isIntersecting
+                if (entry.isIntersecting && (!isMovie || entry.intersectionRatio >= 0.22))
+                  visibleDemos.add(entry.target)
+                else visibleDemos.delete(entry.target)
+              }
+              refresh()
+            },
+            { threshold: [0, 0.22] },
+          )
         : null
     demos.forEach((demo) => observer?.observe(demo))
     const size = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule)
@@ -316,6 +333,8 @@ function useCornerSpace(stage: HTMLElement | null, route: string) {
     return () => {
       cancelAnimationFrame(frame)
       observer?.disconnect()
+      movie?.removeEventListener('play', refresh)
+      movie?.removeEventListener('pause', refresh)
       size?.disconnect()
       pageChanges.disconnect()
       intro?.removeEventListener('animationend', settled)
@@ -374,7 +393,7 @@ function useSitePoster(stage: HTMLElement | null, route: string, dark: boolean, 
 
 export function SiteCompanion({ stage, route, modalOpen, look, rotate }: SiteCompanionProps) {
   const { t, resolvedMode, locale } = useTheme()
-  const skin = look.companion
+  const skin = look.companion ?? look.demo
   const frame = skin ? verifiedFrame(look.companionFingerprint) : 'half'
   const identity = skin ? (look.companionFingerprint ?? skin.id) : 'site'
   // Localized films remount on language changes. Observe the replacement,
@@ -389,7 +408,8 @@ export function SiteCompanion({ stage, route, modalOpen, look, rotate }: SiteCom
   // Keep the box measurable during collision avoidance, but release image
   // decoders, timers and the interaction scope just as for a closed drawer.
   const active = !hidden && !yielding && !folded
-  const presentation = useWardrobeSkin(look, hostArt, active)
+  const installed = useWardrobeSkin(look, hostArt, active)
+  const presentation = look.demo ?? installed
   const poster = useSitePoster(stage, route, resolvedMode === 'dark', !skin && active)
   const url = (path: string) => 'url("' + new URL(path, document.location.href).href + '")'
   const name = skin?.name ?? t('小白瓷', 'Xiaobaici')
@@ -401,7 +421,8 @@ export function SiteCompanion({ stage, route, modalOpen, look, rotate }: SiteCom
       data-avoid-focus={yielding || undefined}
       data-mark={(!skin && poster.endsWith('.svg')) || undefined}
       data-portrait={presentation && presentation !== skin ? 'half' : frame}
-      data-source={skin ? 'pack' : 'default'}
+      data-source={look.demo ? 'demo' : skin ? 'pack' : 'default'}
+      data-identity={look.companionFingerprint}
       style={
         {
           '--corner-still': skin || !active ? undefined : url(poster),

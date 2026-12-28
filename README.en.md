@@ -101,6 +101,10 @@ Open `artifacts/personal-previews/personal/index.html` and choose **Packs**. The
 
 ## Artwork and license
 
-The [companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) shows 11 companions in Classic and Chibi editions. Select a portrait to jump to an eight-second chapter. [Credits and terms](NOTICE.md#companions) are separate from the catalog of downloadable packs.
+Pick a portrait on the [home page](https://loie-ui.github.io/loie-ui/) to switch the palette, illustration and corner companion. Open **All 24** to browse 25 looks. Eleven have motion, and fourteen are still portraits. A pinned or disabled companion keeps that preference.
+
+Open **Packs → Catalog** to preview and install half or full portraits. For an offline project, download a .aur from the [collection](https://github.com/loie-ui/loie-ui-packs) and open **Local**. Trying a site character never installs it or grants motion permission to imported files. The [two optional HD kits](https://github.com/loie-ui/loie-ui-packs/releases/tag/v1.1.0) include full sets of 60 actions and a React integration example.
+
+Watch the [real switch](https://loie-ui.github.io/loie-ui/#/welcome/switch) and [11-character reel](https://loie-ui.github.io/loie-ui/#/welcome/companions). Fan art is for noncommercial use only. Check [source credits and terms](NOTICE.md#companions) before deploying your own site.
 
 The website has its own Xiaobaici animation sheets. Her two [downloadable character packs](https://github.com/loie-ui/loie-ui-packs) are available separately. The [artwork license](XIAOBAICI-LICENSE.md) permits integration in paid products and free sharing of credited adaptations. Separate sales require permission. The UI package ships a CSS companion and supports your own authorized artwork. See [credits, terms and removal requests](https://github.com/loie-ui/loie-ui-packs#licenses) for artwork. [MIT](LICENSE) covers the original software and documentation. See [notices](NOTICE.md), [contributing](CONTRIBUTING.md) and [security reports via public Issues](SECURITY.md).

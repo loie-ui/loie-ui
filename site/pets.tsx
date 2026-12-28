@@ -9,6 +9,11 @@ import {
   useTheme,
   type CompanionVariant,
 } from '@loie-ui/react'
+import { useWardrobeSkin } from '@loie-ui/wardrobe'
+import { CastStrip } from './cast/Picker'
+import { demoSkin, primary, type SiteLook } from './cast/roles'
+import { hostArt } from './wardrobe/host-art'
+import { verifiedFrame } from './wardrobe/companion'
 import './companion-demo.css'
 
 function Note({
@@ -84,12 +89,42 @@ function Note({
   )
 }
 
-export default function Pets() {
+export default function Pets({
+  look,
+  covered,
+  manage,
+}: { look?: SiteLook; covered?: boolean; manage?: () => void } = {}) {
   const { t, locale } = useTheme()
   const [scope, bind] = useState<HTMLElement | null>(null)
-  const [shape, setShape] = useState<CompanionVariant>('classic')
+  const [selection, setSelection] = useState<{ identity: string; variant: CompanionVariant }>()
+  const identity = look?.companionFingerprint ?? 'host'
+  const shape: CompanionVariant =
+    selection?.identity === identity ? selection.variant : (look?.variant ?? 'classic')
+  const disabled =
+    look?.restoring ||
+    look?.companionMode === 'off' ||
+    (look?.companionMode === 'pinned' && !look.companion)
+  const installed = useWardrobeSkin({ ...look, variant: shape }, hostArt, !disabled && !covered)
+  const skin =
+    installed ?? look?.demo ?? (look && !disabled ? demoSkin(primary, locale === 'en-US') : undefined)
+  const display = look?.companion?.name ?? skin?.name
+  const motion = !covered && !disabled && (!look?.companion || look.motion === true)
   const [floating, setFloating] = useState(false)
-  const guide = (
+  const guide = look ? (
+    <p>
+      {disabled ? t('桌宠已关闭。', 'Companion off.') : display}
+      {' · '}
+      {!disabled &&
+        (!skin?.motion
+          ? t('静态立绘', 'Still portrait')
+          : !motion
+            ? t('动作未开启', 'Motion off')
+            : t('点击角色打招呼，或试着保存便签。', 'Greet the character or save a note.'))}{' '}
+      <button className="cast-try" type="button" onClick={manage}>
+        {t('管理角色包', 'Manage packs')}
+      </button>
+    </p>
+  ) : (
     <p>
       {t(
         '这里演示内置图形。在换装面板导入自己的角色包，就能在组件页预览。',
@@ -97,18 +132,39 @@ export default function Pets() {
       )}
     </p>
   )
-  const performer = (
-    <DeskCompanion mode={floating ? 'floating' : 'inline'} scope={scope} variant={shape} />
+  const performer = disabled ? (
+    <button type="button" className="cast-try" onClick={manage}>
+      {t('在角色包里开启桌宠', 'Turn on a companion in Packs')}
+    </button>
+  ) : (
+    <DeskCompanion
+      key={identity}
+      mode={floating ? 'floating' : 'inline'}
+      scope={covered ? null : scope}
+      variant={shape}
+      skin={skin}
+      motion={motion}
+    />
   )
   return (
-    <main className="page beta-pets" data-floating={floating}>
+    <main
+      className="page beta-pets"
+      data-floating={floating}
+      data-half={
+        (look && (!look.companion || verifiedFrame(look.companionFingerprint) === 'half')) || undefined
+      }
+    >
       <h1>{t('桌宠', 'Companion')}</h1>
-      <p>
-        {t(
-          '星点会随主题换色。点一下打招呼，开启悬浮后可以拖到窗口边角。',
-          'Spark follows your colors. Tap to say hello or select Float to drag Spark into a corner.',
-        )}
-      </p>
+      {look ? (
+        <CastStrip />
+      ) : (
+        <p>
+          {t(
+            '星点会随主题换色。点一下打招呼，开启悬浮后可以拖到窗口边角。',
+            'Spark follows your colors. Tap to say hello or select Float to drag Spark into a corner.',
+          )}
+        </p>
+      )}
       <a className="pet-film-link" href="#/welcome/companions">
         {t('看 11 位桌宠的标准版和 Q 版演示', 'Watch 11 companions in Classic and Chibi styles')}
         <span aria-hidden="true"> · 01:28 →</span>
@@ -120,7 +176,7 @@ export default function Pets() {
               <Segmented
                 value={shape}
                 aria-label={t('造型', 'Style')}
-                onChange={(s) => setShape(s === 'chibi' ? 'chibi' : 'classic')}
+                onChange={(s) => setSelection({ identity, variant: s === 'chibi' ? 'chibi' : 'classic' })}
                 options={[
                   { value: 'classic', label: t('标准版', 'Classic') },
                   { value: 'chibi', label: t('Q 版', 'Chibi') },

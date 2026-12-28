@@ -9,6 +9,8 @@ import {
   useTheme,
   type ThemeName,
 } from '@loie-ui/react'
+import { CastPortrait, CastStrip } from './cast/Picker'
+import { primary, useCast, sealRole, labelOf } from './cast/roles'
 import { CompanionReel } from './companion-reel'
 import { RoleSwitch, SwitchLink, type SwitchHandle } from './role-switch'
 import type { WardrobeLook } from '@loie-ui/wardrobe'
@@ -50,7 +52,8 @@ function MobileMenu({ children }: { children: ReactNode }) {
 type ChangeTheme = (name: ThemeName) => void
 
 function Colors({ setTheme }: { setTheme: ChangeTheme }) {
-  const { t, theme, themeId, pack } = useTheme()
+  const { t, theme, themeId, pack, locale } = useTheme()
+  const { selected } = useCast()
   const label = t(...(pack?.labels ?? themeLabels[theme]))
   return (
     <div className="welcome-colors">
@@ -61,7 +64,11 @@ function Colors({ setTheme }: { setTheme: ChangeTheme }) {
             type="button"
             aria-label={t(...themeLabels[name])}
             aria-pressed={themeId === name}
-            title={t(...themeLabels[name])}
+            title={
+              sealRole(name)
+                ? labelOf(sealRole(name)!, locale === 'en-US') + ' · ' + t(...themeLabels[name])
+                : t(...themeLabels[name])
+            }
             onClick={() => setTheme(name)}
           >
             <span
@@ -76,6 +83,7 @@ function Colors({ setTheme }: { setTheme: ChangeTheme }) {
         ))}
       </div>
       <span className="welcome-current" aria-live="polite">
+        {selected && selected !== primary && !pack ? labelOf(selected, locale === 'en-US') + ' · ' : ''}
         {label}
       </span>
     </div>
@@ -152,6 +160,7 @@ function useDepth(stage: RefObject<HTMLElement | null>) {
 }
 
 function Portrait() {
+  const { selected } = useCast()
   const { t, resolvedMode } = useTheme()
   // A missing size should fall back to the other size in the same mode.
   // A damaged offline copy can still show the mark without a request loop.
@@ -199,34 +208,38 @@ function Portrait() {
           strokeWidth="1.25"
         />
       </svg>
-      <img
-        className="welcome-portrait"
-        src={source}
-        onError={
-          files.length
-            ? (event) => {
-                const failed = (event.currentTarget.currentSrc || event.currentTarget.src)
-                  .split('/')
-                  .pop()
-                if (failed && files.includes(failed))
-                  mark((prev) => (prev.includes(failed) ? prev : [...prev, failed]))
-              }
-            : undefined
-        }
-        fetchPriority="high"
-        alt={
-          files.length
-            ? t('戴着耳机的小白瓷', 'Xiaobaici wearing headphones')
-            : t('Loie UI 标志', 'Loie UI logo')
-        }
-        data-fallback={!files.length || undefined}
-        srcSet={
-          files.length === 2 ? './loie-home/' + files[0] + ' 736w, ' + source + ' 1122w' : undefined
-        }
-        sizes="(max-width: 600px) 100vw, 960px"
-        width={1122}
-        height={1402}
-      />
+      {selected && selected !== primary ? (
+        <CastPortrait key={selected.id} role={selected} />
+      ) : (
+        <img
+          className="welcome-portrait"
+          src={source}
+          onError={
+            files.length
+              ? (event) => {
+                  const failed = (event.currentTarget.currentSrc || event.currentTarget.src)
+                    .split('/')
+                    .pop()
+                  if (failed && files.includes(failed))
+                    mark((prev) => (prev.includes(failed) ? prev : [...prev, failed]))
+                }
+              : undefined
+          }
+          fetchPriority="high"
+          alt={
+            files.length
+              ? t('戴着耳机的小白瓷', 'Xiaobaici wearing headphones')
+              : t('Loie UI 标志', 'Loie UI logo')
+          }
+          data-fallback={!files.length || undefined}
+          srcSet={
+            files.length === 2 ? './loie-home/' + files[0] + ' 736w, ' + source + ' 1122w' : undefined
+          }
+          sizes="(max-width: 600px) 100vw, 960px"
+          width={1122}
+          height={1402}
+        />
+      )}
       <svg
         className="welcome-wind"
         viewBox="0 0 900 900"
@@ -289,6 +302,7 @@ export function Welcome({
   const { t, locale } = useTheme()
   const hero = useRef<HTMLElement>(null)
   const movie = useRef<SwitchHandle>(null)
+  const shortPhone = useMediaQuery('(max-width:780px) and (max-height:700px)')
   const demo = useRef<HTMLElement>(null)
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   useDepth(hero)
@@ -340,10 +354,12 @@ export function Welcome({
               {t('试试桌宠联动', 'Try reactions')}
             </button>
           </div>
-          <Colors setTheme={setTheme} />
+          <CastStrip />
+          {!shortPhone && <Colors setTheme={setTheme} />}
           <SwitchLink player={movie} />
         </div>
         <Portrait />
+        {shortPhone && <Colors setTheme={setTheme} />}
       </section>
       <RoleSwitch key={locale} ref={movie} linked={switching} covered={covered} />
       <Showcase section={demo} openPacks={openPacks} look={look} covered={covered} />

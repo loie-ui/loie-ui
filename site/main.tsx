@@ -29,6 +29,20 @@ import {
 } from '@loie-ui/react'
 import { LoieMark } from './identity'
 import { SiteCompanion } from './site-companion'
+import {
+  CastContext,
+  useCast,
+  demoSkin,
+  entryFor,
+  primary,
+  roleForFile,
+  rolePalette,
+  roleTheme,
+  sealRole,
+  type Role,
+  type SiteLook,
+} from './cast/roles'
+import { Avatar, CastPicker, CastStrip } from './cast/Picker'
 import { companionPlacement } from './wardrobe/companion'
 import { templates, type TemplateId } from './template-index'
 import { exampleSource } from './code-samples'
@@ -74,7 +88,14 @@ const ChartGallery = lazy(() => import('./chart-gallery'))
 const StreamDemo = lazy(() => import('./stream-demo').then((m) => ({ default: m.StreamDemo })))
 const Pets = lazy(() => import('./pets'))
 const Wardrobe = lazy(() => import('./wardrobe'))
-type Settings = { size: ComponentSize; theme?: ThemeName; mode: Mode; locale: 'en-US' | 'zh-CN' }
+type Settings = {
+  character?: string
+  matchPalette?: boolean
+  size: ComponentSize
+  theme?: ThemeName
+  mode: Mode
+  locale: 'en-US' | 'zh-CN'
+}
 type Update = (patch: Partial<Settings>) => void
 const appearance = ['light', 'dark', 'system'] as const
 const preferenceKey = 'aurelia.prefs.v1'
@@ -88,6 +109,8 @@ function load(): Settings {
   return {
     size: settings.size === 'small' || settings.size === 'large' ? settings.size : 'medium',
     theme: settings.theme && themeNames.includes(settings.theme) ? settings.theme : undefined,
+    character: entryFor(settings.character)?.id,
+    matchPalette: settings.matchPalette === true,
     mode: settings.mode && appearance.includes(settings.mode) ? settings.mode : 'light',
     locale: settings.locale === 'en-US' ? 'en-US' : 'zh-CN',
   }
@@ -136,6 +159,7 @@ function Header({
   openActions?: () => void
 }) {
   const { themeId, size, mode, t, locale } = useTheme()
+  const { selected: currentRole } = useCast()
   const welcome = route === 'welcome'
   const hasActions = Boolean(openActions)
   const switcher = useRef<HTMLDivElement>(null)
@@ -205,7 +229,11 @@ function Header({
               <button
                 key={key}
                 type="button"
-                title={t(...themeLabels[key])}
+                title={
+                  sealRole(key)
+                    ? t(...themeLabels[key]) + ' · ' + sealRole(key)!.name[Number(locale === 'en-US')]
+                    : t(...themeLabels[key])
+                }
                 aria-label={t(...themeLabels[key])}
                 aria-pressed={themeId === key}
                 onClick={() => update({ theme: key })}
@@ -219,11 +247,20 @@ function Header({
           type="button"
           className="open-packs"
           aria-haspopup="dialog"
-          title={t('角色包', 'Character packs')}
+          title={
+            t('角色包', 'Character packs') +
+            (currentRole ? ' · ' + currentRole.name[Number(locale === 'en-US')] : '')
+          }
           aria-label={t('角色包', 'Character packs')}
           onClick={openPacks}
         >
-          <Icon name="palette" size={18} />
+          <span className="menu-avatar">
+            {currentRole && currentRole !== primary ? (
+              <Avatar role={currentRole} priority />
+            ) : (
+              <Icon name="palette" size={18} />
+            )}
+          </span>
           <span>{t('角色包', 'Packs')}</span>
         </button>
         {openActions && (
@@ -321,8 +358,12 @@ function Themes({ update, openPacks }: { update: Update; openPacks: () => void }
     <main className="page">
       <Heading
         title={t('主题实验室', 'Theme studio')}
-        subtitle={t('选择徽章，查看同一组控件的变化。', 'Pick a seal to restyle the same controls.')}
+        subtitle={t(
+          '选角色换整套外观，或用徽章试试对应的桌宠。',
+          'Choose a character or try the companion paired with each seal.',
+        )}
       />
+      <CastStrip />
       <div className="pack-shortcut">
         <Button variant="soft" icon={<Icon name="palette" />} onClick={openPacks}>
           {t('管理角色包', 'Manage character packs')}
@@ -346,6 +387,9 @@ function Themes({ update, openPacks }: { update: Update; openPacks: () => void }
           >
             <ElementSeal size={54} theme={k} />
             <b>{t(...themeLabels[k])}</b>
+            {sealRole(k) && (
+              <span className="cast-theme-name">{sealRole(k)!.name[Number(locale === 'en-US')]}</span>
+            )}
             <small>{k}</small>
           </button>
         ))}
@@ -606,7 +650,11 @@ function Shell() {
     const initial = load()
     const requested =
       new URLSearchParams(location.hash.split('?')[1]).get('theme') ?? document.body.dataset.theme
-    if (requested && themeNames.includes(requested as ThemeName)) initial.theme = requested as ThemeName
+    if (requested && themeNames.includes(requested as ThemeName)) {
+      initial.theme = requested as ThemeName
+      initial.character = sealRole(initial.theme)?.id
+      initial.matchPalette = false
+    }
     return initial
   })
   const [route, name] = useRoute()
@@ -635,10 +683,37 @@ function Shell() {
       return packOpen
     }
   })
-  const [look, setLook] = useState<WardrobeLook>(() => (loaded ? { restoring: true } : {}))
+  const [installed, setLook] = useState<WardrobeLook>(() => (loaded ? { restoring: true } : {}))
+  const [browsing, setBrowsing] = useState(false)
+  const [style, changeStyle] = useState<'classic' | 'chibi'>('classic')
+  // Only the site's own illustrations can run in a demo. The installer
+  // independently verifies a file and asks for its own motion consent.
+  const selected = installed.pack || installed.restoring ? undefined : entryFor(prefs.character)
+  const fixed = installed.companionMode === 'pinned'
+  const off = installed.companionMode === 'off'
+  const previewRole = selected && !installed.companion && !fixed && !off ? selected : undefined
+  const active = installed.companion
+    ? roleForFile(installed.companionFingerprint)
+    : (selected ?? (installed.pack ? undefined : primary))
+  const presented = previewRole && demoSkin(previewRole, prefs.locale === 'en-US')
+  const look: SiteLook =
+    presented && previewRole
+      ? {
+          ...installed,
+          demo: presented,
+          variant: style,
+          companionFingerprint: previewRole.half,
+          motion: previewRole.animated,
+        }
+      : installed
+  const covered = packOpen || browsing
   const placement = companionPlacement(look, route, name)
   const companion = placement === 'lane' ? look.companion : undefined
-  const viewer = useActionViewer(look, placement === 'corner' && !packOpen, route + '/' + (name ?? ''))
+  const viewer = useActionViewer(
+    look,
+    (route === 'pets' || placement === 'corner' || (!!look.demo && placement === 'default')) && !covered,
+    route + '/' + (name ?? ''),
+  )
   const openPacks = () => {
     setLoaded(true)
     setPackOpen(true)
@@ -649,10 +724,32 @@ function Shell() {
       setPackOpen(true)
     }
   }, [shared])
+  const choose = (role: Role) => {
+    setPackOpen(false)
+    if (loaded) resetPack((n) => n + 1)
+    set((old) => ({
+      ...old,
+      theme: roleTheme(role) ?? 'neutral',
+      character: role.id,
+      matchPalette: true,
+    }))
+  }
   const update = (patch: Partial<Settings>) => {
     if (patch.theme && loaded) resetPack((n) => n + 1)
-    set((old) => ({ ...old, ...patch }))
+    set((old) =>
+      patch.theme
+        ? { ...old, ...patch, character: sealRole(patch.theme)?.id, matchPalette: false }
+        : { ...old, ...patch },
+    )
   }
+  const apply = (next: WardrobeLook) => {
+    setLook(next)
+    // Resetting an installed look always brings back the original mascot.
+    if (next.pack && !next.restoring) {
+      set((prev) => (prev.character ? { ...prev, character: undefined, matchPalette: false } : prev))
+    }
+  }
+  const appearancePack = look.pack ?? (selected && prefs.matchPalette ? rolePalette(selected) : undefined)
   useEffect(() => {
     document.documentElement.lang = prefs.locale
     const pageTitle =
@@ -670,85 +767,108 @@ function Shell() {
   }, [prefs, route, preview])
   return (
     <ThemeProvider
-      {...prefs}
+      locale={prefs.locale}
+      mode={prefs.mode}
+      size={prefs.size}
       theme={galleryTheme(look) ?? prefs.theme ?? preview?.theme ?? 'clover'}
-      pack={look.pack}
+      pack={appearancePack}
       className="site-root"
     >
-      <FluidCursor />
-      <Header
-        route={route === 'workbench' ? 'templates' : route}
-        update={update}
-        openPacks={openPacks}
-        openActions={viewer.show}
-      />
-      <div className="site-stage" ref={setStage}>
-        {route === 'welcome' ? (
-          <Welcome
-            linked={name === 'companions'}
-            switching={name === 'switch'}
-            setTheme={(theme) => update({ theme })}
-            openPacks={openPacks}
-            look={look}
-            covered={packOpen || viewer.open}
-          />
-        ) : route === 'pets' ? (
-          <Suspense fallback={<p role="status">…</p>}>
-            <Pets />
-          </Suspense>
-        ) : route === 'components' ? (
-          <Suspense fallback={<p role="status">…</p>}>
-            <Docs name={name} />
-          </Suspense>
-        ) : route === 'charts' ? (
-          <Suspense fallback={<p role="status">…</p>}>
-            <ChartGallery />
-          </Suspense>
-        ) : route === 'themes' ? (
-          <Themes update={update} openPacks={openPacks} />
-        ) : route === 'templates' || route === 'workbench' ? (
-          <Suspense fallback={<p role="status">…</p>}>
-            <Templates name={route === 'workbench' ? 'workbench' : name} />
-          </Suspense>
-        ) : route === 'ai' ? (
-          <AgentGuide openPacks={openPacks} />
-        ) : (
-          <Suspense fallback={<p role="status">…</p>}>
-            <Journal session={journal} />
-          </Suspense>
-        )}
-        {companion && (
-          <InstalledPet
-            key={companion.id}
-            skin={companion}
-            scope={stage}
-            covered={packOpen}
-            variant={look.variant}
-            motion={look.motion}
-          />
-        )}
-      </div>
-      {(placement === 'default' || placement === 'corner') && (
-        <SiteCompanion
-          stage={stage}
-          route={route + '/' + (name ?? '')}
-          modalOpen={packOpen || viewer.open}
-          rotate={viewer.rotate}
-          look={look}
+      <CastContext.Provider
+        value={{
+          selected: active,
+          choose,
+          browse: () => setBrowsing(true),
+          style,
+          changeStyle,
+          fixed,
+          off,
+        }}
+      >
+        <FluidCursor />
+        <Header
+          route={route === 'workbench' ? 'templates' : route}
+          update={update}
+          openPacks={openPacks}
+          openActions={viewer.show}
         />
-      )}
-      {viewer.open && <ActionDialog look={look} viewer={viewer} />}
-      {loaded && (
-        <Suspense fallback={null}>
-          <Wardrobe
-            shared={shared}
-            open={packOpen}
-            onOpenChange={setPackOpen}
-            reset={packReset}
-            onApply={setLook}
+        <div className="site-stage" ref={setStage}>
+          {route === 'welcome' ? (
+            <Welcome
+              linked={name === 'companions'}
+              switching={name === 'switch'}
+              setTheme={(theme) => update({ theme })}
+              openPacks={openPacks}
+              look={look}
+              covered={covered || viewer.open}
+            />
+          ) : route === 'pets' ? (
+            <Suspense fallback={<p role="status">…</p>}>
+              <Pets look={look} covered={covered || viewer.open} manage={openPacks} />
+            </Suspense>
+          ) : route === 'components' ? (
+            <Suspense fallback={<p role="status">…</p>}>
+              <Docs name={name} />
+            </Suspense>
+          ) : route === 'charts' ? (
+            <Suspense fallback={<p role="status">…</p>}>
+              <ChartGallery />
+            </Suspense>
+          ) : route === 'themes' ? (
+            <Themes update={update} openPacks={openPacks} />
+          ) : route === 'templates' || route === 'workbench' ? (
+            <Suspense fallback={<p role="status">…</p>}>
+              <Templates name={route === 'workbench' ? 'workbench' : name} />
+            </Suspense>
+          ) : route === 'ai' ? (
+            <AgentGuide openPacks={openPacks} />
+          ) : (
+            <Suspense fallback={<p role="status">…</p>}>
+              <Journal session={journal} />
+            </Suspense>
+          )}
+          {companion && (
+            <InstalledPet
+              key={companion.id}
+              skin={companion}
+              scope={stage}
+              covered={covered}
+              variant={look.variant}
+              motion={look.motion}
+            />
+          )}
+        </div>
+        {(placement === 'default' || placement === 'corner') && (
+          <SiteCompanion
+            stage={stage}
+            route={route + '/' + (name ?? '')}
+            modalOpen={covered || viewer.open}
+            rotate={viewer.rotate}
+            look={look}
           />
-        </Suspense>
-      )}
+        )}
+        {browsing && (
+          <CastPicker
+            close={() => setBrowsing(false)}
+            install={() => {
+              setBrowsing(false)
+              openPacks()
+            }}
+          />
+        )}
+        {viewer.open && <ActionDialog look={look} viewer={viewer} />}
+        {loaded && (
+          <Suspense fallback={null}>
+            <Wardrobe
+              shared={shared}
+              open={packOpen}
+              onOpenChange={setPackOpen}
+              reset={packReset}
+              onApply={apply}
+            />
+          </Suspense>
+        )}
+      </CastContext.Provider>
     </ThemeProvider>
   )
 }

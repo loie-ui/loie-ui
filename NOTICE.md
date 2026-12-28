@@ -1,6 +1,6 @@
 # Loie UI
 
-[MIT](LICENSE) 适用于本仓库的自有软件及配套说明。小白瓷日夜立绘、两种造型的演示图集和蝴蝶结标志用于 Loie UI 官网，独立于软件许可。组件安装包不附带这些美术文件。模板预览来自本项目界面。官网另有独立的桌宠录屏和视频预览图。仓库不附带第三方角色的独立立绘、动作图集、配音或用户导入的角色包。外部素材与商标不随本许可授权。请按实际来源核对并保留署名。
+[MIT](LICENSE) 适用于本仓库的自有软件及配套说明。小白瓷日夜立绘、两种造型的演示图集和蝴蝶结标志用于 Loie UI 官网，独立于软件许可。组件安装包不附带这些美术文件。模板预览来自本项目界面。官网另有独立的桌宠录屏和视频预览图。官网收录经审核的同人立绘与动作图集，独立于组件安装包和用户导入的文件。外部素材与商标不随本许可授权。请按实际来源核对并保留署名。
 
 The [MIT license](LICENSE) covers original software and documentation. The site includes Loie UI’s own logo, Xiaobaici portraits and reaction sheets. These works are outside the software license and are absent from the npm packages. Third-party art, packs, trademarks and voices are outside the software license.
 
@@ -15,6 +15,18 @@ See the [Xiaobaici Artwork License](XIAOBAICI-LICENSE.md) and the [site inventor
 Loie UI recorded the README previews from the running examples. The planner features Xiaobaici with the website’s built-in animation sheets. The ticket copilot uses local sample replies. The separate artwork and brand terms above still apply.
 
 ## Companions
+
+[官网角色与文件摘要 / Site artwork](scripts/site-cast.json) · [逐份来源 / Sources](https://github.com/loie-ui/loie-ui-packs/blob/v1.1.0/CREDITS.md) · [版本与署名 / Attribution](https://github.com/loie-ui/loie-ui-packs/blob/v1.1.0/noncommercial/credits.json)
+
+官网使用 24 位角色的 25 套造型。Loie UI 将已核对的半身立绘制作成头像，从已有母版导出透明图集。11 套动作版各有 19 组常用联动和手势，其他造型展示静态立绘。完整 .aur 的可用动作取决于版本和使用者的本次许可。小白瓷在清单中以 `cast/xiaobaici-` 开头的文件适用[小白瓷专项许可](XIAOBAICI-LICENSE.md)。其他同人改绘及预览仅限非商业使用，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 分享。转发请保留署名和变更说明。原作品、角色名称及商标归相应权利人。
+
+- 原神、崩坏：星穹铁道 / Genshin Impact and Honkai: Star Rail · [miHoYo and HoYoverse](https://www.hoyoverse.com/) · 非官方同人改绘。
+- AI 拟人 / AI characters · [ZipZipPipe](https://www.pixiv.net/artworks/148186519) · 原鲸鱼娘 [上善无形](https://www.bilibili.com/opus/1231977657712771073) · [DeepSeek 女仆二设](https://www.bilibili.com/opus/1247156596114456581)。
+- [未闻花名 / Anohana](https://www.anohana.jp/tv/chara/chara02.html) · [新世纪福音战士 / Evangelion](https://www.evastore.jp/shop/g/gA7184801/) · [灵笼 / Ling Cage](https://www.bilibili.com/bangumi/play/ep1726150) · 具体造型与原作署名见上方逐份来源。
+
+Loie UI made the portraits, avatars and transparent motion sheets for 25 looks from reviewed art. The 11 animated looks include 19 common interactions and gestures on the site. Other portraits are still. Files beginning with `cast/xiaobaici-` in the inventory follow the [Xiaobaici license](XIAOBAICI-LICENSE.md). All other fan adaptations in that directory are noncommercial and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the credits and describe any changes. There is no endorsement or transfer of underlying rights.
+
+[权利反馈与移除 / Request a correction or removal](https://github.com/loie-ui/loie-ui-packs/issues/new?template=rights.md)
 
 [角色切换实录 / Pack switch recording](https://loie-ui.github.io/loie-ui/#/welcome/switch) · [文件清单 / Recordings](scripts/site-switch.json)
 

@@ -32,6 +32,15 @@ jobs:
       - run: npm run test:public
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:pages
+      # Only copy verified data files. The application build never executes pack content.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # checkout@v6
+        with:
+          repository: loie-ui/loie-ui-packs
+          ref: fed02c1ff8b90ad474cb5234308c2421dbf0f117 # v1.1.0
+          path: role-source
+          persist-credentials: false
+      - run: node scripts/publish-catalog.mjs role-source
+      - run: node tests/site/role-catalog.mjs
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # upload-pages-artifact@v4
         with:
           path: dist

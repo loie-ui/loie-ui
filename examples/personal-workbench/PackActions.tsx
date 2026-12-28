@@ -20,8 +20,8 @@ import { hasPerformance, playerGroups } from './action-labels'
 import './PackActions.css'
 
 interface PackCompanionProps {
-  /** Only use the verified skin and per-fingerprint consent from CharacterWardrobe. */
-  skin: CompanionPixelSkin
+  /** Only host-owned previews may use local paths. Imports require the verified pixels and explicit consent. */
+  skin: CompanionPixelSkin | (CompanionSkin & { id: string })
   variant?: CompanionVariant
   motion?: boolean
   /** The host has opened a modal above the player. Keep the controls and the user’s place. */
@@ -39,7 +39,9 @@ interface PackCompanionProps {
 type Run = { request: CompanionAction; status?: CompanionActionResult['status'] }
 const manualSlots = [...REPERTOIRE_ACTIONS, ...IDLE_ACTIONS, ...REACTION_ACTIONS, ...SHOW_ACTIONS]
 
-export function playableGroups(track?: NonNullable<CompanionPixelSkin['motion']>[CompanionVariant]) {
+export function playableGroups(
+  track?: NonNullable<CompanionPixelSkin['motion'] | CompanionSkin['motion']>[CompanionVariant],
+) {
   if (!track?.idle || !manualSlots.some((name) => track[name])) return []
   // The host owns all labels. A pack can only provide known indexed clips.
   return playerGroups

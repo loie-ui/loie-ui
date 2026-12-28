@@ -1,0 +1,1055 @@
+{
+  "entries": [
+    {
+      "key": "loie/xiaobaici-motion-half",
+      "version": "1.2.0",
+      "name": [
+        "小白瓷 · 半身版",
+        "Xiaobaici · Half portrait"
+      ],
+      "summary": [
+        "小白瓷 · 半身 · 专项许可，允许应用集成，单独销售须另获许可",
+        "Xiaobaici · Half · In-app use allowed, separate sales require permission"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#324d76",
+        "#e0e9f2",
+        "#996024"
+      ],
+      "bytes": 12874861,
+      "fingerprint": "fc8e8348ca8ba64ff7cc1b7c50cc40a924bba140dbe465ab45782b957586a88c",
+      "offline": false
+    },
+    {
+      "key": "loie/xiaobaici-motion",
+      "version": "1.2.0",
+      "name": [
+        "小白瓷 · 日常版",
+        "Xiaobaici · Everyday"
+      ],
+      "summary": [
+        "小白瓷 · 全身 · 专项许可，允许应用集成，单独销售须另获许可",
+        "Xiaobaici · Full · In-app use allowed, separate sales require permission"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#324d76",
+        "#e0e9f2",
+        "#996024"
+      ],
+      "bytes": 16287283,
+      "fingerprint": "725fde3e31e7eba45919cf42449c49b1bfca411a2324dab05d4ef032ddf02c17",
+      "offline": false
+    },
+    {
+      "key": "personal/firefly-jk-half",
+      "version": "0.7.0",
+      "name": [
+        "流萤 · JK · 半身",
+        "Firefly · JK · Half"
+      ],
+      "summary": [
+        "崩坏：星穹铁道 · 动作版 · 署名非商业共享",
+        "Honkai: Star Rail · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#0e605d",
+        "#deefeb",
+        "#8a581b"
+      ],
+      "bytes": 14906970,
+      "fingerprint": "087c0f1c7cb2efc7dd8da37942088a5613c4232a04cad0debc5b79dc4ba0ebd7",
+      "offline": false
+    },
+    {
+      "key": "personal/firefly-jk",
+      "version": "0.7.0",
+      "name": [
+        "流萤 · JK · 全身",
+        "Firefly · JK · Full"
+      ],
+      "summary": [
+        "崩坏：星穹铁道 · 动作版 · 署名非商业共享",
+        "Honkai: Star Rail · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#0e605d",
+        "#deefeb",
+        "#8a581b"
+      ],
+      "bytes": 13971813,
+      "fingerprint": "e0dd328d15865d2ce8655ba0677707a81b61b9e2f296663fed49d014d90334ca",
+      "offline": false
+    },
+    {
+      "key": "personal/ayaka-jk-half",
+      "version": "0.3.0",
+      "name": [
+        "神里绫华 · JK · 半身",
+        "Kamisato Ayaka · JK · Half"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#32467b",
+        "#e6eaf9",
+        "#97611e"
+      ],
+      "bytes": 12874892,
+      "fingerprint": "0bd717a3f256306e7f39687052f7f3e76708d3bf19e783fab023cad88fc5862a",
+      "offline": false
+    },
+    {
+      "key": "personal/ayaka-jk",
+      "version": "0.3.0",
+      "name": [
+        "神里绫华 · JK · 全身",
+        "Kamisato Ayaka · JK · Full"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#32467b",
+        "#e6eaf9",
+        "#97611e"
+      ],
+      "bytes": 11992151,
+      "fingerprint": "1878585d239622f05b84bf1e321495a374fc11cfcf1879d9f28f9ecd9110d1cf",
+      "offline": false
+    },
+    {
+      "key": "personal/ganyu-half",
+      "version": "0.3.0",
+      "name": [
+        "甘雨 · 半身",
+        "Ganyu · Half"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#235979",
+        "#e0eff8",
+        "#9b661f"
+      ],
+      "bytes": 12874864,
+      "fingerprint": "14664f0ebae0e5e6f9aebdde5c460b7e5c2e069c0a8c9f10397070e80c967e13",
+      "offline": false
+    },
+    {
+      "key": "personal/ganyu",
+      "version": "0.3.0",
+      "name": [
+        "甘雨 · 全身",
+        "Ganyu · Full"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#235979",
+        "#e0eff8",
+        "#9b661f"
+      ],
+      "bytes": 11992123,
+      "fingerprint": "4cf3459303a1c2ade1df2e86eed3c392043ee752564d5d01d9f2ff15aa7b10da",
+      "offline": false
+    },
+    {
+      "key": "personal/deepseek-half",
+      "version": "0.2.0",
+      "name": [
+        "DeepSeek 潮音 · 半身",
+        "DeepSeek Tidal Chime · Bust"
+      ],
+      "summary": [
+        "DeepSeek 鲸鱼女仆 · 半身 · 仅非商业，署名及相同方式共享",
+        "DeepSeek · Half · Noncommercial only, attribution and share alike"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#23568b",
+        "#ddecf4",
+        "#b9863e"
+      ],
+      "bytes": 12874896,
+      "fingerprint": "12026c540be494aaa341cfc7dc511ce056749ec43cc4ecf026373aea918038f3",
+      "offline": false
+    },
+    {
+      "key": "personal/deepseek",
+      "version": "0.2.0",
+      "name": [
+        "DeepSeek 潮音",
+        "DeepSeek Tidal Chime"
+      ],
+      "summary": [
+        "DeepSeek 鲸鱼女仆 · 全身 · 仅非商业，署名及相同方式共享",
+        "DeepSeek · Full · Noncommercial only, attribution and share alike"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#23568b",
+        "#ddecf4",
+        "#b9863e"
+      ],
+      "bytes": 11992137,
+      "fingerprint": "2134e19c6754c0d4bb6ef6d713ca29360f55a4b068a3443f8c6304a18d5a518a",
+      "offline": false
+    },
+    {
+      "key": "personal/venti-half",
+      "version": "0.2.0",
+      "name": [
+        "温迪 · 巴巴托斯 · 半身",
+        "Venti · Barbatos · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#125e50",
+        "#d7eee1",
+        "#93611b"
+      ],
+      "bytes": 1844103,
+      "fingerprint": "7567e5cfffc653902bedae98a0846e1b009d94b9da964d6ae3c0373db2c66405",
+      "offline": false
+    },
+    {
+      "key": "personal/venti",
+      "version": "0.2.0",
+      "name": [
+        "温迪 · 巴巴托斯 · 全身",
+        "Venti · Barbatos · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#125e50",
+        "#d7eee1",
+        "#93611b"
+      ],
+      "bytes": 1538946,
+      "fingerprint": "1ccd3ed49de285b6fb56cd0a6cc32dbfa015fc24f845bbe360b704379b0e8724",
+      "offline": false
+    },
+    {
+      "key": "personal/zhongli-half",
+      "version": "0.2.0",
+      "name": [
+        "钟离 · 半身",
+        "Zhongli · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#74451e",
+        "#efe0c5",
+        "#88550f"
+      ],
+      "bytes": 1844079,
+      "fingerprint": "d4441d7094512e44aa70146d63aeee19b0b9e41134a9ed079664386a8aa4c2d4",
+      "offline": false
+    },
+    {
+      "key": "personal/zhongli",
+      "version": "0.2.0",
+      "name": [
+        "钟离 · 全身",
+        "Zhongli · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#74451e",
+        "#efe0c5",
+        "#88550f"
+      ],
+      "bytes": 1538922,
+      "fingerprint": "dc320e5b37c6f1d08c823b1738def0b09e3561ca1348dc0c859986a1668f5255",
+      "offline": false
+    },
+    {
+      "key": "personal/nahida-half",
+      "version": "0.2.0",
+      "name": [
+        "纳西妲 · 半身",
+        "Nahida · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#346025",
+        "#e6efd4",
+        "#865a15"
+      ],
+      "bytes": 1844080,
+      "fingerprint": "1b8e04dbe48756bb34eeb6fc281d19ea32e7258f0f941ccbf49cc69aa29d0e81",
+      "offline": false
+    },
+    {
+      "key": "personal/nahida",
+      "version": "0.2.0",
+      "name": [
+        "纳西妲 · 全身",
+        "Nahida · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#346025",
+        "#e6efd4",
+        "#865a15"
+      ],
+      "bytes": 1538923,
+      "fingerprint": "6ad6733908925554d2918f076341ad6da03ecfa8d09521cfed854dcd2c05c47d",
+      "offline": false
+    },
+    {
+      "key": "personal/keqing-half",
+      "version": "0.2.0",
+      "name": [
+        "刻晴 · 半身",
+        "Keqing · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#624099",
+        "#eae1f5",
+        "#8d591b"
+      ],
+      "bytes": 1844077,
+      "fingerprint": "ab76b1dcddaf6e0cfc13d0086dcdbfb62a82688891d6fdee3013eaa5589ae95a",
+      "offline": false
+    },
+    {
+      "key": "personal/keqing",
+      "version": "0.2.0",
+      "name": [
+        "刻晴 · 全身",
+        "Keqing · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#624099",
+        "#eae1f5",
+        "#8d591b"
+      ],
+      "bytes": 1538920,
+      "fingerprint": "ab6bf1663071b8fa9793806d2f0be4a4ec803b838849885eff544f9b38409b18",
+      "offline": false
+    },
+    {
+      "key": "personal/furina-half",
+      "version": "0.2.0",
+      "name": [
+        "芙宁娜 · 半身",
+        "Furina · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#25509a",
+        "#dfeafa",
+        "#895518"
+      ],
+      "bytes": 1844080,
+      "fingerprint": "45b67a7bd6dc2babbbff803ff6bf0536b83c45f13ab29b2c00d972c9e716231c",
+      "offline": false
+    },
+    {
+      "key": "personal/furina",
+      "version": "0.2.0",
+      "name": [
+        "芙宁娜 · 全身",
+        "Furina · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#25509a",
+        "#dfeafa",
+        "#895518"
+      ],
+      "bytes": 1538923,
+      "fingerprint": "ffac1563fdc21b3230d92393b4e9ca213fa892db2e84ec2352aa4c50a231be3f",
+      "offline": false
+    },
+    {
+      "key": "personal/raiden-half",
+      "version": "0.3.0",
+      "name": [
+        "雷电将军 · 影 · 半身",
+        "Raiden Shogun · Ei · Half"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#56388e",
+        "#e7dcf5",
+        "#80521c"
+      ],
+      "bytes": 13538443,
+      "fingerprint": "0b7f464f0ebd1953df07eb27afdfdb7fb8800b4dfad6f66f56104f97e0ba439b",
+      "offline": false
+    },
+    {
+      "key": "personal/raiden",
+      "version": "0.3.0",
+      "name": [
+        "雷电将军 · 影 · 全身",
+        "Raiden Shogun · Ei · Full"
+      ],
+      "summary": [
+        "原神 · 动作版 · 署名非商业共享",
+        "Genshin Impact · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#56388e",
+        "#e7dcf5",
+        "#80521c"
+      ],
+      "bytes": 11992150,
+      "fingerprint": "9b55fc58651ae70bddac0dec9842a76e3134454811592652c81bd2500819dcd9",
+      "offline": false
+    },
+    {
+      "key": "personal/klee-half",
+      "version": "0.2.0",
+      "name": [
+        "可莉 · 半身",
+        "Klee · Half"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#a02e21",
+        "#ffe4c8",
+        "#a96316"
+      ],
+      "bytes": 1844073,
+      "fingerprint": "da4d75289aa04a592c645f2728ea58ce5dc0ec6ee0cb7ce73a86e0845b601682",
+      "offline": false
+    },
+    {
+      "key": "personal/klee",
+      "version": "0.2.0",
+      "name": [
+        "可莉 · 全身",
+        "Klee · Full"
+      ],
+      "summary": [
+        "原神 · 静态版 · 署名非商业共享",
+        "Genshin Impact · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#a02e21",
+        "#ffe4c8",
+        "#a96316"
+      ],
+      "bytes": 1538916,
+      "fingerprint": "7b574ea38cc9d52fbcd433fa7ff48f7081b7a4b8c872fc6bc2bec2ecae7dae06",
+      "offline": false
+    },
+    {
+      "key": "personal/kafka-half",
+      "version": "0.2.0",
+      "name": [
+        "卡芙卡 · 半身",
+        "Kafka · Half"
+      ],
+      "summary": [
+        "崩坏：星穹铁道 · 静态版 · 署名非商业共享",
+        "Honkai: Star Rail · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#812349",
+        "#f4ddea",
+        "#85531e"
+      ],
+      "bytes": 1844090,
+      "fingerprint": "7f556df2cc535224e933098e7e54575ad2cc87d404a157decd46f543edc91b0e",
+      "offline": false
+    },
+    {
+      "key": "personal/kafka",
+      "version": "0.2.0",
+      "name": [
+        "卡芙卡 · 全身",
+        "Kafka · Full"
+      ],
+      "summary": [
+        "崩坏：星穹铁道 · 静态版 · 署名非商业共享",
+        "Honkai: Star Rail · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#812349",
+        "#f4ddea",
+        "#85531e"
+      ],
+      "bytes": 1538933,
+      "fingerprint": "03fc445c892210d450f5e683d8f11ca3362f997ed6bab5a7db0e765053a8fc31",
+      "offline": false
+    },
+    {
+      "key": "personal/menma-half",
+      "version": "0.2.0",
+      "name": [
+        "面码 · 本间芽衣子 · 半身",
+        "Menma · Meiko Honma · Half"
+      ],
+      "summary": [
+        "未闻花名 · 静态版 · 署名非商业共享",
+        "Anohana · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#215f84",
+        "#d8eefa",
+        "#7f5d18"
+      ],
+      "bytes": 1844124,
+      "fingerprint": "9dc7b6828f17e139ff8eb121cb065f7d73bf9d286f55cf3f636579b2a089649e",
+      "offline": false
+    },
+    {
+      "key": "personal/menma",
+      "version": "0.2.0",
+      "name": [
+        "面码 · 本间芽衣子 · 全身",
+        "Menma · Meiko Honma · Full"
+      ],
+      "summary": [
+        "未闻花名 · 静态版 · 署名非商业共享",
+        "Anohana · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#215f84",
+        "#d8eefa",
+        "#7f5d18"
+      ],
+      "bytes": 1538967,
+      "fingerprint": "352bb4fb6f8e56f4e39f99e0bb270d935873136b771f85f13480f74d68585f30",
+      "offline": false
+    },
+    {
+      "key": "personal/asuka-half",
+      "version": "0.2.0",
+      "name": [
+        "明日香 · 驾驶服 · 半身",
+        "Asuka · Plugsuit · Half"
+      ],
+      "summary": [
+        "新世纪福音战士 · 静态版 · 署名非商业共享",
+        "Evangelion · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#ac251d",
+        "#ffe1cd",
+        "#885118"
+      ],
+      "bytes": 1844117,
+      "fingerprint": "38337a9eee78ca9cd8f157d050cae05e6f2ac481ce841251ac2fc8541d921aa7",
+      "offline": false
+    },
+    {
+      "key": "personal/asuka",
+      "version": "0.2.0",
+      "name": [
+        "明日香 · 驾驶服 · 全身",
+        "Asuka · Plugsuit · Full"
+      ],
+      "summary": [
+        "新世纪福音战士 · 静态版 · 署名非商业共享",
+        "Evangelion · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#ac251d",
+        "#ffe1cd",
+        "#885118"
+      ],
+      "bytes": 1538960,
+      "fingerprint": "6b8f4e1f6273c527324bf1ba806f4367cc83f8c0bd439183c1618ad8a7402c3f",
+      "offline": false
+    },
+    {
+      "key": "personal/baiyuekui-half",
+      "version": "0.3.0",
+      "name": [
+        "白月魁 · 运动背心 · 半身",
+        "Bai Yuekui · Tank top · Half"
+      ],
+      "summary": [
+        "灵笼 · 静态版 · 署名非商业共享",
+        "Ling Cage · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#795000",
+        "#ffecab",
+        "#855113"
+      ],
+      "bytes": 1844121,
+      "fingerprint": "b691d058f3252ea320aea72c57bebcfb24def4f071c44c97438392e1e701f7f9",
+      "offline": false
+    },
+    {
+      "key": "personal/baiyuekui",
+      "version": "0.3.0",
+      "name": [
+        "白月魁 · 运动背心 · 全身",
+        "Bai Yuekui · Tank top · Full"
+      ],
+      "summary": [
+        "灵笼 · 静态版 · 署名非商业共享",
+        "Ling Cage · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#795000",
+        "#ffecab",
+        "#855113"
+      ],
+      "bytes": 1401748,
+      "fingerprint": "e68a1ef6b6d59f33ac15f6e0c871beef083124fa10fff5bee6cb1306d599791c",
+      "offline": false
+    },
+    {
+      "key": "personal/baiyuekui-tee-half",
+      "version": "0.2.0",
+      "name": [
+        "白月魁 · 短袖 · 半身",
+        "Bai Yuekui · Tee · Half"
+      ],
+      "summary": [
+        "灵笼 · 静态版 · 署名非商业共享",
+        "Ling Cage · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#795000",
+        "#ffecab",
+        "#855113"
+      ],
+      "bytes": 1844114,
+      "fingerprint": "0b0689a9fd94e2b84932ce0dff577bbb9ce50da16cd20b54c8d3c843dfb1c0ed",
+      "offline": false
+    },
+    {
+      "key": "personal/baiyuekui-tee",
+      "version": "0.2.0",
+      "name": [
+        "白月魁 · 短袖 · 全身",
+        "Bai Yuekui · Tee · Full"
+      ],
+      "summary": [
+        "灵笼 · 静态版 · 署名非商业共享",
+        "Ling Cage · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#795000",
+        "#ffecab",
+        "#855113"
+      ],
+      "bytes": 1401741,
+      "fingerprint": "f55094fbf629c2f0ca4d80b35fd2edc08e4b38619088588c1d14d0633d45dd1b",
+      "offline": false
+    },
+    {
+      "key": "personal/gpt-half",
+      "version": "0.3.0",
+      "name": [
+        "GPT · 白龙 · 半身",
+        "GPT · White Dragon · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#544582",
+        "#eae9f6",
+        "#b18b52"
+      ],
+      "bytes": 13538435,
+      "fingerprint": "7659db58528c68fd94a449beaaa617a47819e8a064e5c058f9d249bb4191e7f4",
+      "offline": false
+    },
+    {
+      "key": "personal/gpt",
+      "version": "0.3.0",
+      "name": [
+        "GPT · 白龙 · 全身",
+        "GPT · White Dragon · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#544582",
+        "#eae9f6",
+        "#b18b52"
+      ],
+      "bytes": 11992142,
+      "fingerprint": "b19fbf47db01f39011868f9bcf6416eed022b3e1e8939c741cc20763bfbaa70f",
+      "offline": false
+    },
+    {
+      "key": "personal/gemini-half",
+      "version": "0.3.0",
+      "name": [
+        "Gemini · 星夜猫 · 半身",
+        "Gemini · Starry Night Cat · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#5a3ca6",
+        "#eae4fa",
+        "#b2682a"
+      ],
+      "bytes": 13538453,
+      "fingerprint": "252f0aa64746bf042a4e4345083c3128b530241b87a99eb50101395cb12b45b2",
+      "offline": false
+    },
+    {
+      "key": "personal/gemini",
+      "version": "0.3.0",
+      "name": [
+        "Gemini · 星夜猫 · 全身",
+        "Gemini · Starry Night Cat · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#5a3ca6",
+        "#eae4fa",
+        "#b2682a"
+      ],
+      "bytes": 11992160,
+      "fingerprint": "8f0e15963f53ec50036515465b2e8c3f9c0656a12723a8767344a8787a8288d6",
+      "offline": false
+    },
+    {
+      "key": "personal/claude-half",
+      "version": "0.3.0",
+      "name": [
+        "Claude · 橙花藏书家 · 半身",
+        "Claude · Librarian · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#923911",
+        "#f4e4cc",
+        "#a96725"
+      ],
+      "bytes": 13538451,
+      "fingerprint": "08bbddfbf7f2cde0e3c1004c585cb9f7ee6fe42dad1c5653ddcd0d25d87d6ac0",
+      "offline": false
+    },
+    {
+      "key": "personal/claude",
+      "version": "0.3.0",
+      "name": [
+        "Claude · 橙花藏书家 · 全身",
+        "Claude · Librarian · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#923911",
+        "#f4e4cc",
+        "#a96725"
+      ],
+      "bytes": 11992158,
+      "fingerprint": "93c11784e5b103ea2276386273f6fb7a9986407a96c454522ee07926ed8689cb",
+      "offline": false
+    },
+    {
+      "key": "personal/qwen-half",
+      "version": "0.2.0",
+      "name": [
+        "千问 Qwen · 半身",
+        "Qwen · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#47468e",
+        "#e9e5f8",
+        "#ae7e3c"
+      ],
+      "bytes": 1844080,
+      "fingerprint": "54198dc165c0a80af537b743ab3e1c62bc4f10add4e7f2c70a78a22f4461ff1a",
+      "offline": false
+    },
+    {
+      "key": "personal/qwen",
+      "version": "0.2.0",
+      "name": [
+        "千问 Qwen · 全身",
+        "Qwen · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#47468e",
+        "#e9e5f8",
+        "#ae7e3c"
+      ],
+      "bytes": 1352555,
+      "fingerprint": "1d7ffd5d759a5e5f35fbc89d81dc64ce5a544936d7a95f531cb23f296abcc3b1",
+      "offline": false
+    },
+    {
+      "key": "personal/grok-half",
+      "version": "0.3.0",
+      "name": [
+        "Grok · 黑翼 · 半身",
+        "Grok · Black Wings · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#572442",
+        "#f6e0e5",
+        "#a47231"
+      ],
+      "bytes": 13538437,
+      "fingerprint": "1e3c5ec47f29fb3ffc80cc3d52d0078e884b56fb03ada765328a7e0a713025c3",
+      "offline": false
+    },
+    {
+      "key": "personal/grok",
+      "version": "0.3.0",
+      "name": [
+        "Grok · 黑翼 · 全身",
+        "Grok · Black Wings · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#572442",
+        "#f6e0e5",
+        "#a47231"
+      ],
+      "bytes": 11992144,
+      "fingerprint": "51f35085891586e161bebc0ecb0fbd5c6858e1e13a6486d28806ba2b35854310",
+      "offline": false
+    },
+    {
+      "key": "personal/glm-half",
+      "version": "0.3.0",
+      "name": [
+        "智谱 GLM · 半身",
+        "GLM · Zhipu · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#293846",
+        "#e3e9ed",
+        "#8b7554"
+      ],
+      "bytes": 13538426,
+      "fingerprint": "1b939913d96fc56f6583bfcae69170bd59642376b711fb5d9166216dd81ef3ea",
+      "offline": false
+    },
+    {
+      "key": "personal/glm",
+      "version": "0.3.0",
+      "name": [
+        "智谱 GLM · 全身",
+        "GLM · Zhipu · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 动作版 · 署名非商业共享",
+        "AI characters · Animated · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#293846",
+        "#e3e9ed",
+        "#8b7554"
+      ],
+      "bytes": 11992133,
+      "fingerprint": "e7847a62c5355ccb1b52681b102a4370e5474ba99360e1985322ce4f220e500b",
+      "offline": false
+    },
+    {
+      "key": "personal/kimi-half",
+      "version": "0.2.0",
+      "name": [
+        "Kimi · 月读 · 半身",
+        "Kimi · Moon Reader · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#293f7e",
+        "#e0e8fa",
+        "#a38148"
+      ],
+      "bytes": 1844098,
+      "fingerprint": "1322ba1b106689a70f5eb5cbd94f6b2f4d616e4eb13d50638c5506ba35e13b10",
+      "offline": false
+    },
+    {
+      "key": "personal/kimi",
+      "version": "0.2.0",
+      "name": [
+        "Kimi · 月读 · 全身",
+        "Kimi · Moon Reader · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#293f7e",
+        "#e0e8fa",
+        "#a38148"
+      ],
+      "bytes": 1352573,
+      "fingerprint": "4aabea1bf52b1f78995e76868fd269aef4deece09b1c9f0f5ee4026f38479d67",
+      "offline": false
+    },
+    {
+      "key": "personal/minimax-half",
+      "version": "0.2.0",
+      "name": [
+        "MiniMax · 场记 · 半身",
+        "MiniMax · Script Supervisor · Half"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#a8324b",
+        "#ffe2dd",
+        "#ac6327"
+      ],
+      "bytes": 1844113,
+      "fingerprint": "14aa7f4d13a3d8605849eae4c49420169ae74f8a65949f30d28ea1039c08e3a2",
+      "offline": false
+    },
+    {
+      "key": "personal/minimax",
+      "version": "0.2.0",
+      "name": [
+        "MiniMax · 场记 · 全身",
+        "MiniMax · Script Supervisor · Full"
+      ],
+      "summary": [
+        "AI 拟人 · 静态版 · 署名非商业共享",
+        "AI characters · Still · CC BY-NC-SA 4.0"
+      ],
+      "hasPet": true,
+      "swatches": [
+        "#a8324b",
+        "#ffe2dd",
+        "#ac6327"
+      ],
+      "bytes": 1352588,
+      "fingerprint": "9dd70c23f6abdb6399ea262ebb98f9b885979453f9a05e78e3a4a8d3659f68df",
+      "offline": false
+    }
+  ],
+  "revoked": []
+}

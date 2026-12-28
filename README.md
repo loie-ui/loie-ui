@@ -102,7 +102,11 @@ npm install ./loie-ui-themes-1.0.0.tgz ./loie-ui-react-1.0.0.tgz
 
 ## 外观与作品
 
-官网展示 Loie UI 看板娘小白瓷，附标准版和 Q 版联动示例。另有 11 位桌宠的[录屏演示](https://loie-ui.github.io/loie-ui/#/welcome/companions)，每位 8 秒。点头像可直接跳转。视频中的角色不一定有可下载的角色包，详见[来源与使用范围](NOTICE.md#companions)。两份小白瓷角色包可在[角色仓](https://github.com/loie-ui/loie-ui-packs)单独下载。应用安装组件包后，默认使用轻量的 CSS 桌宠。可在本机导入自己有权使用的 `.aur` 文件，或者先试暖阳、松林和蓝港三种配色。接入方式见[查找与校验](docs/character-pick.md)。
+在[官网](https://loie-ui.github.io/loie-ui/)点小白瓷、流萤、绫华、甘雨或 DeepSeek 的头像，配色、首页立绘和右下角桌宠会一起切换。点「全部」按名字和作品选其他角色。24 位角色共有 25 套造型，11 套有动作，14 套为静态立绘。已关闭或固定桌宠时，继续保留你的选择。
+
+想带到自己的应用里，在「角色包 → 精选目录」选半身或全身，点「预览」再安装。也可以从[角色仓](https://github.com/loie-ui/loie-ui-packs)下载 .aur，用「本地试用」导入。官网试用不会替你安装角色或授权文件播放。小白瓷和 DeepSeek 另有[完整半身高清图集](https://github.com/loie-ui/loie-ui-packs/releases/tag/v1.1.0)，应用需按包内示例接入。
+
+[切换实录](https://loie-ui.github.io/loie-ui/#/welcome/switch)和 [11 位桌宠的动作轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions)也可单独观看。组件包只带轻量 CSS 桌宠。官网的同人改绘仅供非商业使用。部署自己的站点前请先阅读[来源与使用范围](NOTICE.md#companions)。[查找与校验角色包](docs/character-pick.md)
 
 ### 给自己生成离线试用页
 

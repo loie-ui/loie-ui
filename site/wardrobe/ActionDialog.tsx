@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Modal, defaultCompanionVariant, useMediaQuery, useTheme } from '@loie-ui/react'
-import { useWardrobeSkin, type WardrobeLook } from '@loie-ui/wardrobe'
+import { useWardrobeSkin } from '@loie-ui/wardrobe'
+import type { SiteLook as WardrobeLook } from '../cast/roles'
 import { PackCompanion, playableGroups } from '../../examples/personal-workbench/PackActions'
 import { hostArt } from './host-art'
 import './actions.css'
@@ -12,7 +13,7 @@ export function useActionViewer(look: WardrobeLook, enabled: boolean, route: str
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)', true)
   const [rotate, setRotate] = useState(true)
   const [requested, select] = useState<string>()
-  const skin = look.companion
+  const skin = look.companion ?? look.demo
   const variant = look.variant ?? defaultCompanionVariant(skin)
   const track = enabled && !reduced && look.motion && skin ? skin.motion?.[variant] : undefined
   const available = useMemo(() => playableGroups(track).length > 0, [track])
@@ -42,10 +43,14 @@ export function ActionDialog({
   viewer: ReturnType<typeof useActionViewer>
 }) {
   const { t } = useTheme()
-  const active = look.companion
-  const skin = useWardrobeSkin(look, hostArt, viewer.open)
+  const active = look.companion ?? look.demo
+  const installed = useWardrobeSkin(look, hostArt, viewer.open)
+  const skin = look.demo ?? installed
   if (!viewer.open || !active || !skin || !look.motion) return null
-  const square = skin !== active || active[viewer.variant].width === active[viewer.variant].height
+  const square =
+    skin !== active ||
+    !look.companion ||
+    look.companion[viewer.variant].width === look.companion[viewer.variant].height
   return (
     <Modal
       open

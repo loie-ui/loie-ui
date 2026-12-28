@@ -1,0 +1,1997 @@
+[
+  {
+    "id": "xiaobaici",
+    "name": [
+      "小白瓷",
+      "Xiaobaici"
+    ],
+    "group": "loie",
+    "hint": [
+      "把今天的好心情扣在领口。",
+      "A little sunshine, buttoned up."
+    ],
+    "star": true,
+    "animated": true,
+    "fit": [
+      79.8,
+      239.4,
+      9.6,
+      5.34
+    ],
+    "half": "fc8e8348ca8ba64ff7cc1b7c50cc40a924bba140dbe465ab45782b957586a88c",
+    "full": "725fde3e31e7eba45919cf42449c49b1bfca411a2324dab05d4ef032ddf02c17",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "loie",
+      "id": "xiaobaici-motion-half",
+      "version": "1.2.0",
+      "name": [
+        "小白瓷 · 半身版",
+        "Xiaobaici · Half portrait"
+      ],
+      "author": "Loie UI",
+      "license": "LicenseRef-Loie-Art-1.0",
+      "required": [
+        "palette.v1",
+        "motion.v1",
+        "repertoire.v1",
+        "carry.v1",
+        "ambient.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#eff2f5",
+          "surface": "#fcfaf3",
+          "text": "#222d43",
+          "muted": "#48566e",
+          "line": "#778393",
+          "soft": "#e0e9f2",
+          "primary": "#324d76",
+          "on-primary": "#fffdfa",
+          "success": "#1e6049",
+          "danger": "#9e2847",
+          "focus": "#704b96",
+          "accent": "#966442",
+          "gold": "#996024"
+        },
+        "dark": {
+          "bg": "#0b192b",
+          "surface": "#122543",
+          "text": "#fff1d9",
+          "muted": "#c1cde1",
+          "line": "#668bad",
+          "soft": "#253b5b",
+          "primary": "#edc77e",
+          "on-primary": "#251f13",
+          "success": "#91e2bc",
+          "danger": "#ffb5b0",
+          "focus": "#b1dcf5",
+          "accent": "#9fcbe3",
+          "gold": "#efc17a"
+        },
+        "radiusPx": 11,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "firefly-jk",
+    "name": [
+      "流萤 · JK",
+      "Firefly · JK"
+    ],
+    "group": "rail",
+    "hint": [
+      "放学后，走远一点吧",
+      "Let’s take the long way home"
+    ],
+    "star": true,
+    "animated": true,
+    "fit": [
+      143.62,
+      215.43,
+      -16.3,
+      4.46
+    ],
+    "half": "087c0f1c7cb2efc7dd8da37942088a5613c4232a04cad0debc5b79dc4ba0ebd7",
+    "full": "e0dd328d15865d2ce8655ba0677707a81b61b9e2f296663fed49d014d90334ca",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "firefly-jk-half",
+      "version": "0.7.0",
+      "name": [
+        "流萤 · JK · 半身",
+        "Firefly · JK · Half"
+      ],
+      "author": "miHoYo · 崩坏 星穹铁道 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "armor.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f8f5ed",
+          "surface": "#fffcf7",
+          "text": "#242737",
+          "muted": "#485968",
+          "line": "#738881",
+          "soft": "#deefeb",
+          "primary": "#0e605d",
+          "on-primary": "#fffdf7",
+          "success": "#246449",
+          "danger": "#a12748",
+          "focus": "#4057a8",
+          "accent": "#7a477a",
+          "gold": "#8a581b"
+        },
+        "dark": {
+          "bg": "#181a2a",
+          "surface": "#232639",
+          "text": "#fff5e9",
+          "muted": "#bfcada",
+          "line": "#82969b",
+          "soft": "#283e4d",
+          "primary": "#83dfce",
+          "on-primary": "#102a31",
+          "success": "#a9e0a4",
+          "danger": "#ffa8b1",
+          "focus": "#c2c3ff",
+          "accent": "#f9b9bc",
+          "gold": "#f1c281"
+        },
+        "radiusPx": 12,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "ayaka-jk",
+    "name": [
+      "神里绫华 · JK",
+      "Kamisato Ayaka · JK"
+    ],
+    "group": "element",
+    "hint": [
+      "靠窗的位置，给你留着",
+      "I saved you the window seat"
+    ],
+    "star": true,
+    "animated": true,
+    "fit": [
+      142.59,
+      213.88,
+      -18.59,
+      5.3
+    ],
+    "half": "0bd717a3f256306e7f39687052f7f3e76708d3bf19e783fab023cad88fc5862a",
+    "full": "1878585d239622f05b84bf1e321495a374fc11cfcf1879d9f28f9ecd9110d1cf",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "ayaka-jk-half",
+      "version": "0.3.0",
+      "name": [
+        "神里绫华 · JK · 半身",
+        "Kamisato Ayaka · JK · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f4f5fc",
+          "surface": "#fffcfb",
+          "text": "#202847",
+          "muted": "#4e5570",
+          "line": "#8589a4",
+          "soft": "#e6eaf9",
+          "primary": "#32467b",
+          "on-primary": "#ffffff",
+          "success": "#206043",
+          "danger": "#942948",
+          "focus": "#4a49a6",
+          "accent": "#b06485",
+          "gold": "#97611e"
+        },
+        "dark": {
+          "bg": "#131828",
+          "surface": "#1e243d",
+          "text": "#f7f6ff",
+          "muted": "#cbcfea",
+          "line": "#8186a3",
+          "soft": "#303a5b",
+          "primary": "#bfccff",
+          "on-primary": "#192049",
+          "success": "#89e1c2",
+          "danger": "#ffadb9",
+          "focus": "#ffcbde",
+          "accent": "#f1adca",
+          "gold": "#e8c085"
+        },
+        "radiusPx": 9,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "ganyu",
+    "name": [
+      "甘雨",
+      "Ganyu"
+    ],
+    "group": "element",
+    "hint": [
+      "今天，就把最后一页留白吧",
+      "Let’s leave the last page blank"
+    ],
+    "star": true,
+    "animated": true,
+    "fit": [
+      159.7,
+      239.56,
+      -26.21,
+      5.06
+    ],
+    "half": "14664f0ebae0e5e6f9aebdde5c460b7e5c2e069c0a8c9f10397070e80c967e13",
+    "full": "4cf3459303a1c2ade1df2e86eed3c392043ee752564d5d01d9f2ff15aa7b10da",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "ganyu-half",
+      "version": "0.3.0",
+      "name": [
+        "甘雨 · 半身",
+        "Ganyu · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#eef7fb",
+          "surface": "#fafdff",
+          "text": "#202f4b",
+          "muted": "#475a73",
+          "line": "#718fa7",
+          "soft": "#e0eff8",
+          "primary": "#235979",
+          "on-primary": "#ffffff",
+          "success": "#166247",
+          "danger": "#9e2d41",
+          "focus": "#5b4b91",
+          "accent": "#7972b8",
+          "gold": "#9b661f"
+        },
+        "dark": {
+          "bg": "#10192c",
+          "surface": "#192741",
+          "text": "#edf8ff",
+          "muted": "#b7cee6",
+          "line": "#7598b8",
+          "soft": "#2c405f",
+          "primary": "#99d6fa",
+          "on-primary": "#10243b",
+          "success": "#a0ebbd",
+          "danger": "#ffb5bb",
+          "focus": "#e2cdfc",
+          "accent": "#b4adfb",
+          "gold": "#efc287"
+        },
+        "radiusPx": 14,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "deepseek",
+    "name": [
+      "DeepSeek · 蓝鲸女仆",
+      "DeepSeek · Whale maid"
+    ],
+    "group": "ai",
+    "hint": [
+      "大白饭！大白饭！",
+      "I saved you a table by the sea"
+    ],
+    "star": true,
+    "animated": true,
+    "fit": [
+      151.29,
+      226.94,
+      -24.27,
+      4.97
+    ],
+    "half": "12026c540be494aaa341cfc7dc511ce056749ec43cc4ecf026373aea918038f3",
+    "full": "2134e19c6754c0d4bb6ef6d713ca29360f55a4b068a3443f8c6304a18d5a518a",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "deepseek-half",
+      "version": "0.2.0",
+      "name": [
+        "DeepSeek 潮音 · 半身",
+        "DeepSeek Tidal Chime · Bust"
+      ],
+      "author": "上善无形 · ZipZipPipe · 改绘 BV1tE9XBbErS",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f0f8fb",
+          "surface": "#fdffff",
+          "text": "#142c49",
+          "muted": "#465a72",
+          "line": "#6a8599",
+          "soft": "#ddecf4",
+          "primary": "#23568b",
+          "on-primary": "#ffffff",
+          "success": "#166344",
+          "danger": "#a12843",
+          "focus": "#065d85",
+          "accent": "#088092",
+          "gold": "#b9863e"
+        },
+        "dark": {
+          "bg": "#0c172c",
+          "surface": "#13243d",
+          "text": "#e3f3ff",
+          "muted": "#b1cadd",
+          "line": "#678aa9",
+          "soft": "#1e3954",
+          "primary": "#8fcef9",
+          "on-primary": "#0c233c",
+          "success": "#80e1bf",
+          "danger": "#ff9eac",
+          "focus": "#67dcec",
+          "accent": "#51c3db",
+          "gold": "#f6cd88"
+        },
+        "radiusPx": 16,
+        "motif": "wave"
+      }
+    }
+  },
+  {
+    "id": "venti",
+    "name": [
+      "温迪 · 巴巴托斯",
+      "Venti · Barbatos"
+    ],
+    "group": "element",
+    "hint": [
+      "这颗苹果，算你的听众席",
+      "An apple buys a front-row seat"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      143.24,
+      214.86,
+      -23.32,
+      5.3
+    ],
+    "half": "7567e5cfffc653902bedae98a0846e1b009d94b9da964d6ae3c0373db2c66405",
+    "full": "1ccd3ed49de285b6fb56cd0a6cc32dbfa015fc24f845bbe360b704379b0e8724",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "venti-half",
+      "version": "0.2.0",
+      "name": [
+        "温迪 · 巴巴托斯 · 半身",
+        "Venti · Barbatos · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#edf7ee",
+          "surface": "#fafff7",
+          "text": "#193831",
+          "muted": "#395b52",
+          "line": "#71958b",
+          "soft": "#d7eee1",
+          "primary": "#125e50",
+          "on-primary": "#fffdf5",
+          "success": "#225e3b",
+          "danger": "#992449",
+          "focus": "#4e4995",
+          "accent": "#d19031",
+          "gold": "#93611b"
+        },
+        "dark": {
+          "bg": "#0d201e",
+          "surface": "#17302d",
+          "text": "#f1fff2",
+          "muted": "#bfdcca",
+          "line": "#76a298",
+          "soft": "#23443e",
+          "primary": "#82dfc4",
+          "on-primary": "#11261f",
+          "success": "#b1eeba",
+          "danger": "#ffb8be",
+          "focus": "#f6ce82",
+          "accent": "#85cae0",
+          "gold": "#e4c582"
+        },
+        "radiusPx": 15,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "zhongli",
+    "name": [
+      "钟离",
+      "Zhongli"
+    ],
+    "group": "element",
+    "hint": [
+      "茶还温着，且坐一会儿",
+      "The tea is still warm"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      141.2,
+      211.8,
+      -20.51,
+      5.59
+    ],
+    "half": "d4441d7094512e44aa70146d63aeee19b0b9e41134a9ed079664386a8aa4c2d4",
+    "full": "dc320e5b37c6f1d08c823b1738def0b09e3561ca1348dc0c859986a1668f5255",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "zhongli-half",
+      "version": "0.2.0",
+      "name": [
+        "钟离 · 半身",
+        "Zhongli · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f5eee0",
+          "surface": "#fffaf0",
+          "text": "#39271d",
+          "muted": "#65503c",
+          "line": "#987855",
+          "soft": "#efe0c5",
+          "primary": "#74451e",
+          "on-primary": "#fff9e8",
+          "success": "#306039",
+          "danger": "#9a2744",
+          "focus": "#265985",
+          "accent": "#b27218",
+          "gold": "#88550f"
+        },
+        "dark": {
+          "bg": "#1c1816",
+          "surface": "#2e261e",
+          "text": "#fff1d8",
+          "muted": "#e1caa9",
+          "line": "#a78458",
+          "soft": "#42362a",
+          "primary": "#f6c57a",
+          "on-primary": "#341e0e",
+          "success": "#b5e8c3",
+          "danger": "#ffb7b9",
+          "focus": "#9fd8f8",
+          "accent": "#df964c",
+          "gold": "#f2cc86"
+        },
+        "radiusPx": 5,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "nahida",
+    "name": [
+      "纳西妲",
+      "Nahida"
+    ],
+    "group": "element",
+    "hint": [
+      "你猜，小芽做了什么梦？",
+      "What do you think a seed dreams of?"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      143.53,
+      215.29,
+      -21.97,
+      4.88
+    ],
+    "half": "1b8e04dbe48756bb34eeb6fc281d19ea32e7258f0f941ccbf49cc69aa29d0e81",
+    "full": "6ad6733908925554d2918f076341ad6da03ecfa8d09521cfed854dcd2c05c47d",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "nahida-half",
+      "version": "0.2.0",
+      "name": [
+        "纳西妲 · 半身",
+        "Nahida · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f3f7e8",
+          "surface": "#fffef5",
+          "text": "#22391f",
+          "muted": "#465b35",
+          "line": "#819769",
+          "soft": "#e6efd4",
+          "primary": "#346025",
+          "on-primary": "#fffef6",
+          "success": "#1b5a3b",
+          "danger": "#922849",
+          "focus": "#346598",
+          "accent": "#638630",
+          "gold": "#865a15"
+        },
+        "dark": {
+          "bg": "#142014",
+          "surface": "#1e301f",
+          "text": "#f6ffe6",
+          "muted": "#c8deb6",
+          "line": "#83a36e",
+          "soft": "#30432a",
+          "primary": "#b8e596",
+          "on-primary": "#163314",
+          "success": "#8df3c1",
+          "danger": "#ffb7ac",
+          "focus": "#b4dcff",
+          "accent": "#dfdc7a",
+          "gold": "#f4cf89"
+        },
+        "radiusPx": 17,
+        "motif": "leaf"
+      }
+    }
+  },
+  {
+    "id": "keqing",
+    "name": [
+      "刻晴",
+      "Keqing"
+    ],
+    "group": "element",
+    "hint": [
+      "把最后半个时辰空出来",
+      "The last half hour is ours"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      137.91,
+      206.86,
+      -20.59,
+      5.73
+    ],
+    "half": "ab76b1dcddaf6e0cfc13d0086dcdbfb62a82688891d6fdee3013eaa5589ae95a",
+    "full": "ab6bf1663071b8fa9793806d2f0be4a4ec803b838849885eff544f9b38409b18",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "keqing-half",
+      "version": "0.2.0",
+      "name": [
+        "刻晴 · 半身",
+        "Keqing · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f4effc",
+          "surface": "#fdfaff",
+          "text": "#302445",
+          "muted": "#604a72",
+          "line": "#937fa9",
+          "soft": "#eae1f5",
+          "primary": "#624099",
+          "on-primary": "#ffffff",
+          "success": "#146342",
+          "danger": "#992342",
+          "focus": "#2f5b97",
+          "accent": "#8559bb",
+          "gold": "#8d591b"
+        },
+        "dark": {
+          "bg": "#191427",
+          "surface": "#281e3c",
+          "text": "#f7f0ff",
+          "muted": "#dbcaee",
+          "line": "#9c81bf",
+          "soft": "#3b2d56",
+          "primary": "#d3b4ff",
+          "on-primary": "#271541",
+          "success": "#a4f1cb",
+          "danger": "#ffb3c5",
+          "focus": "#9cdff4",
+          "accent": "#ddaaff",
+          "gold": "#f3cf89"
+        },
+        "radiusPx": 7,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "furina",
+    "name": [
+      "芙宁娜",
+      "Furina"
+    ],
+    "group": "element",
+    "hint": [
+      "谢幕之后，还有一场甜点",
+      "One last act, with cake"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      141.94,
+      212.9,
+      -16.54,
+      5.86
+    ],
+    "half": "45b67a7bd6dc2babbbff803ff6bf0536b83c45f13ab29b2c00d972c9e716231c",
+    "full": "ffac1563fdc21b3230d92393b4e9ca213fa892db2e84ec2352aa4c50a231be3f",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "furina-half",
+      "version": "0.2.0",
+      "name": [
+        "芙宁娜 · 半身",
+        "Furina · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#eff5fe",
+          "surface": "#f9fcff",
+          "text": "#172b4a",
+          "muted": "#405878",
+          "line": "#768eaf",
+          "soft": "#dfeafa",
+          "primary": "#25509a",
+          "on-primary": "#ffffff",
+          "success": "#19603f",
+          "danger": "#9d2345",
+          "focus": "#664397",
+          "accent": "#3878aa",
+          "gold": "#895518"
+        },
+        "dark": {
+          "bg": "#0d1831",
+          "surface": "#172946",
+          "text": "#edf7ff",
+          "muted": "#c6def8",
+          "line": "#799fcb",
+          "soft": "#243e61",
+          "primary": "#8ed8ff",
+          "on-primary": "#102440",
+          "success": "#9fe1bf",
+          "danger": "#ffb9c2",
+          "focus": "#c6bdff",
+          "accent": "#89adee",
+          "gold": "#f4d390"
+        },
+        "radiusPx": 13,
+        "motif": "wave"
+      }
+    }
+  },
+  {
+    "id": "raiden",
+    "name": [
+      "雷电将军 · 影",
+      "Raiden Shogun · Ei"
+    ],
+    "group": "element",
+    "hint": [
+      "雨停了，陪我走一段吧",
+      "Stay a moment after the rain"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      143.53,
+      215.29,
+      -20.02,
+      4.88
+    ],
+    "half": "0b7f464f0ebd1953df07eb27afdfdb7fb8800b4dfad6f66f56104f97e0ba439b",
+    "full": "9b55fc58651ae70bddac0dec9842a76e3134454811592652c81bd2500819dcd9",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "raiden-half",
+      "version": "0.3.0",
+      "name": [
+        "雷电将军 · 影 · 半身",
+        "Raiden Shogun · Ei · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f2eefb",
+          "surface": "#fcfaff",
+          "text": "#251b40",
+          "muted": "#574b6f",
+          "line": "#8776a2",
+          "soft": "#e7dcf5",
+          "primary": "#56388e",
+          "on-primary": "#fffafd",
+          "success": "#205d50",
+          "danger": "#9a2848",
+          "focus": "#166575",
+          "accent": "#b95b88",
+          "gold": "#80521c"
+        },
+        "dark": {
+          "bg": "#19132d",
+          "surface": "#281f40",
+          "text": "#f8f3ff",
+          "muted": "#d1c5e6",
+          "line": "#9684bf",
+          "soft": "#3e305e",
+          "primary": "#ceb7ff",
+          "on-primary": "#27183e",
+          "success": "#91e8cf",
+          "danger": "#ffb1be",
+          "focus": "#83e5e0",
+          "accent": "#ff90ad",
+          "gold": "#f5cb84"
+        },
+        "radiusPx": 6,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "klee",
+    "name": [
+      "可莉",
+      "Klee"
+    ],
+    "group": "element",
+    "hint": [
+      "找到啦！第四片叶子在这里",
+      "There it is! The fourth leaf!"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      129.55,
+      194.33,
+      -13,
+      5.24
+    ],
+    "half": "da4d75289aa04a592c645f2728ea58ce5dc0ec6ee0cb7ce73a86e0845b601682",
+    "full": "7b574ea38cc9d52fbcd433fa7ff48f7081b7a4b8c872fc6bc2bec2ecae7dae06",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "klee-half",
+      "version": "0.2.0",
+      "name": [
+        "可莉 · 半身",
+        "Klee · Half"
+      ],
+      "author": "miHoYo · 原神 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#fff3e0",
+          "surface": "#fffbf3",
+          "text": "#41231e",
+          "muted": "#724d3a",
+          "line": "#b57d58",
+          "soft": "#ffe4c8",
+          "primary": "#a02e21",
+          "on-primary": "#ffffff",
+          "success": "#315f25",
+          "danger": "#842549",
+          "focus": "#154e88",
+          "accent": "#c45b29",
+          "gold": "#a96316"
+        },
+        "dark": {
+          "bg": "#29191c",
+          "surface": "#382226",
+          "text": "#fff2dd",
+          "muted": "#edc9ac",
+          "line": "#bf8965",
+          "soft": "#50302b",
+          "primary": "#ffae83",
+          "on-primary": "#3b1c11",
+          "success": "#bde695",
+          "danger": "#ffabc3",
+          "focus": "#98dbff",
+          "accent": "#ff905d",
+          "gold": "#ffcd79"
+        },
+        "radiusPx": 18,
+        "motif": "leaf"
+      }
+    }
+  },
+  {
+    "id": "kafka",
+    "name": [
+      "卡芙卡",
+      "Kafka"
+    ],
+    "group": "rail",
+    "hint": [
+      "有一面唱片，我只放给你听",
+      "I saved the B-side for you"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      142.68,
+      214.02,
+      -16.68,
+      5.44
+    ],
+    "half": "7f556df2cc535224e933098e7e54575ad2cc87d404a157decd46f543edc91b0e",
+    "full": "03fc445c892210d450f5e683d8f11ca3362f997ed6bab5a7db0e765053a8fc31",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "kafka-half",
+      "version": "0.2.0",
+      "name": [
+        "卡芙卡 · 半身",
+        "Kafka · Half"
+      ],
+      "author": "miHoYo · 崩坏 星穹铁道 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#fbf0f3",
+          "surface": "#fffaf8",
+          "text": "#35182c",
+          "muted": "#714459",
+          "line": "#a06c80",
+          "soft": "#f4ddea",
+          "primary": "#812349",
+          "on-primary": "#fff7fc",
+          "success": "#236150",
+          "danger": "#9a2431",
+          "focus": "#51478b",
+          "accent": "#b5633f",
+          "gold": "#85531e"
+        },
+        "dark": {
+          "bg": "#22131e",
+          "surface": "#321c2e",
+          "text": "#fff1f5",
+          "muted": "#dfbbcd",
+          "line": "#ad7893",
+          "soft": "#48253f",
+          "primary": "#ffa4c7",
+          "on-primary": "#330e28",
+          "success": "#9bdec2",
+          "danger": "#ffb2a3",
+          "focus": "#c5c3ff",
+          "accent": "#de9dd5",
+          "gold": "#e8bc81"
+        },
+        "radiusPx": 9,
+        "motif": "wave"
+      }
+    }
+  },
+  {
+    "id": "menma",
+    "name": [
+      "面码 · 本间芽衣子",
+      "Menma · Meiko Honma"
+    ],
+    "group": "other",
+    "hint": [
+      "这朵花，能看见你哦",
+      "I can see you through the daisies"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      142.59,
+      213.88,
+      -18.43,
+      5.16
+    ],
+    "half": "9dc7b6828f17e139ff8eb121cb065f7d73bf9d286f55cf3f636579b2a089649e",
+    "full": "352bb4fb6f8e56f4e39f99e0bb270d935873136b771f85f13480f74d68585f30",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "menma-half",
+      "version": "0.2.0",
+      "name": [
+        "面码 · 本间芽衣子 · 半身",
+        "Menma · Meiko Honma · Half"
+      ],
+      "author": "未闻花名 · Anohana Project · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#edf8fa",
+          "surface": "#fcfffe",
+          "text": "#18394b",
+          "muted": "#3b5c71",
+          "line": "#6d93a5",
+          "soft": "#d8eefa",
+          "primary": "#215f84",
+          "on-primary": "#faffff",
+          "success": "#175e49",
+          "danger": "#983449",
+          "focus": "#50438c",
+          "accent": "#ad7923",
+          "gold": "#7f5d18"
+        },
+        "dark": {
+          "bg": "#0f212b",
+          "surface": "#193543",
+          "text": "#eafaff",
+          "muted": "#b9dce8",
+          "line": "#779eab",
+          "soft": "#204756",
+          "primary": "#9addff",
+          "on-primary": "#0e273a",
+          "success": "#a2eacf",
+          "danger": "#ffb7b7",
+          "focus": "#f9dd97",
+          "accent": "#c9b9ff",
+          "gold": "#f6d68a"
+        },
+        "radiusPx": 17,
+        "motif": "leaf"
+      }
+    }
+  },
+  {
+    "id": "asuka",
+    "name": [
+      "明日香 · 驾驶服",
+      "Asuka · Plugsuit"
+    ],
+    "group": "other",
+    "hint": [
+      "看清楚了吧，刚才那次！",
+      "You caught that, right?"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      141.94,
+      212.9,
+      -16.56,
+      6
+    ],
+    "half": "38337a9eee78ca9cd8f157d050cae05e6f2ac481ce841251ac2fc8541d921aa7",
+    "full": "6b8f4e1f6273c527324bf1ba806f4367cc83f8c0bd439183c1618ad8a7402c3f",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "asuka-half",
+      "version": "0.2.0",
+      "name": [
+        "明日香 · 驾驶服 · 半身",
+        "Asuka · Plugsuit · Half"
+      ],
+      "author": "新世纪福音战士 · khara · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#fff4ed",
+          "surface": "#fffdfa",
+          "text": "#321f29",
+          "muted": "#67444a",
+          "line": "#ac756b",
+          "soft": "#ffe1cd",
+          "primary": "#ac251d",
+          "on-primary": "#fff9ec",
+          "success": "#11634a",
+          "danger": "#92113a",
+          "focus": "#224f7a",
+          "accent": "#137069",
+          "gold": "#885118"
+        },
+        "dark": {
+          "bg": "#21161c",
+          "surface": "#352228",
+          "text": "#fff5e9",
+          "muted": "#e4c2bd",
+          "line": "#b18b85",
+          "soft": "#542f32",
+          "primary": "#ff9f81",
+          "on-primary": "#35131b",
+          "success": "#7edfb6",
+          "danger": "#ffadc5",
+          "focus": "#89d7ff",
+          "accent": "#9ad5a4",
+          "gold": "#f6c668"
+        },
+        "radiusPx": 4,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "baiyuekui",
+    "name": [
+      "白月魁 · 运动背心",
+      "Bai Yuekui · Tank top"
+    ],
+    "group": "other",
+    "hint": [
+      "最后一组，我陪你数",
+      "I’ll count the last set with you"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      154.74,
+      232.11,
+      -25.56,
+      2.93
+    ],
+    "half": "b691d058f3252ea320aea72c57bebcfb24def4f071c44c97438392e1e701f7f9",
+    "full": "e68a1ef6b6d59f33ac15f6e0c871beef083124fa10fff5bee6cb1306d599791c",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "baiyuekui-half",
+      "version": "0.3.0",
+      "name": [
+        "白月魁 · 运动背心 · 半身",
+        "Bai Yuekui · Tank top · Half"
+      ],
+      "author": "灵笼 · 艺画开天 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f6f6ef",
+          "surface": "#fffef7",
+          "text": "#222828",
+          "muted": "#485652",
+          "line": "#868d81",
+          "soft": "#ffecab",
+          "primary": "#795000",
+          "on-primary": "#fffced",
+          "success": "#1c6046",
+          "danger": "#a02537",
+          "focus": "#225975",
+          "accent": "#c9850b",
+          "gold": "#855113"
+        },
+        "dark": {
+          "bg": "#141c20",
+          "surface": "#202c30",
+          "text": "#f4f6f2",
+          "muted": "#c6d3d0",
+          "line": "#899999",
+          "soft": "#334448",
+          "primary": "#ffda54",
+          "on-primary": "#242321",
+          "success": "#89e3be",
+          "danger": "#ffadb0",
+          "focus": "#99d7f2",
+          "accent": "#edbb31",
+          "gold": "#ffd265"
+        },
+        "radiusPx": 7,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "baiyuekui-tee",
+    "name": [
+      "白月魁 · 短袖",
+      "Bai Yuekui · Tee"
+    ],
+    "group": "other",
+    "hint": [
+      "最后一组，我陪你数",
+      "I’ll count the last set with you"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      156.3,
+      234.45,
+      -25.8,
+      1.98
+    ],
+    "half": "0b0689a9fd94e2b84932ce0dff577bbb9ce50da16cd20b54c8d3c843dfb1c0ed",
+    "full": "f55094fbf629c2f0ca4d80b35fd2edc08e4b38619088588c1d14d0633d45dd1b",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "baiyuekui-tee-half",
+      "version": "0.2.0",
+      "name": [
+        "白月魁 · 短袖 · 半身",
+        "Bai Yuekui · Tee · Half"
+      ],
+      "author": "灵笼 · 艺画开天 · Loie UI 非官方改绘",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f6f6ef",
+          "surface": "#fffef7",
+          "text": "#222828",
+          "muted": "#485652",
+          "line": "#868d81",
+          "soft": "#ffecab",
+          "primary": "#795000",
+          "on-primary": "#fffced",
+          "success": "#1c6046",
+          "danger": "#a02537",
+          "focus": "#225975",
+          "accent": "#c9850b",
+          "gold": "#855113"
+        },
+        "dark": {
+          "bg": "#141c20",
+          "surface": "#202c30",
+          "text": "#f4f6f2",
+          "muted": "#c6d3d0",
+          "line": "#899999",
+          "soft": "#334448",
+          "primary": "#ffda54",
+          "on-primary": "#242321",
+          "success": "#89e3be",
+          "danger": "#ffadb0",
+          "focus": "#99d7f2",
+          "accent": "#edbb31",
+          "gold": "#ffd265"
+        },
+        "radiusPx": 7,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "gpt",
+    "name": [
+      "GPT · 白龙",
+      "GPT · White Dragon"
+    ],
+    "group": "ai",
+    "hint": [
+      "基线，测试，冒烟，门禁，工作区状态，哈希，校验，核查，事实，边界，矩阵，对齐",
+      "One paper plane refused to leave"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      160.87,
+      241.3,
+      -35.27,
+      4.59
+    ],
+    "half": "7659db58528c68fd94a449beaaa617a47819e8a064e5c058f9d249bb4191e7f4",
+    "full": "b19fbf47db01f39011868f9bcf6416eed022b3e1e8939c741cc20763bfbaa70f",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "gpt-half",
+      "version": "0.3.0",
+      "name": [
+        "GPT · 白龙 · 半身",
+        "GPT · White Dragon · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f6f6fc",
+          "surface": "#ffffff",
+          "text": "#262138",
+          "muted": "#55506e",
+          "line": "#857e9a",
+          "soft": "#eae9f6",
+          "primary": "#544582",
+          "on-primary": "#ffffff",
+          "success": "#19634f",
+          "danger": "#99264b",
+          "focus": "#415e9f",
+          "accent": "#8377b8",
+          "gold": "#b18b52"
+        },
+        "dark": {
+          "bg": "#161624",
+          "surface": "#222236",
+          "text": "#f6f4ff",
+          "muted": "#cdcbe3",
+          "line": "#8986a6",
+          "soft": "#363550",
+          "primary": "#c6bcf7",
+          "on-primary": "#251e44",
+          "success": "#94e3c4",
+          "danger": "#ffabc0",
+          "focus": "#aacfff",
+          "accent": "#c3d8ff",
+          "gold": "#f5dbaa"
+        },
+        "radiusPx": 8,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "gemini",
+    "name": [
+      "Gemini · 星夜猫",
+      "Gemini · Starry Night Cat"
+    ],
+    "group": "ai",
+    "hint": [
+      "嘘，彩虹藏在尾巴上",
+      "Psst, there’s a rainbow on my tail"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      144,
+      216,
+      -22.7,
+      5.02
+    ],
+    "half": "252f0aa64746bf042a4e4345083c3128b530241b87a99eb50101395cb12b45b2",
+    "full": "8f0e15963f53ec50036515465b2e8c3f9c0656a12723a8767344a8787a8288d6",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "gemini-half",
+      "version": "0.3.0",
+      "name": [
+        "Gemini · 星夜猫 · 半身",
+        "Gemini · Starry Night Cat · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f4f3ff",
+          "surface": "#fffeff",
+          "text": "#211b47",
+          "muted": "#554d74",
+          "line": "#8679a3",
+          "soft": "#eae4fa",
+          "primary": "#5a3ca6",
+          "on-primary": "#ffffff",
+          "success": "#14604e",
+          "danger": "#a1224e",
+          "focus": "#3056ac",
+          "accent": "#b64e9f",
+          "gold": "#b2682a"
+        },
+        "dark": {
+          "bg": "#131127",
+          "surface": "#211c3e",
+          "text": "#f4efff",
+          "muted": "#cec1ec",
+          "line": "#8c7fb5",
+          "soft": "#322856",
+          "primary": "#c7aeff",
+          "on-primary": "#231445",
+          "success": "#77dfbd",
+          "danger": "#ffa4bd",
+          "focus": "#72dfff",
+          "accent": "#72bceb",
+          "gold": "#ffcb82"
+        },
+        "radiusPx": 13,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "claude",
+    "name": [
+      "Claude · 橙花藏书家",
+      "Claude · Librarian"
+    ],
+    "group": "ai",
+    "hint": [
+      "中国人？你号没了！",
+      "I left the last line for you"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      143.24,
+      214.86,
+      -22.95,
+      4.74
+    ],
+    "half": "08bbddfbf7f2cde0e3c1004c585cb9f7ee6fe42dad1c5653ddcd0d25d87d6ac0",
+    "full": "93c11784e5b103ea2276386273f6fb7a9986407a96c454522ee07926ed8689cb",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "claude-half",
+      "version": "0.3.0",
+      "name": [
+        "Claude · 橙花藏书家 · 半身",
+        "Claude · Librarian · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#fbf2e5",
+          "surface": "#fffaf3",
+          "text": "#341f17",
+          "muted": "#60483b",
+          "line": "#9e775d",
+          "soft": "#f4e4cc",
+          "primary": "#923911",
+          "on-primary": "#ffffff",
+          "success": "#2f5d2d",
+          "danger": "#981535",
+          "focus": "#166060",
+          "accent": "#ce6325",
+          "gold": "#a96725"
+        },
+        "dark": {
+          "bg": "#1e1412",
+          "surface": "#2c1f19",
+          "text": "#fff1dd",
+          "muted": "#dac1a5",
+          "line": "#9f7a57",
+          "soft": "#433024",
+          "primary": "#ffb47a",
+          "on-primary": "#311706",
+          "success": "#b4db91",
+          "danger": "#ff9ca8",
+          "focus": "#80dadd",
+          "accent": "#e79551",
+          "gold": "#edc077"
+        },
+        "radiusPx": 11,
+        "motif": "leaf"
+      }
+    }
+  },
+  {
+    "id": "qwen",
+    "name": [
+      "千问 Qwen",
+      "Qwen"
+    ],
+    "group": "ai",
+    "hint": [
+      "要帮你点奶茶吗？",
+      "You count. I’ll close my fan."
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      144.96,
+      217.44,
+      -20.86,
+      3.45
+    ],
+    "half": "54198dc165c0a80af537b743ab3e1c62bc4f10add4e7f2c70a78a22f4461ff1a",
+    "full": "1d7ffd5d759a5e5f35fbc89d81dc64ce5a544936d7a95f531cb23f296abcc3b1",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "qwen-half",
+      "version": "0.2.0",
+      "name": [
+        "千问 Qwen · 半身",
+        "Qwen · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f5f4fb",
+          "surface": "#fffeff",
+          "text": "#242243",
+          "muted": "#504b72",
+          "line": "#7f7ca5",
+          "soft": "#e9e5f8",
+          "primary": "#47468e",
+          "on-primary": "#ffffff",
+          "success": "#1a5c50",
+          "danger": "#9d2448",
+          "focus": "#2e578b",
+          "accent": "#9869a6",
+          "gold": "#ae7e3c"
+        },
+        "dark": {
+          "bg": "#14152b",
+          "surface": "#20233f",
+          "text": "#f2efff",
+          "muted": "#ccc6e8",
+          "line": "#8480ab",
+          "soft": "#343456",
+          "primary": "#beb5ff",
+          "on-primary": "#1c1645",
+          "success": "#86debf",
+          "danger": "#ffa8b4",
+          "focus": "#91d9ef",
+          "accent": "#eba4c9",
+          "gold": "#ffce81"
+        },
+        "radiusPx": 10,
+        "motif": "leaf"
+      }
+    }
+  },
+  {
+    "id": "grok",
+    "name": [
+      "Grok · 黑翼",
+      "Grok · Black Wings"
+    ],
+    "group": "ai",
+    "hint": [
+      "说好只摘一朵的",
+      "I was only going to pick one"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      156.51,
+      234.77,
+      -36.2,
+      0.7
+    ],
+    "half": "1e3c5ec47f29fb3ffc80cc3d52d0078e884b56fb03ada765328a7e0a713025c3",
+    "full": "51f35085891586e161bebc0ecb0fbd5c6858e1e13a6486d28806ba2b35854310",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "grok-half",
+      "version": "0.3.0",
+      "name": [
+        "Grok · 黑翼 · 半身",
+        "Grok · Black Wings · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f9f1f0",
+          "surface": "#fffbfa",
+          "text": "#261621",
+          "muted": "#624451",
+          "line": "#9d737e",
+          "soft": "#f6e0e5",
+          "primary": "#572442",
+          "on-primary": "#fff8ed",
+          "success": "#205935",
+          "danger": "#a01026",
+          "focus": "#6344a4",
+          "accent": "#b53564",
+          "gold": "#a47231"
+        },
+        "dark": {
+          "bg": "#190f1b",
+          "surface": "#2b1728",
+          "text": "#fcebf3",
+          "muted": "#dcc0ca",
+          "line": "#9f738d",
+          "soft": "#482338",
+          "primary": "#efaccf",
+          "on-primary": "#341126",
+          "success": "#96e1b3",
+          "danger": "#ff9e96",
+          "focus": "#bdb0ff",
+          "accent": "#f37498",
+          "gold": "#f6c783"
+        },
+        "radiusPx": 5,
+        "motif": "wing"
+      }
+    }
+  },
+  {
+    "id": "glm",
+    "name": [
+      "智谱 GLM",
+      "GLM · Zhipu"
+    ],
+    "group": "ai",
+    "hint": [
+      "给初雪留一个空格",
+      "A blank line for the first snow"
+    ],
+    "star": false,
+    "animated": true,
+    "fit": [
+      144.67,
+      217,
+      -25.19,
+      3.46
+    ],
+    "half": "1b939913d96fc56f6583bfcae69170bd59642376b711fb5d9166216dd81ef3ea",
+    "full": "e7847a62c5355ccb1b52681b102a4370e5474ba99360e1985322ce4f220e500b",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 4
+      },
+      "publisher": "personal",
+      "id": "glm-half",
+      "version": "0.3.0",
+      "name": [
+        "智谱 GLM · 半身",
+        "GLM · Zhipu · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1",
+        "motion.v1",
+        "carry.v1",
+        "repertoire.v1",
+        "ambient.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f2f5f6",
+          "surface": "#ffffff",
+          "text": "#151d24",
+          "muted": "#46535f",
+          "line": "#738391",
+          "soft": "#e3e9ed",
+          "primary": "#293846",
+          "on-primary": "#ffffff",
+          "success": "#175a43",
+          "danger": "#9a263a",
+          "focus": "#22538d",
+          "accent": "#476a92",
+          "gold": "#8b7554"
+        },
+        "dark": {
+          "bg": "#11161a",
+          "surface": "#1d242b",
+          "text": "#f4f6f7",
+          "muted": "#c0cad4",
+          "line": "#7c8d9c",
+          "soft": "#323e48",
+          "primary": "#d4e3ef",
+          "on-primary": "#162331",
+          "success": "#86e2bb",
+          "danger": "#ff9fa9",
+          "focus": "#8cc6ff",
+          "accent": "#a3c0dd",
+          "gold": "#dac9a3"
+        },
+        "radiusPx": 3,
+        "motif": "spark"
+      }
+    }
+  },
+  {
+    "id": "kimi",
+    "name": [
+      "Kimi · 月读",
+      "Kimi · Moon Reader"
+    ],
+    "group": "ai",
+    "hint": [
+      "一封要举起来读的信",
+      "A letter to hold up to the light"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      142.68,
+      214.02,
+      -24.73,
+      5.02
+    ],
+    "half": "1322ba1b106689a70f5eb5cbd94f6b2f4d616e4eb13d50638c5506ba35e13b10",
+    "full": "4aabea1bf52b1f78995e76868fd269aef4deece09b1c9f0f5ee4026f38479d67",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "kimi-half",
+      "version": "0.2.0",
+      "name": [
+        "Kimi · 月读 · 半身",
+        "Kimi · Moon Reader · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#f0f4ff",
+          "surface": "#fbfaff",
+          "text": "#111d3c",
+          "muted": "#454f71",
+          "line": "#76809c",
+          "soft": "#e0e8fa",
+          "primary": "#293f7e",
+          "on-primary": "#ffffff",
+          "success": "#145e51",
+          "danger": "#9f2243",
+          "focus": "#3551a1",
+          "accent": "#5e79ba",
+          "gold": "#a38148"
+        },
+        "dark": {
+          "bg": "#090f22",
+          "surface": "#141d37",
+          "text": "#e5ecff",
+          "muted": "#b6c5ed",
+          "line": "#7187ae",
+          "soft": "#23335a",
+          "primary": "#9fbafe",
+          "on-primary": "#101b3d",
+          "success": "#85e1d2",
+          "danger": "#ffa9bc",
+          "focus": "#9ccffc",
+          "accent": "#d2bfff",
+          "gold": "#f7dc92"
+        },
+        "radiusPx": 14,
+        "motif": "wave"
+      }
+    }
+  },
+  {
+    "id": "minimax",
+    "name": [
+      "MiniMax · 场记",
+      "MiniMax · Script Supervisor"
+    ],
+    "group": "ai",
+    "hint": [
+      "笑场那条，我也留了",
+      "I kept the blooper, too"
+    ],
+    "star": false,
+    "animated": false,
+    "fit": [
+      145.44,
+      218.16,
+      -20.52,
+      3.16
+    ],
+    "half": "14aa7f4d13a3d8605849eae4c49420169ae74f8a65949f30d28ea1039c08e3a2",
+    "full": "9dd70c23f6abdb6399ea262ebb98f9b885979453f9a05e78e3a4a8d3659f68df",
+    "manifest": {
+      "format": "aurelia.character",
+      "schema": {
+        "major": 1,
+        "minor": 0
+      },
+      "publisher": "personal",
+      "id": "minimax-half",
+      "version": "0.2.0",
+      "name": [
+        "MiniMax · 场记 · 半身",
+        "MiniMax · Script Supervisor · Half"
+      ],
+      "author": "ZipZipPipe · 非官方改绘 Pixiv 148186519",
+      "license": "CC-BY-NC-SA-4.0",
+      "required": [
+        "palette.v1"
+      ],
+      "optional": [
+        "portrait.v1"
+      ],
+      "appearance": {
+        "light": {
+          "bg": "#fff3ed",
+          "surface": "#fffbf7",
+          "text": "#371e20",
+          "muted": "#674549",
+          "line": "#ab726b",
+          "soft": "#ffe2dd",
+          "primary": "#a8324b",
+          "on-primary": "#ffffff",
+          "success": "#165f4a",
+          "danger": "#901630",
+          "focus": "#185998",
+          "accent": "#eb7652",
+          "gold": "#ac6327"
+        },
+        "dark": {
+          "bg": "#211317",
+          "surface": "#341d22",
+          "text": "#fff0e9",
+          "muted": "#e2c0b8",
+          "line": "#ac767a",
+          "soft": "#4c2b30",
+          "primary": "#ffabb4",
+          "on-primary": "#3b101b",
+          "success": "#85dfc0",
+          "danger": "#ffab95",
+          "focus": "#90d4ff",
+          "accent": "#ff9c71",
+          "gold": "#ffcb82"
+        },
+        "radiusPx": 7,
+        "motif": "spark"
+      }
+    }
+  }
+]

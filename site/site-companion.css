@@ -193,7 +193,7 @@ body:has(dialog[open]) .site-corner {
 
 /* Only validated, immutable pixel planes are handed to the corner player.
    The host owns the window. Gesture cells keep their original contact geometry. */
-.site-corner[data-source='pack']
+.site-corner:is([data-source='pack'], [data-source='demo'])
   .site-buddy:not([data-peek], [data-grip])
   .au-companion-body
   > :is(.au-companion-portrait, .au-companion-atlas):not(
@@ -209,7 +209,7 @@ body:has(dialog[open]) .site-corner {
   object-position: center bottom;
   mask-image: linear-gradient(#000 94%, transparent);
 }
-.site-corner[data-source='pack'][data-portrait='full']
+.site-corner:is([data-source='pack'], [data-source='demo'])[data-portrait='full']
   .site-buddy:not([data-peek], [data-grip])
   .au-companion-body
   > :is(.au-companion-portrait, .au-companion-atlas):not(
@@ -224,7 +224,10 @@ body:has(dialog[open]) .site-corner {
 }
 /* Armor can add a third button. Expand toward the page interior, leaving
    the face and drag target clear even on a 320px touch screen. */
-.site-root .site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls {
+.site-root
+  .site-corner:is([data-source='pack'], [data-source='demo'])
+  .site-buddy[data-collapsed='false']
+  .au-companion-controls {
   --corner-tools-edge: calc(var(--corner-size) * 0.91);
   inset-inline: auto;
   right: var(--corner-tools-edge);
@@ -233,13 +236,15 @@ body:has(dialog[open]) .site-corner {
   flex-wrap: nowrap;
 }
 .site-root
-  .site-corner[data-source='pack'][data-docked-left]
+  .site-corner:is([data-source='pack'], [data-source='demo'])[data-docked-left]
   .site-buddy[data-collapsed='false']
   .au-companion-controls {
   right: auto;
   left: var(--corner-tools-edge);
 }
-.site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls::after {
+.site-corner:is([data-source='pack'], [data-source='demo'])
+  .site-buddy[data-collapsed='false']
+  .au-companion-controls::after {
   content: '';
   position: absolute;
   inset-block: 0;
@@ -247,18 +252,24 @@ body:has(dialog[open]) .site-corner {
   width: 12px;
   pointer-events: auto;
 }
-.site-corner[data-source='pack'][data-docked-left]
+.site-corner:is([data-source='pack'], [data-source='demo'])[data-docked-left]
   .site-buddy[data-collapsed='false']
   .au-companion-controls::after {
   left: auto;
   right: 100%;
 }
-.site-corner[data-source='pack'] .site-buddy:not([data-collapsed='true']) .au-companion-controls button {
+.site-corner:is([data-source='pack'], [data-source='demo'])
+  .site-buddy:not([data-collapsed='true'])
+  .au-companion-controls
+  button {
   min-width: 30px;
   min-height: 32px;
 }
 @media (hover: none) {
-  .site-corner[data-source='pack'] .site-buddy[data-collapsed='false'] .au-companion-controls button {
+  .site-corner:is([data-source='pack'], [data-source='demo'])
+    .site-buddy[data-collapsed='false']
+    .au-companion-controls
+    button {
     min-width: 40px;
     min-height: 40px;
   }

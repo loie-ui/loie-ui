@@ -6,7 +6,7 @@
 
 本许可自项目权利人正式发布对应素材时适用。只覆盖权利人有权许可并明确按此条款发布的 Loie 小白瓷立绘、动作图集和角色包。
 
-- 组件仓中的素材以对应发行版 `scripts/site-art.json` 在 `loie-home/`、`loie-corner/`、`loie-motion/` 下列出的文件为准。路径相对于 `site/public/`。
+- 组件仓中的素材以对应发行版 `scripts/site-art.json` 在 `loie-home/`、`loie-corner/`、`loie-motion/` 下列出的文件为准。站点角色清单 `scripts/site-cast.json` 中仅覆盖以 `cast/xiaobaici-` 开头的文件。路径相对于 `site/public/`。
 - 单独发布的角色包须在官方发行说明中明确列出本许可、包标识、版本和文件摘要。仅有相同角色名、作者名或文件名不足以证明授权。
 - 本许可不覆盖标记为 `private-preview` 的文件、其他角色、第三方作品、声音、音乐、Loie UI 的标志或商标。代码与配套使用文档继续采用各自的软件许可。
 
@@ -34,7 +34,7 @@
 
 This license applies when the rights holder officially releases the relevant artwork under these terms. It covers only Xiaobaici portraits, motion sheets and character packs that the rights holder is entitled to license.
 
-- For the UI repository, it covers the files listed in the corresponding release’s `scripts/site-art.json` under `loie-home/`, `loie-corner/` and `loie-motion/`, relative to `site/public/`.
+- For the UI repository, it covers the files listed in the corresponding release’s `scripts/site-art.json` under `loie-home/`, `loie-corner/` and `loie-motion/`, relative to `site/public/`. In the site character inventory `scripts/site-cast.json`, this applies only to files starting with `cast/xiaobaici-`.
 - For a separately distributed pack, the official release must identify this license, the pack ID, version and file digest. A matching character name, author or filename alone does not establish permission.
 - Files marked `private-preview`, other characters, third-party works, voices, music, logos and trademarks are excluded. Software and its documentation keep their own licenses.
 

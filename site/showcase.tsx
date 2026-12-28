@@ -14,7 +14,8 @@ import {
   type CompanionActionSet,
   type CompanionVariant,
 } from '@loie-ui/react'
-import { useWardrobeSkin, type WardrobeLook } from '@loie-ui/wardrobe'
+import { useWardrobeSkin } from '@loie-ui/wardrobe'
+import type { SiteLook as WardrobeLook } from './cast/roles'
 import { hostArt } from './wardrobe/host-art'
 import tracks from './home-tracks.json'
 import './showcase.css'
@@ -39,14 +40,15 @@ export function Showcase({ section, openPacks, look, covered }: Props) {
   const { t } = useTheme()
   const id = useId()
   const [scope, setScope] = useState<HTMLDivElement | null>(null)
-  const pet = look.companion
+  const pet = look.companion ?? look.demo
   const disabled =
     look.restoring || look.companionMode === 'off' || (look.companionMode === 'pinned' && !pet)
   const [choice, setChoice] = useState<{ source: string; style: CompanionVariant }>()
   const source = (look.companionFingerprint ?? 'host') + '-' + (look.variant ?? 'classic')
   const style = choice?.source === source ? choice.style : ((pet ? look.variant : undefined) ?? 'classic')
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const presentation = useWardrobeSkin({ ...look, variant: style }, hostArt, !disabled && !covered)
+  const installed = useWardrobeSkin({ ...look, variant: style }, hostArt, !disabled && !covered)
+  const presentation = look.demo ?? installed
   const available = !disabled && !reduced && (!pet || look.motion === true)
   const canReact = available && (!pet || !!pet.motion?.[style]?.password)
   const noteFeedback =

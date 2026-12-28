@@ -50,7 +50,7 @@ for (const name of packages) {
   const content = execFileSync('tar', ['-xOzf', file], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
   assert.ok(
     !content.includes(retiredScope) &&
-      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|companion-reel\/|role-switch\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
+      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|companion-reel\/|role-switch\/|\.\/cast\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
         content,
       ),
     pkg.name,
@@ -74,6 +74,41 @@ for (const [file, digest] of Object.entries(brand)) {
 }
 // The player uses only reviewed web cuts, posters and chapter strips. These
 // never enter the npm tarballs or the first-party artwork licence inventory.
+const cast = JSON.parse(await readFile('scripts/site-cast.json', 'utf8'))
+const roster = JSON.parse(await readFile('site/cast/roster.json', 'utf8'))
+const expectedCast = []
+const common = [
+  'idle',
+  'hello',
+  'saved',
+  'invalid',
+  'disabled',
+  'typing',
+  'peek',
+  'lift',
+  'tug',
+  'password',
+  'error',
+  'warning',
+  'success',
+  'info',
+  'loading',
+  'empty',
+  'copied',
+  'upload',
+  'download',
+]
+assert.equal(roster.length, 25)
+for (const role of roster) {
+  assert.match(role.id, /^[a-z][a-z-]+$/)
+  const name = 'cast/' + role.id + '-'
+  expectedCast.push(name + 'hero.webp', name + 'avatar.webp', name + 'classic.png', name + 'chibi.png')
+  if (role.id === 'firefly-jk') expectedCast.push(name + 'mecha.png', name + 'mecha-chibi.png')
+  if (role.animated)
+    for (const variant of ['classic', 'chibi'])
+      for (const key of common) expectedCast.push(name + variant + '-' + key + '.png')
+}
+assert.equal(expectedCast.length, 520)
 const reels = JSON.parse(await readFile('scripts/site-reel.json', 'utf8'))
 const expectedReel = ['classic', 'chibi'].flatMap((edition) =>
   ['-v1.mp4', '-v1.webm', '-poster-v1.webp', '-chapters-v1.webp'].map(
@@ -87,6 +122,7 @@ const expectedSwitch = ['desktop', 'mobile'].flatMap((layout) =>
   ),
 )
 for (const [directory, approved, expected] of [
+  ['cast', cast, expectedCast],
   ['companion-reel', reels, expectedReel],
   ['role-switch', switchFilms, expectedSwitch],
 ]) {
@@ -110,6 +146,7 @@ for (const [directory, approved, expected] of [
 for (const path of await readdir('dist', { recursive: true })) {
   const normalized = path.replaceAll('\\', '/')
   if (
+    Object.hasOwn(cast, normalized) ||
     Object.hasOwn(brand, normalized) ||
     Object.hasOwn(reels, normalized) ||
     Object.hasOwn(switchFilms, normalized)
@@ -117,7 +154,7 @@ for (const path of await readdir('dist', { recursive: true })) {
     continue
   assert.doesNotMatch(
     normalized,
-    /^(?:companion-reel|role-switch|branding|loie-motion|loie-home|loie-corner)\//,
+    /^(?:cast|companion-reel|role-switch|branding|loie-motion|loie-home|loie-corner)\//,
   )
   if (forbidden.test(path))
     assert.match(path, /^template-previews[\\/][a-z-]+-(?:zh-CN|en-US)-(?:light|dark)\.webp$/)

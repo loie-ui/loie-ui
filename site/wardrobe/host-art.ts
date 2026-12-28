@@ -1,6 +1,7 @@
 import type { CompanionTrack, CompanionVariant, MotionName } from '@loie-ui/react'
 import type { WardrobeArtwork } from '@loie-ui/wardrobe'
 import { IDLE_ACTIONS, REACTION_ACTIONS, REPERTOIRE_ACTIONS, ROUTINE_ACTIONS } from '@loie-ui/characters'
+import { siteArt } from '../cast/roles'
 import { isFramePair } from './companion'
 
 // This optional offline host supplies art next to, never inside, an imported
@@ -54,4 +55,4 @@ function profiles(): WardrobeArtwork | undefined {
   }
   return new Map(ids.map((key) => [key, art]))
 }
-export const hostArt = profiles()
+export const hostArt: WardrobeArtwork = new Map([...siteArt, ...(profiles() ?? [])])
