@@ -21,6 +21,8 @@ const mime = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.svg': 'image/svg+xml',
   '.md': 'text/markdown; charset=utf-8',
 }
@@ -43,6 +45,24 @@ const server = createServer(async (req, res) => {
   try {
     const body = await readFile(join(root, key))
     trace.requests.push(key)
+    if (/\.(mp4|webm)$/.test(key) && req.headers.range) {
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range)
+      const from = Number(range?.[1]),
+        to = Math.min(Number(range?.[2] || body.length - 1), body.length - 1)
+      if (!range || from > to) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + body.length }).end()
+        return
+      }
+      res
+        .writeHead(206, {
+          'Content-Type': mime[extname(key)],
+          'Content-Range': 'bytes ' + from + '-' + to + '/' + body.length,
+          'Content-Length': to - from + 1,
+          'Accept-Ranges': 'bytes',
+        })
+        .end(body.subarray(from, to + 1))
+      return
+    }
     res
       .writeHead(200, {
         'Content-Type': mime[extname(key)] ?? 'text/plain; charset=utf-8',
@@ -86,6 +106,41 @@ try {
   page.setDefaultTimeout(5500)
   page.on('pageerror', (e) => trace.errors.push(e.message))
   await checkProjectSite(page, site, { withPlanner: true })
+  // Return an actual 404 until the person retries. An unexpected pass must
+  // not be possible just because the browser reused an earlier media range.
+  const interrupted = await work.newPage()
+  try {
+    let attempts = 0
+    const match = /\/companion-reel\/classic-v1\.(mp4|webm)$/
+    await interrupted.route(match, (route) => {
+      attempts++
+      return route.fulfill({ status: 404, body: '' })
+    })
+    await interrupted.goto(site + '#/welcome/companions')
+    await interrupted.locator('.reel-index button').nth(2).click()
+    await interrupted.locator('.reel-stage [role=alert]').waitFor({ timeout: 8000 })
+    assert.ok(attempts > 0 && attempts <= 3)
+    await interrupted.unroute(match)
+    await interrupted.locator('.reel-start').click()
+    await interrupted.waitForFunction(
+      () => {
+        const video = document.querySelector('.reel-stage video')
+        return (
+          !video.paused &&
+          !video.seeking &&
+          video.readyState >= 2 &&
+          video.currentTime >= 16 &&
+          video.currentTime < 24
+        )
+      },
+      null,
+      { timeout: 12000 },
+    )
+    assert.equal(await interrupted.locator('.reel-stage [role=alert]').count(), 0)
+    console.log('PASS video 404, visible failure, explicit retry and chapter recovery')
+  } finally {
+    await interrupted.close()
+  }
   // The idle sheet is optional. Simulate its absence without touching the
   // distribution and check the independently painted portrait after recall.
   const missing = await work.newPage()

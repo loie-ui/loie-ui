@@ -2,7 +2,7 @@
 
 **不做千篇一律，做你自己喜欢的组件库。**
 
-[在线体验](https://loie-ui.github.io/loie-ui/) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [English](README.en.md) · [组件索引](packages/ui/ai/llms.txt) · [图表](packages/charts/README.md) · [模板清单](site/template-index.ts) · [接入 Skill](skills/loie-ui/SKILL.md) · [版本说明](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
+[在线体验](https://loie-ui.github.io/loie-ui/) · [11 位桌宠轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [English](README.en.md) · [组件索引](packages/ui/ai/llms.txt) · [图表](packages/charts/README.md) · [模板清单](site/template-index.ts) · [接入 Skill](skills/loie-ui/SKILL.md) · [版本说明](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
 
 用 React 和 TypeScript 搭建多语言应用。124 个基础组件负责表格、表单、弹窗、快捷键和 AI 对话。外观可以单独换，页面状态留在应用里。12 套应用模板可直接试用，另有 8 个可选的 Apache ECharts 图表组件。
 
@@ -78,7 +78,7 @@ export function App() {
 
 ## 外观与作品
 
-官网展示 Loie UI 看板娘小白瓷，附标准版和 Q 版联动示例。立绘与动作只随网站提供。应用安装组件包后，默认使用轻量的 CSS 桌宠。可在本机导入自己有权使用的 `.aur` 文件，或者先试暖阳、松林和蓝港三种配色。配套数据仓库名为 `loie-ui-packs`，见[查找与校验](docs/character-pick.md)。
+官网展示 Loie UI 看板娘小白瓷，附标准版和 Q 版联动示例。另有 11 位桌宠的[录屏演示](https://loie-ui.github.io/loie-ui/#/welcome/companions)，每位 8 秒。点头像可直接跳转。视频中的角色不一定有可下载的角色包，详见[来源与使用范围](NOTICE.md#companions)。立绘与动作只随网站提供。应用安装组件包后，默认使用轻量的 CSS 桌宠。可在本机导入自己有权使用的 `.aur` 文件，或者先试暖阳、松林和蓝港三种配色。配套数据仓库名为 `loie-ui-packs`，见[查找与校验](docs/character-pick.md)。
 
 ### 给自己生成离线试用页
 

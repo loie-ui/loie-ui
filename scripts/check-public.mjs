@@ -50,7 +50,7 @@ for (const name of packages) {
   const content = execFileSync('tar', ['-xOzf', file], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
   assert.ok(
     !content.includes(retiredScope) &&
-      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
+      !/(?:\/(?:Users|home)\/[^/]+\/|data:image\/(?:png|jpeg|webp)|loie-home\/|loie-corner\/|loie-motion\/|companion-reel\/|Xiaobaici|小白瓷|\.env\.local)/i.test(
         content,
       ),
     pkg.name,
@@ -72,10 +72,34 @@ for (const [file, digest] of Object.entries(brand)) {
     )
   }
 }
+// The player uses only reviewed web cuts, posters and chapter strips. These
+// never enter the npm tarballs or the first-party artwork licence inventory.
+const reels = JSON.parse(await readFile('scripts/site-reel.json', 'utf8'))
+const expectedReel = ['classic', 'chibi'].flatMap((edition) =>
+  ['-v1.mp4', '-v1.webm', '-poster-v1.webp', '-chapters-v1.webp'].map(
+    (suffix) => 'companion-reel/' + edition + suffix,
+  ),
+)
+assert.deepEqual(Object.keys(reels).sort(), expectedReel.sort())
+for (const folder of ['site/public', 'dist']) {
+  const entries = await readdir(join(folder, 'companion-reel'), { withFileTypes: true })
+  assert.equal(entries.length, expectedReel.length)
+  for (const entry of entries) {
+    const name = 'companion-reel/' + entry.name
+    assert.ok(entry.isFile() && Object.hasOwn(reels, name), name)
+    assert.equal(
+      createHash('sha256')
+        .update(await readFile(join(folder, name)))
+        .digest('hex'),
+      reels[name],
+      name,
+    )
+  }
+}
 for (const path of await readdir('dist', { recursive: true })) {
   const normalized = path.replaceAll('\\', '/')
-  if (Object.hasOwn(brand, normalized)) continue
-  assert.doesNotMatch(normalized, /^(?:branding|loie-motion|loie-home|loie-corner)\//)
+  if (Object.hasOwn(brand, normalized) || Object.hasOwn(reels, normalized)) continue
+  assert.doesNotMatch(normalized, /^(?:companion-reel|branding|loie-motion|loie-home|loie-corner)\//)
   if (forbidden.test(path))
     assert.match(path, /^template-previews[\\/][a-z-]+-(?:zh-CN|en-US)-(?:light|dark)\.webp$/)
 }

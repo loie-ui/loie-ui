@@ -1,0 +1,109 @@
+.site-root .settings > .repository-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 8px;
+  color: var(--au-text);
+  font:
+    600 14px/1.25 system-ui,
+    sans-serif;
+  border-radius: 10px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-root .welcome-top .settings > .repository-link {
+  gap: 8px;
+  color: var(--welcome-ink);
+}
+.site-root .settings > .repository-link:hover {
+  color: var(--welcome-tone, var(--au-ink));
+  text-decoration: none;
+}
+.site-root .settings > .repository-link:focus-visible {
+  outline: 2px solid var(--au-focus);
+  outline-offset: 1px;
+}
+.repository-link svg {
+  display: block;
+  color: #15171b;
+}
+.site-root[data-mode='dark'] .repository-link svg {
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repository-link svg {
+    transition: transform 180ms ease-out;
+  }
+  .repository-link:hover svg {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1299px) {
+  .settings > .repository-link span {
+    display: none;
+  }
+}
+/* The shortcuts occupy one row. The palette rail gets its own row on phones. */
+@media (max-width: 1200px) {
+  .site-root .top .settings {
+    flex-basis: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .site-root .welcome-top > nav {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  .site-root .top .seals {
+    top: 58px;
+  }
+  .site-root .top nav {
+    margin-top: 49px;
+  }
+}
+@media (max-width: 389px) {
+  .site-root .welcome-top {
+    padding-inline: 6px;
+  }
+  .site-root .welcome-top .brand {
+    font-size: 19px;
+    gap: 3px;
+  }
+  .site-root .welcome-top .loie-mark {
+    width: 25px;
+  }
+}
+@media (max-width: 359px) {
+  .site-root :is(.top, .welcome-top) .brand > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+@media (max-width: 449px) {
+  .site-root :is(.top, .welcome-top):has(.site-open-actions) .brand > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+@media (max-width: 359px) {
+  .site-root .welcome-top:has(.site-open-actions) .settings > * {
+    min-width: 38px;
+  }
+}
+@media (forced-colors: active) {
+  .repository-link svg {
+    color: LinkText;
+  }
+}

@@ -1,6 +1,6 @@
 # Loie UI
 
-[Live docs](https://loie-ui.github.io/loie-ui/) · [Character packs](https://github.com/loie-ui/loie-ui-packs) · [中文](README.md) · [API index](packages/ui/ai/llms.txt) · [Templates](site/template-index.ts) · [Agent skill](skills/loie-ui/SKILL.md) · [Release notes](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
+[Live docs](https://loie-ui.github.io/loie-ui/) · [Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [Character packs](https://github.com/loie-ui/loie-ui-packs) · [中文](README.md) · [API index](packages/ui/ai/llms.txt) · [Templates](site/template-index.ts) · [Agent skill](skills/loie-ui/SKILL.md) · [Release notes](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
 
 A bilingual React and TypeScript library with 124 base components, 12 working templates and 8 optional Apache ECharts components. Change the look while preserving drafts, selections and application state.
 
@@ -76,5 +76,7 @@ npm run preview:personal -- "/path/to/companion.aur"
 Open `artifacts/personal-previews/personal/index.html` and choose **Packs**. The file is embedded in the page. Installation still requires a confirmation. Add `--name another-look` to create a second preview. Keep this private folder out of deployments. The public offline preview and `dist` stay separate.
 
 ## Artwork and license
+
+The [companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) shows 11 companions in Classic and Chibi editions. Select a portrait to jump to an eight-second chapter. [Credits and terms](NOTICE.md#companions) are separate from the catalog of downloadable packs.
 
 Xiaobaici and her motion sheets are part of the website. The [artwork license](XIAOBAICI-LICENSE.md) permits integration in paid products and free sharing of credited adaptations. Separate sales require permission. The UI package ships a CSS companion and supports your own authorized artwork. [MIT](LICENSE) covers the original software and documentation. See [notices](NOTICE.md), [contributing](CONTRIBUTING.md) and [security reports via public Issues](SECURITY.md).

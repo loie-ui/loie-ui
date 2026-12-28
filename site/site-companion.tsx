@@ -229,17 +229,22 @@ function useCornerSpace(stage: HTMLElement | null, route: string) {
     }
     intro?.addEventListener('animationend', settled)
     intro?.addEventListener('animationcancel', settled)
-    const demo = stage.querySelector('.welcome-actor, .welcome-film')
-    // The demo has its own local actor. Do not play two performances together.
+    // On short screens both demos can intersect. Keep the corner clear until both leave.
+    const demos = stage.querySelectorAll('.welcome-actor, .welcome-film, .reel-stage')
+    const visibleDemos = new Set<Element>()
     const observer =
-      demo && typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(([entry]) => {
-            inDemo = entry.isIntersecting
+      demos.length && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) visibleDemos.add(entry.target)
+              else visibleDemos.delete(entry.target)
+            }
+            inDemo = visibleDemos.size > 0
             setCovered(inDemo)
             schedule()
           })
         : null
-    if (demo) observer?.observe(demo)
+    demos.forEach((demo) => observer?.observe(demo))
     const size = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule)
     size?.observe(panel)
     if (intro) size?.observe(intro)

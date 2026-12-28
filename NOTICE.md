@@ -1,6 +1,6 @@
 # Loie UI
 
-[MIT](LICENSE) 适用于本仓库的自有软件及配套说明。小白瓷日夜立绘、两种造型的演示图集和蝴蝶结标志用于 Loie UI 官网，独立于软件许可。组件安装包不附带这些美术文件。模板预览来自本项目界面。仓库不附带第三方角色立绘、外部动作、配音、宣传片或用户导入的角色包。外部素材与商标不随本许可授权。请按实际来源核对并保留署名。
+[MIT](LICENSE) 适用于本仓库的自有软件及配套说明。小白瓷日夜立绘、两种造型的演示图集和蝴蝶结标志用于 Loie UI 官网，独立于软件许可。组件安装包不附带这些美术文件。模板预览来自本项目界面。官网另有独立的桌宠录屏和视频预览图。仓库不附带第三方角色的独立立绘、动作图集、配音或用户导入的角色包。外部素材与商标不随本许可授权。请按实际来源核对并保留署名。
 
 The [MIT license](LICENSE) covers original software and documentation. The site includes Loie UI’s own logo, Xiaobaici portraits and reaction sheets. These works are outside the software license and are absent from the npm packages. Third-party art, packs, trademarks and voices are outside the software license.
 
@@ -8,6 +8,28 @@ The [MIT license](LICENSE) covers original software and documentation. The site 
 
 See the [Xiaobaici Artwork License](XIAOBAICI-LICENSE.md) and the [site inventory](scripts/site-art.json) for the covered artwork. The bow logo, trademarks and other characters have separate terms.
 
-依赖声明 / Dependency notices
+## Companions
+
+[11 位桌宠轮播 / Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [录屏文件清单 / Media inventory](scripts/site-reel.json)
+
+官网免费展示 Loie UI 的无声操作录屏。标准版与 Q 版各 88 秒。将原录屏裁为方形，按角色各剪取三段动作，重新编排并截取封面和章节缩略图。各段分别保留原作与改绘者的权利。软件 MIT 许可不授予角色、商标或录屏的商业使用权。第三方角色均为非官方同人，项目与相关公司及原作者无隶属或代言关系。
+
+Both silent editions are edits of Loie UI screen recordings, cropped to a square and cut into three gestures per character. The posters and thumbnails are frames from these edits. The films are shown on the free website. The software license grants no rights to third-party characters, brands or footage. All fan depictions are unofficial and unaffiliated.
+
+| 片段 / Time | 角色 / Character | 来源与使用范围 / Credits and terms |
+| --- | --- | --- |
+| 00:00–00:08 | 流萤 / Firefly | © miHoYo《崩坏：星穹铁道》 / Honkai: Star Rail · Loie UI 同人改绘 / fan art · [同人创作指引](https://www.bilibili.com/opus/1089707102255972370) |
+| 00:08–00:16 | 小白瓷 / Xiaobaici | Loie UI 原创 · [独立美术许可](XIAOBAICI-LICENSE.md)只覆盖其列明的作品。The license applies only to the listed artwork. |
+| 00:16–00:32、00:40–00:48 | 神里绫华、甘雨、雷电将军 / Ayaka, Ganyu, Raiden Shogun | © miHoYo《原神》 / Genshin Impact · Loie UI 同人改绘 / fan art · [同人创作指引](https://www.bilibili.com/opus/1054453993462300672) |
+| 00:32–00:40 | DeepSeek 鲸鱼女仆 / Whale maid | 鲸鱼娘原设 [上善无形](https://www.bilibili.com/opus/1231977657712771073) · 女仆二设 [ZipZipPipe](https://www.bilibili.com/opus/1247156596114456581) · Loie UI 改绘、录制和剪辑 / redraw, recording and edit · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| 00:48–01:28 | GPT、Gemini、Claude、Grok、GLM | AI 拟人参考 ZipZipPipe 的[《“亿万”身家的她们》](https://www.bilibili.com/video/BV1bARXBYEZz/)与[《大 AI 和小 AI 们》](https://www.bilibili.com/video/BV1tE9XBbErS/) · Loie UI 同人改绘 / fan art inspired by ZipZipPipe |
+
+DeepSeek 对应片段、改绘和缩略图仅限非商业使用。分享或改编时保留署名及许可链接，注明变更，改编按相同方式共享。[完整署名和变更记录](https://github.com/loie-ui/loie-ui-packs/blob/main/CREDITS.md#deepseek)。The DeepSeek segment and its adapted art and thumbnail are noncommercial. Credit both artists, link the license, indicate changes and share adaptations alike. No other character is included in this grant.
+
+观看视频不会安装角色包。实际可下载范围与条款见[角色包仓库](https://github.com/loie-ui/loie-ui-packs#licenses)。如有侵权，请[联系核实或删除](https://github.com/loie-ui/loie-ui/issues/new)，请注明角色、时间位置和公开来源，勿提交私密信息。For a rights or removal request, include the character, timecode and public source. Please omit personal information.
+
+[GitHub Invertocat](https://brand.github.com/foundations/logo) 由 GitHub 提供，仅标识项目仓库链接。The GitHub mark identifies a link to the project repository.
+
+## 依赖声明 / Dependency notices
 
 [React](packages/ui/NOTICE.md) · [Themes](packages/themes/NOTICE.md) · [Markdown](packages/markdown/NOTICE.md) · [Charts](packages/charts/NOTICE.md) · [Characters](packages/characters/NOTICE.md) · [Wardrobe](packages/wardrobe/NOTICE.md)

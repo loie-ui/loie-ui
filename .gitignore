@@ -70,3 +70,12 @@ site/public/templates/
 !/site/public/loie-motion/classic-lift.webp
 !/site/public/loie-motion/classic-tug.webp
 !/site/public/loie-motion/classic-peek.webp
+/site/public/companion-reel/*
+!/site/public/companion-reel/classic-v1.mp4
+!/site/public/companion-reel/classic-v1.webm
+!/site/public/companion-reel/classic-poster-v1.webp
+!/site/public/companion-reel/classic-chapters-v1.webp
+!/site/public/companion-reel/chibi-v1.mp4
+!/site/public/companion-reel/chibi-v1.webm
+!/site/public/companion-reel/chibi-poster-v1.webp
+!/site/public/companion-reel/chibi-chapters-v1.webp

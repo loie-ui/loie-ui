@@ -109,6 +109,10 @@ export default function Pets() {
           'Spark follows your colors. Tap to say hello or select Float to drag Spark into a corner.',
         )}
       </p>
+      <a className="pet-film-link" href="#/welcome/companions">
+        {t('看 11 位桌宠的标准版和 Q 版演示', 'Watch 11 companions in Classic and Chibi styles')}
+        <span aria-hidden="true"> · 01:28 →</span>
+      </a>
       <section className="pet-stage" data-style={shape}>
         <div className="beta-player">
           <div className="pet-stage-head">

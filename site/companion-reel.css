@@ -1,0 +1,385 @@
+/* Meet the cast without loading either video during the first page view. */
+.welcome .reel-link {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-start: clamp(15px, 2.8svh, 32px);
+  color: var(--welcome-ink);
+  text-decoration: none;
+  font-weight: 630;
+  font-size: 15px;
+}
+.reel-faces {
+  display: flex;
+  padding-inline-end: 4px;
+}
+.reel-faces i {
+  width: 34px;
+  aspect-ratio: 1;
+  margin-inline-start: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--welcome-paper);
+  background-size: 1100% 100%;
+  background-origin: padding-box;
+  background-repeat: no-repeat;
+  background-color: var(--welcome-air);
+}
+.reel-faces i:first-child {
+  margin-inline-start: 0;
+}
+.reel-length,
+.reel-caption small {
+  font:
+    550 13px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.035em;
+  color: var(--welcome-mute);
+}
+.reel-link > svg,
+.welcome .reel-link:hover {
+  color: var(--welcome-tone);
+}
+
+.companion-reel {
+  color: var(--welcome-ink);
+  padding: clamp(48px, 7svh, 94px) var(--welcome-pad);
+  background:
+    radial-gradient(
+      ellipse 54% 96% at 8% 50%,
+      color-mix(in srgb, var(--welcome-air) 28%, transparent),
+      transparent
+    ),
+    linear-gradient(35deg, transparent 44%, color-mix(in srgb, var(--welcome-flow) 6%, transparent));
+}
+.reel-layout {
+  max-width: 1152px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: clamp(36px, 6cqw, 102px);
+  row-gap: clamp(20px, 2.2cqw, 34px);
+}
+.reel-heading {
+  align-self: end;
+}
+.welcome .reel-heading h2 {
+  font-size: clamp(32px, 3.35cqw, 52px);
+  margin-block: 12px 14px;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.reel-heading h2:focus {
+  outline: none;
+}
+.reel-heading p,
+.reel-notes p,
+.reel-stage p {
+  color: var(--welcome-mute);
+  margin: 0;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.reel-stage {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: min(100%, 512px);
+  justify-self: center;
+}
+.reel-layout:has(details[open]) .reel-stage {
+  align-self: start;
+}
+.reel-screen {
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+  border-radius: clamp(18px, 2.2cqw, 32px);
+  background: color-mix(in srgb, var(--welcome-air) 30%, var(--welcome-paper));
+  overflow: hidden;
+}
+.reel-screen video {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.welcome .reel-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(transparent 65%, rgba(19, 29, 49, 0.24));
+}
+.reel-start span {
+  margin-block-end: 6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #142039;
+  color: #fff;
+  font:
+    620 16px/1.4 system-ui,
+    sans-serif;
+  padding: 14px 24px;
+  border-radius: 99px;
+}
+.reel-caption,
+.reel-caption strong,
+.reel-caption [role='group'],
+.reel-notes,
+.reel-notes > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reel-caption {
+  margin-block-start: 16px;
+  justify-content: space-between;
+}
+.reel-caption strong {
+  font-size: clamp(16px, 1.4cqw, 21px);
+  line-height: 1.4;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.reel-caption [role='group'] {
+  gap: 0;
+  padding: 3px;
+  border-radius: 99px;
+  flex: none;
+  background: color-mix(in srgb, var(--welcome-ink) 7%, var(--welcome-paper));
+}
+.welcome .reel-caption button {
+  color: var(--welcome-mute);
+  font:
+    570 14px/1.2 system-ui,
+    sans-serif;
+  min-height: 42px;
+  min-width: 64px;
+  white-space: nowrap;
+  padding-inline: 16px;
+  border-radius: 99px;
+}
+.welcome .reel-caption button[aria-pressed='true'] {
+  color: var(--welcome-paper);
+  background: var(--welcome-ink);
+}
+.reel-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.45cqw, 22px) 8px;
+  margin-inline: -10px;
+}
+.reel-index button {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  color: var(--welcome-ink);
+  font:
+    550 clamp(13px, 1.12cqw, 16px)/1.35 system-ui,
+    sans-serif;
+  border-radius: 12px;
+}
+.reel-index button[aria-current],
+.reel-index button:hover {
+  color: var(--welcome-tone);
+}
+.reel-index button[aria-current] {
+  font-weight: 760;
+}
+.reel-face {
+  display: grid;
+  place-items: center;
+  width: min(90%, clamp(54px, 5.1cqw, 76px));
+  aspect-ratio: 1;
+  background-color: var(--welcome-paper);
+  background-size: 1100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  outline: 1px solid var(--welcome-hairline);
+  outline-offset: -1px;
+}
+.reel-restart .reel-face {
+  color: var(--welcome-tone);
+  background: color-mix(in srgb, var(--welcome-flow) 8%, var(--welcome-paper));
+}
+.reel-index [aria-current] .reel-face {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.reel-notes {
+  align-self: start;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block-start: 16px;
+  border-top: 1px solid var(--welcome-hairline);
+  color: var(--welcome-mute);
+  font-size: 14px;
+}
+.reel-notes summary {
+  cursor: pointer;
+  line-height: 2.8;
+  font-weight: 550;
+}
+.reel-notes a {
+  color: var(--welcome-tone);
+  text-underline-offset: 3px;
+}
+.reel-notes > a {
+  gap: 5px;
+  min-height: 40px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.reel-notes a:hover {
+  text-decoration: underline;
+}
+.reel-notes p {
+  margin-block: 8px 12px;
+}
+.welcome :is(.reel-link, .companion-reel button, .reel-notes summary, .reel-notes a):focus-visible {
+  outline: 2px solid var(--welcome-tone);
+  outline-offset: 4px;
+}
+.welcome .reel-screen :is(video, button):focus-visible {
+  outline: 3px solid #235b9a;
+  outline-offset: -5px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .reel-start span,
+  .reel-face,
+  .reel-faces i {
+    transition: transform 200ms ease-out;
+  }
+  .reel-start:hover span,
+  .reel-index button:hover .reel-face {
+    transform: translateY(-3px);
+  }
+  .reel-link:hover .reel-faces i:nth-child(2) {
+    transform: translateY(-4px);
+  }
+}
+@container homepage (max-width:940px) {
+  .reel-layout {
+    column-gap: 28px;
+    row-gap: 18px;
+  }
+  .reel-index {
+    margin-inline: 0;
+  }
+  .reel-caption small {
+    display: none;
+  }
+  .welcome .reel-caption button {
+    padding-inline: 12px;
+  }
+  .reel-notes {
+    gap: 0 12px;
+    padding-block-start: 10px;
+  }
+}
+@container homepage (max-width:780px) {
+  .welcome .reel-link {
+    margin: 8px auto 0;
+    font-size: 14px;
+  }
+  .reel-faces i {
+    width: 30px;
+  }
+  .reel-layout {
+    max-width: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+  .reel-heading {
+    text-align: center;
+  }
+  .reel-heading .welcome-kicker {
+    justify-content: center;
+  }
+  .welcome .reel-heading h2 {
+    margin-block: 9px 8px;
+    font-size: clamp(26px, 6.5cqw, 36px);
+  }
+  .reel-heading p {
+    font-size: 14px;
+    text-wrap: balance;
+  }
+  .reel-stage {
+    grid-row: 2;
+    width: min(100%, 410px);
+  }
+  .reel-screen {
+    width: min(100%, max(244px, 42svh));
+    margin-inline: auto;
+  }
+  .reel-caption {
+    margin-block-start: 10px;
+  }
+  .reel-caption small {
+    display: inline;
+  }
+  .reel-index {
+    gap: 14px 4px;
+  }
+  .reel-index button {
+    font-size: clamp(12px, 3.2cqw, 14px);
+    gap: 7px;
+  }
+  .reel-face {
+    width: min(88%, clamp(47px, 13.7cqw, 66px));
+  }
+  .companion-reel {
+    padding-block: 32px;
+  }
+}
+@container homepage (max-width:385px) {
+  .reel-caption small {
+    display: none;
+  }
+  .reel-length {
+    font-size: 12px;
+  }
+  .reel-index button {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+  }
+  .welcome .reel-caption button {
+    padding-inline: 11px;
+  }
+}
+
+@container homepage (max-width: 360px) {
+  .reel-length {
+    display: none;
+  }
+}
+/* Leave an unobstructed corner for the half-body companion on short phones. */
+@media (max-height: 675px) {
+  @container homepage (max-width: 780px) {
+    .welcome .reel-link {
+      margin-inline-start: 0;
+      max-width: calc(100% - 104px);
+      text-align: start;
+      text-wrap: balance;
+    }
+    .reel-faces,
+    .reel-length {
+      display: none;
+    }
+    .reel-link > svg {
+      flex: none;
+    }
+  }
+}

@@ -63,6 +63,7 @@ import '../packages/ui/src/companion/companion.css'
 import './polish.css'
 import './loie.css'
 import './welcome.css'
+import { RepositoryLink } from './repository-link'
 
 const Docs = lazy(() => import('./docs'))
 // Keep existing bookmarks and local drafts usable without a public navigation item.
@@ -118,6 +119,7 @@ const useRoute = () => {
     return () => window.removeEventListener('hashchange', onChange)
   }, [route])
   const [section, name] = route.split('/')
+  if (section === 'welcome' && name === 'companions') return [section, name]
   return section === 'home' || section === 'workbench' || Object.hasOwn(labels, section)
     ? [section, name]
     : ['welcome']
@@ -270,6 +272,7 @@ function Header({
           />
           <Icon name="down" size={13} />
         </div>
+        <RepositoryLink />
       </div>
     </header>
   )
@@ -677,6 +680,7 @@ function Shell() {
       <div className="site-stage" ref={setStage}>
         {route === 'welcome' ? (
           <Welcome
+            linked={name === 'companions'}
             setTheme={(theme) => update({ theme })}
             openPacks={openPacks}
             look={look}

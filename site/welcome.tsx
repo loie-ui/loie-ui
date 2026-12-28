@@ -9,6 +9,7 @@ import {
   useTheme,
   type ThemeName,
 } from '@loie-ui/react'
+import { CompanionReel, ReelLink } from './companion-reel'
 import type { WardrobeLook } from '@loie-ui/wardrobe'
 import { Showcase, QuickTour } from './showcase'
 
@@ -270,11 +271,13 @@ function Portrait() {
 }
 
 export function Welcome({
+  linked,
   setTheme,
   openPacks,
   look,
   covered,
 }: {
+  linked: boolean
   setTheme: ChangeTheme
   openPacks: () => void
   look: WardrobeLook
@@ -332,10 +335,12 @@ export function Welcome({
             </button>
           </div>
           <Colors setTheme={setTheme} />
+          <ReelLink />
         </div>
         <Portrait />
       </section>
       <Showcase section={demo} openPacks={openPacks} look={look} covered={covered} />
+      <CompanionReel covered={covered} linked={linked} />
       <QuickTour openPacks={openPacks} />
       <footer className="welcome-footer">
         <a href="#/components">{t('组件文档', 'Components')}</a>
