@@ -69,6 +69,23 @@ try {
           [],
         )
       await page.locator('.welcome-watch').click()
+      // The password pose can start mid-scroll. Clicking the style switch at
+      // that point can make Playwright scroll the actor out of view and pause it.
+      // Observe the landing position without scrolling or refocusing the field.
+      await page.waitForFunction(() => {
+        const panel = document.querySelector('.welcome-live')?.getBoundingClientRect()
+        const actor = document.querySelector('.welcome-actor')?.getBoundingClientRect()
+        const field = document.querySelector('.live-secret input')
+        if (!panel || !actor || !field) return false
+        const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+        return (
+          (Math.abs(panel.top) <= 1 || atEnd) &&
+          actor.bottom > 0 &&
+          actor.top < innerHeight &&
+          field.getBoundingClientRect().bottom <= innerHeight &&
+          document.activeElement === field
+        )
+      })
       await waitForClip('password')
       assert.ok(
         await password.evaluate(
@@ -80,6 +97,7 @@ try {
         await style.last().click()
         await actor.locator('.au-ca[data-variant="chibi"]').waitFor({ state: 'attached' })
         await password.click()
+        assert.ok(await password.evaluate((el) => document.activeElement === el))
         await waitForClip('password')
       }
       assert.equal(await actor.getAttribute('data-variant'), variant)
