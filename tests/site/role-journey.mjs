@@ -142,6 +142,7 @@ export async function checkRoles(page, site, report, folder) {
   await shot('hero-deepseek')
   assert.equal(await draft.inputValue(), '周六一起去看海')
   pass('actual role switch with password feedback and unchanged draft')
+  const beforeGallery = report.requests.length
   await all.click()
   await page.locator('.cast-picker').waitFor()
   assert.equal(await page.locator('.cast-pick').count(), 25)
@@ -152,6 +153,10 @@ export async function checkRoles(page, site, report, folder) {
   assert.equal(await page.locator('.cast-pick').count(), 2)
   await page.locator('.cast-search input').fill('')
   await page.locator('.cast-style button').last().click()
+  const stills = report.requests
+    .slice(beforeGallery)
+    .filter((n) => /^cast\/.+-(?:classic|chibi)\.png$/.test(n))
+  assert.deepEqual(stills, [], 'Opening both styles should not fetch full sized portraits')
   await page.locator('.cast-pick[data-id="ayaka-jk"]').click()
   await ready(
     roster.find((r) => r.id === 'ayaka-jk'),

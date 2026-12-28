@@ -108,7 +108,10 @@ for (const role of roster) {
     for (const variant of ['classic', 'chibi'])
       for (const key of common) expectedCast.push(name + variant + '-' + key + '.png')
 }
-assert.equal(expectedCast.length, 520)
+for (const source of ['xiaobaici', 'visitor'])
+  for (const variant of ['classic', 'chibi'])
+    expectedCast.push('cast/' + source + '-sheet-' + variant + '.webp')
+assert.equal(expectedCast.length, 524)
 const reels = JSON.parse(await readFile('scripts/site-reel.json', 'utf8'))
 const expectedReel = ['classic', 'chibi'].flatMap((edition) =>
   ['-v1.mp4', '-v1.webm', '-poster-v1.webp', '-chapters-v1.webp'].map(

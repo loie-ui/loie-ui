@@ -135,6 +135,39 @@ function matches(r: Role, group: string, term: string) {
     .every((word) => pool.includes(word))
 }
 
+// A grid of full PNGs can queue dozens of requests before an idle sheet.
+// Keep the thumbnail index stable through searches, filters and translations.
+const positions = new Map(roles.slice(1).map((role, index) => [role.id, index]))
+function PreviewFace({ role, style }: { role: Role; style: 'classic' | 'chibi' }) {
+  const cell = positions.get(role.id)
+  const first = cell === undefined
+  const src = './cast/' + (first ? 'xiaobaici-sheet-' : 'visitor-sheet-') + style + '.webp'
+  const position = first
+    ? undefined
+    : {
+        width: '600%',
+        height: '400%',
+        left: -100 * (cell % 6) + '%',
+        top: -100 * Math.floor(cell / 6) + '%',
+      }
+  return (
+    <span className="cast-face" aria-hidden="true">
+      <span className="cast-cell">
+        <img
+          src={src}
+          alt=""
+          width={first ? 320 : 1920}
+          height={first ? 320 : 1280}
+          style={position}
+          fetchPriority="low"
+          decoding="async"
+          draggable={false}
+        />
+      </span>
+    </span>
+  )
+}
+
 export function CastPicker({ close, install }: { close: () => void; install: () => void }) {
   const { selected, choose, changeStyle, style: currentStyle, fixed, off } = useCast()
   const [style, pickStyle] = useState(currentStyle)
@@ -214,16 +247,7 @@ export function CastPicker({ close, install }: { close: () => void; install: () 
                 }}
                 style={{ '--cast-tone': role.manifest.appearance.light.soft } as CSSProperties}
               >
-                <span className="cast-face">
-                  <img
-                    src={'./cast/' + role.id + '-' + style + '.png'}
-                    alt=""
-                    width="384"
-                    height="384"
-                    loading="lazy"
-                    draggable={false}
-                  />
-                </span>
+                <PreviewFace role={role} style={style} />
                 <span className="cast-name">{label}</span>
                 <span className="cast-hint" title={role.hint[Number(en)]}>
                   {role.hint[Number(en)]}

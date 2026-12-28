@@ -518,5 +518,9 @@
   "cast/minimax-hero.webp": "923d947a6c3a91cb4d7eb60f47e5d5284739cd4cf327f8ede6e1b3ff96fd448a",
   "cast/minimax-classic.png": "cf250b25e8c5f2d83a61281848544293849dbabcbe655efdc8e7a95ba0dd65a1",
   "cast/minimax-avatar.webp": "25b925412ebfd7003cfeb19a5790692fd5031ee42e95b8d813a63729e3d2e685",
-  "cast/minimax-chibi.png": "edbf7a33cda7dd3eff260567dbc0ddd60d6fc4bda55ae950e121260f2207a88e"
+  "cast/minimax-chibi.png": "edbf7a33cda7dd3eff260567dbc0ddd60d6fc4bda55ae950e121260f2207a88e",
+  "cast/xiaobaici-sheet-classic.webp": "d9d69215c5bdd13a1d80a361ddca1386bf92b9afb4e6460eb130207139f224a9",
+  "cast/visitor-sheet-classic.webp": "1bf467f4092a861927837ff17ed0a3ce8be125878dbb4201846b25f717160e4c",
+  "cast/xiaobaici-sheet-chibi.webp": "8ec87380740ff12a0c4af79c2194fa731ad85e29fe46a0a68d0c4b619b961a95",
+  "cast/visitor-sheet-chibi.webp": "18b8950efc932c8b42bf844f65c46742309d0065098270bddf23be4e97e7e51a"
 }

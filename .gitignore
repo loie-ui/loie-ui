@@ -567,6 +567,8 @@ site/public/templates/
 !/site/public/cast/venti-chibi.png
 !/site/public/cast/venti-classic.png
 !/site/public/cast/venti-hero.webp
+!/site/public/cast/visitor-sheet-chibi.webp
+!/site/public/cast/visitor-sheet-classic.webp
 !/site/public/cast/xiaobaici-avatar.webp
 !/site/public/cast/xiaobaici-chibi-copied.png
 !/site/public/cast/xiaobaici-chibi-disabled.png
@@ -609,6 +611,8 @@ site/public/templates/
 !/site/public/cast/xiaobaici-classic-warning.png
 !/site/public/cast/xiaobaici-classic.png
 !/site/public/cast/xiaobaici-hero.webp
+!/site/public/cast/xiaobaici-sheet-chibi.webp
+!/site/public/cast/xiaobaici-sheet-classic.webp
 !/site/public/cast/zhongli-avatar.webp
 !/site/public/cast/zhongli-chibi.png
 !/site/public/cast/zhongli-classic.png
