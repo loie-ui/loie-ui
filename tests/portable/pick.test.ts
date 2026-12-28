@@ -31,6 +31,7 @@ function sample(
   radiusPx = 10,
   license:
     | 'private-preview'
+    | 'MIT'
     | 'CC0-1.0'
     | 'CC-BY-4.0'
     | 'CC-BY-NC-SA-4.0'
@@ -190,8 +191,16 @@ it('checks a data-only sibling repository, including an empty Git checkout', () 
   writeFileSync(join(payloads, 'extra.txt'), 'extra')
   reject('CONTENTS', '--check-catalog', repo)
   rmSync(join(payloads), { recursive: true })
-  // The first public repository is empty. Exercise both permitted labels with
-  // synthetic bytes, without granting any rights to the private gallery.
+  // A source palette is software data. It never belongs in the NC directory.
+  const palette = sample('studio', 'sea', ['海蓝', 'Ocean'], 10, 'MIT')
+  mkdirSync(payloads)
+  update([palette.entry])
+  save([{ ...credit, key: palette.entry.key, fingerprint: palette.entry.fingerprint, license: 'MIT' }])
+  writeFileSync(join(payloads, palette.entry.fingerprint + '.aur'), palette.data)
+  expect(success('--check-catalog', repo)).toMatchObject({ entries: 1, published: false })
+  reject('LICENSE', '--check-noncommercial', repo)
+  rmSync(payloads, { recursive: true })
+  // Exercise the other permitted declarations with synthetic material.
   const free = sample('studio', 'plain', ['底色', 'Plain'], 10, 'CC0-1.0')
   const freeCredit = {
     ...credit,

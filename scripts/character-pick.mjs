@@ -396,7 +396,8 @@ async function checkCatalog(value, noncommercial = false) {
     // A separate directory prevents accidental inclusion of NC art in the default set.
     const allow = noncommercial
       ? manifest.license === 'CC-BY-NC-SA-4.0'
-      : ['CC0-1.0', 'CC-BY-4.0'].includes(manifest.license) ||
+      : (manifest.license === 'MIT' && !entry.hasPet) ||
+        ['CC0-1.0', 'CC-BY-4.0'].includes(manifest.license) ||
         (manifest.license === 'LicenseRef-Loie-Art-1.0' && firstPartyArt.has(entry.fingerprint))
     check(allow, 'LICENSE')
     const record = credits.works.find((item) => item?.fingerprint === entry.fingerprint)

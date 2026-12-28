@@ -273,9 +273,20 @@ describe('v1 portable character bytes', () => {
     expect(() => decodeCharacterPack(bad)).not.toThrow(/private-data-token/)
   })
 
+  it('does not let a software license cover portraits or additional capabilities', () => {
+    const image = illustrated()
+    image.manifest.license = 'MIT'
+    rejects(() => encode(image), 'FIELDS')
+    const unknown = sample()
+    unknown.manifest.license = 'MIT'
+    unknown.manifest.optional = ['sprinkle.v1']
+    rejects(() => encode(unknown), 'FIELDS')
+  })
+
   it('round-trips each closed license declaration and author without adding a new schema field', () => {
     for (const license of [
       'private-preview',
+      'MIT',
       'CC0-1.0',
       'CC-BY-4.0',
       'CC-BY-NC-SA-4.0',

@@ -27,7 +27,8 @@ export interface CharacterManifest {
   /** Display names in Chinese and English, in that order. */
   name: [string, string]
   author: string
-  license: 'private-preview' | 'CC0-1.0' | 'CC-BY-4.0' | 'CC-BY-NC-SA-4.0' | 'LicenseRef-Loie-Art-1.0'
+  license:
+    'private-preview' | 'MIT' | 'CC0-1.0' | 'CC-BY-4.0' | 'CC-BY-NC-SA-4.0' | 'LicenseRef-Loie-Art-1.0'
   required: string[]
   optional: string[]
   appearance: {

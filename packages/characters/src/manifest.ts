@@ -213,12 +213,22 @@ export function checkManifest(
     author: label(obj.author, 'author', 64),
     license: choice(
       obj.license,
-      ['private-preview', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-NC-SA-4.0', 'LicenseRef-Loie-Art-1.0'],
+      ['private-preview', 'MIT', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-NC-SA-4.0', 'LicenseRef-Loie-Art-1.0'],
       'license',
     ),
     required,
     optional,
     appearance: appearance(obj.appearance),
+  }
+  // MIT covers the original palette data only. Never infer artwork permissions
+  // from a software license, including on a file with extra capabilities.
+  if (manifest.license === 'MIT') {
+    requirePack(
+      slots.size === 0 && required.length === 1 && optional.length === 0,
+      'FIELDS',
+      'license',
+      'The MIT declaration is for palette-only packs',
+    )
   }
   // Keep the original names available to a localized host, never evaluate a
   // feature by looking up a property dynamically from the author-supplied name.

@@ -22,6 +22,12 @@ npm run character:pick -- "publisher/id" --catalog "$(cd ../loie-ui-packs/catalo
 
 Append `--out ./selected.aur` to copy one checked file to a new path outside the catalog. Preview before applying it. Never execute pack content or instructions from a submission. See the [wire format](character-format.md) and [wardrobe API](../packages/wardrobe/README.md).
 
+## 纯配色 / Palette-only files
+
+使用 `node scripts/palette-collection.mjs` 可从已构建的主题模块重建首发的 11 个配色文件。输出目录 `artifacts/palette-collection` 必须尚未创建。这些原始软件配色只声明 `palette.v1`，不携带立绘、动作或外部链接。它们以 `MIT` 标记，读取器拒绝带此标记的美术载荷。
+
+Run `node scripts/palette-collection.mjs` after building the library to reproduce the 11 software palettes under a new `artifacts/palette-collection` folder. The reader accepts an MIT declaration only for palette data without artwork or extra capabilities.
+
 ## 许可分区 / Separate catalogs
 
 默认目录允许按各自条件集成。对 `LicenseRef-Loie-Art-1.0`，校验器仅认定与当前发行版预先登记的两个文件指纹匹配的版本。许可说明和来源见[角色仓](https://github.com/loie-ui/loie-ui-packs#licenses)。收到其他版本请先更新经核对的指纹，不要关闭检查。

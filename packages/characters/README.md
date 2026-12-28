@@ -10,6 +10,10 @@ Optional, dependency-free tools for reading and managing character packs. The co
 npm install @loie-ui/characters@1.0.0
 ```
 
+The `MIT` value is reserved for software palettes with only the `palette.v1` capability and no artwork. It never licenses character images or motion. Older readers may reject unfamiliar license values.
+
+`MIT` 仅用于只声明 `palette.v1`、无附加能力和人物资源的软件配色文件。若旧版本提示未识别许可，请升级读取器，不要给文件重新贴标签。
+
 ## 输入与信任范围 / Inputs and trust boundaries
 
 - `.aur` 是只携带受限清单和像素的单文件。导入时拿到的是字节。应用负责选择文件、确认、显示与恢复。
