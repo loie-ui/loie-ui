@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.mp4 binary
 *.webm binary
+*.gif binary
 *.webp binary
 *.png binary
 *.aur binary

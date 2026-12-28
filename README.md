@@ -2,45 +2,23 @@
 
 **不做千篇一律，做你自己喜欢的组件库。**
 
-[在线体验](https://loie-ui.github.io/loie-ui/) · [11 位桌宠轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [English](README.en.md) · [组件索引](packages/ui/ai/llms.txt) · [图表](packages/charts/README.md) · [模板清单](site/template-index.ts) · [接入 Skill](skills/loie-ui/SKILL.md) · [版本说明](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
+[在线体验](https://loie-ui.github.io/loie-ui/) · [组件文档](https://loie-ui.github.io/loie-ui/#/components) · [应用模板](https://loie-ui.github.io/loie-ui/#/templates) · [角色包](https://github.com/loie-ui/loie-ui-packs) · [11 位桌宠轮播](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [English](README.en.md)
 
-用 React 和 TypeScript 搭建多语言应用。124 个基础组件负责表格、表单、弹窗、快捷键和 AI 对话。外观可以单独换，页面状态留在应用里。12 套应用模板可直接试用，另有 8 个可选的 Apache ECharts 图表组件。
+Loie UI 是一套面向开发者和 AI 编码助手的 React 组件库。用同一套表格、表单和对话组件搭页面，换个角色包就能换配色和桌宠。切换外观时，写到一半的草稿和勾选的任务还在。
+
+<a href="https://loie-ui.github.io/loie-ui/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/reactions-zh-CN.webp">
+  <img alt="小白瓷在密码框聚焦时捂眼、空提交时提醒，添加成功后庆祝，随后切换为标准版" src="docs/previews/reactions-zh-CN.gif" width="100%">
+</picture></a>
+
+在[官网](https://loie-ui.github.io/loie-ui/)点「试试桌宠联动」。聚焦只读密码框，小白瓷会捂眼。空着提交，她会提醒你。写下一条安排再添加，她就会庆祝。
 
 ## 快速安装
 
+已有 React 18.2 或 19 项目时，先安装组件和主题两个包。
+
 ```sh
 npm install @loie-ui/react@1.0.0 @loie-ui/themes@1.0.0
-```
-
-[角色包来源、使用条件和移除申请](https://github.com/loie-ui/loie-ui-packs#licenses)与代码许可分开。
-
-## 在本机试用
-
-克隆仓库后，可在本地构建组件和文档。使用 Node.js 22.12 或更新的兼容版本。
-
-```sh
-npm ci
-npm run build
-npm run preview:offline
-npm run pack:local
-```
-
-打开 `artifacts/preview/index.html`。右下角的小白瓷使用标准版半身动作。点击打招呼，拖动可换边，点减号收起，点蝴蝶结唤回。进入联动区时，角落桌宠先让位。
-
-点「试试桌宠联动」。聚焦演示密码框，小白瓷会捂眼。试着空提交一次，再写一条灵感并添加。切换配色时草稿仍然保留。也可以运行 `npm run dev`。从模板中选择提示词实验室、项目看板、日程、素材库或模型用量分析，下载源文件和样式。模板的模型响应与数据均为本地演示。
-
-## 接入已有工程
-
-在 React 18.2 或 19 应用里使用同一版本的包。
-
-```sh
-npm install @loie-ui/themes@1.0.0 @loie-ui/react@1.0.0
-```
-
-将所需的 tgz 文件从 `artifacts/` 复制到已有的 React 18.2 或 19 工程里。先装主题和控件，再按需选择扩展。
-
-```sh
-npm install ./loie-ui-themes-1.0.0.tgz ./loie-ui-react-1.0.0.tgz
 ```
 
 ```tsx
@@ -57,14 +35,26 @@ export function App() {
 }
 ```
 
-| 包 | 用途 |
-| --- | --- |
-| [@loie-ui/react](packages/ui/README.md) | 交互、状态、可访问性、类型、图标和版本匹配的 AI 清单 |
-| [@loie-ui/themes](packages/themes/README.md) | 中性外观、配色、局部主题、明暗模式与样式 |
-| [@loie-ui/markdown](packages/markdown/README.md) | 增量 Markdown 和打字机回显 |
-| [@loie-ui/charts](packages/charts/README.md) | 8 种 ECharts 图表与 6 套风格 |
-| [@loie-ui/characters](packages/characters/README.md) | 独立读取和校验 .aur，安装、存储、回退 |
-| [@loie-ui/wardrobe](packages/wardrobe/README.md) | 预览和混搭外观，确认后才应用 |
+基础安装包含 124 个组件。要用图表、流式 Markdown 或角色包，按需引入对应的扩展。桌宠立绘和动作不随 npm 包下载。
+
+## 看看工单助手怎么工作
+
+在[工单助手](https://loie-ui.github.io/loie-ui/#/templates/copilot)中，先写一条草稿，再点「建议如何排查？」。回复逐段出现，引用和下一步选项跟在正文后。选择「帮我拟一份回复」，原来的草稿仍留在输入框。示例使用本地模拟数据，无需 API 密钥。
+
+<a href="https://loie-ui.github.io/loie-ui/#/templates/copilot"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/copilot-zh-CN.webp">
+  <img alt="工单助手逐步给出排查步骤和引用，用户选择拟写回复，输入框中的草稿保持不变" src="docs/previews/copilot-zh-CN.gif" width="100%">
+</picture></a>
+
+## 从实际页面开始
+
+点图片进入对应的模板。全部 [12 套应用模板](https://loie-ui.github.io/loie-ui/#/templates) 都提供源码和样式，也可以在模板页复制给 AI 的接入说明。
+
+| <a href="https://loie-ui.github.io/loie-ui/#/templates/kanban"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/template-previews/kanban-zh-CN-dark.webp"><img alt="项目看板" src="site/public/template-previews/kanban-zh-CN-light.webp" width="460"></picture></a><br>[项目看板](https://loie-ui.github.io/loie-ui/#/templates/kanban) | <a href="https://loie-ui.github.io/loie-ui/#/templates/analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/template-previews/analytics-zh-CN-dark.webp"><img alt="模型用量分析" src="site/public/template-previews/analytics-zh-CN-light.webp" width="460"></picture></a><br>[模型用量分析](https://loie-ui.github.io/loie-ui/#/templates/analytics) |
+| :---: | :---: |
+| <a href="https://loie-ui.github.io/loie-ui/#/templates/playground"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/template-previews/playground-zh-CN-dark.webp"><img alt="提示词实验室" src="site/public/template-previews/playground-zh-CN-light.webp" width="460"></picture></a><br>[提示词实验室](https://loie-ui.github.io/loie-ui/#/templates/playground) | <a href="https://loie-ui.github.io/loie-ui/#/templates/inventory"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/template-previews/inventory-zh-CN-dark.webp"><img alt="库存管理" src="site/public/template-previews/inventory-zh-CN-light.webp" width="460"></picture></a><br>[库存管理](https://loie-ui.github.io/loie-ui/#/templates/inventory) |
+
+[查看模板清单](site/template-index.ts) · [体验 8 种 ECharts 图表](https://loie-ui.github.io/loie-ui/#/charts) · [图表文档](packages/charts/README.md)
 
 ## 交给编码助手
 
@@ -76,9 +66,43 @@ export function App() {
 
 在已安装的 `@loie-ui/react/ai` 目录中，可以从 [角色选择](packages/ui/ai/examples/pack-switcher.tsx) 或 [流式问答和选项](packages/ui/ai/examples/stream-and-choose.tsx) 开始。找其他组件时先看 `context.json` 和对应的中文指南。对照原有业务测试输入、取消、重试和移动端触控。
 
+## 软件包与开发资料
+
+| 包 | 用途 |
+| --- | --- |
+| [@loie-ui/react](packages/ui/README.md) | 交互、状态、可访问性、类型、图标和版本匹配的 AI 清单 |
+| [@loie-ui/themes](packages/themes/README.md) | 中性外观、配色、局部主题、明暗模式与样式 |
+| [@loie-ui/markdown](packages/markdown/README.md) | 增量 Markdown 和打字机回显 |
+| [@loie-ui/charts](packages/charts/README.md) | 8 种 ECharts 图表与 6 套风格 |
+| [@loie-ui/characters](packages/characters/README.md) | 独立读取和校验 .aur，安装、存储、回退 |
+| [@loie-ui/wardrobe](packages/wardrobe/README.md) | 预览和混搭外观，确认后才应用 |
+
+[组件索引](packages/ui/ai/llms.txt) · [AI 开发指南](https://loie-ui.github.io/loie-ui/#/ai) · [版本说明](CHANGELOG.md) · [GitHub Pages](docs/github-pages.md)
+
+## 在本机试用
+
+克隆仓库后，可在本地构建组件和文档。使用 Node.js 22.12 或更新的兼容版本。
+
+```sh
+npm ci
+npm run build
+npm run preview:offline
+npm run pack:local
+```
+
+打开 `artifacts/preview/index.html`。右下角的小白瓷使用标准版半身动作。点击打招呼，拖动可换边，点减号收起，点蝴蝶结唤回。进入联动区时，角落桌宠先让位。
+
+也可以运行 `npm run dev`。从模板中选择提示词实验室、项目看板、日程、素材库或模型用量分析，下载源文件和样式。模板的模型响应与数据均为本地演示。
+
+如果要验证本地构建或离线安装，将 `artifacts/` 里的两个 TGZ 复制到目标项目，改用下面的命令。已经从 npm 安装的项目可跳过。
+
+```sh
+npm install ./loie-ui-themes-1.0.0.tgz ./loie-ui-react-1.0.0.tgz
+```
+
 ## 外观与作品
 
-官网展示 Loie UI 看板娘小白瓷，附标准版和 Q 版联动示例。另有 11 位桌宠的[录屏演示](https://loie-ui.github.io/loie-ui/#/welcome/companions)，每位 8 秒。点头像可直接跳转。视频中的角色不一定有可下载的角色包，详见[来源与使用范围](NOTICE.md#companions)。立绘与动作只随网站提供。应用安装组件包后，默认使用轻量的 CSS 桌宠。可在本机导入自己有权使用的 `.aur` 文件，或者先试暖阳、松林和蓝港三种配色。配套数据仓库名为 `loie-ui-packs`，见[查找与校验](docs/character-pick.md)。
+官网展示 Loie UI 看板娘小白瓷，附标准版和 Q 版联动示例。另有 11 位桌宠的[录屏演示](https://loie-ui.github.io/loie-ui/#/welcome/companions)，每位 8 秒。点头像可直接跳转。视频中的角色不一定有可下载的角色包，详见[来源与使用范围](NOTICE.md#companions)。两份小白瓷角色包可在[角色仓](https://github.com/loie-ui/loie-ui-packs)单独下载。应用安装组件包后，默认使用轻量的 CSS 桌宠。可在本机导入自己有权使用的 `.aur` 文件，或者先试暖阳、松林和蓝港三种配色。接入方式见[查找与校验](docs/character-pick.md)。
 
 ### 给自己生成离线试用页
 
@@ -90,4 +114,4 @@ npm run preview:personal -- "/path/to/companion.aur"
 
 打开 `artifacts/personal-previews/personal/index.html`，点「角色包」预览。工具会把原文件放进该页面，打开页面不会自动安装。再次生成时加 `--name my-second-look` 可保留上一份。个人预览独立于 `artifacts/preview` 和 `dist`。请勿将个人目录发布或部署。
 
-自有软件及配套使用文档采用 [MIT](LICENSE)。小白瓷可按[美术许可](XIAOBAICI-LICENSE.md)集成进收费产品或免费分享署名二创，单独售卖须另获许可。外部作品和依赖的范围见 [NOTICE](NOTICE.md)。[参与贡献](CONTRIBUTING.md) · [安全反馈（公开 Issue）](SECURITY.md)
+角色包的[来源、许可与移除申请](https://github.com/loie-ui/loie-ui-packs#licenses)按作品分别管理。自有软件及配套使用文档采用 [MIT](LICENSE)。小白瓷可按[美术许可](XIAOBAICI-LICENSE.md)集成进收费产品或免费分享署名二创，单独售卖须另获许可。外部作品和依赖的范围见 [NOTICE](NOTICE.md)。[参与贡献](CONTRIBUTING.md) · [安全反馈（公开 Issue）](SECURITY.md)

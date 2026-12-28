@@ -8,6 +8,12 @@ The [MIT license](LICENSE) covers original software and documentation. The site 
 
 See the [Xiaobaici Artwork License](XIAOBAICI-LICENSE.md) and the [site inventory](scripts/site-art.json) for the covered artwork. The bow logo, trademarks and other characters have separate terms.
 
+## README previews
+
+[README 动图与静态预览](docs/previews/)由 Loie UI 从运行中的公开示例录制。小白瓷使用站点内置动作，工单助手使用本地示例回复。模板截图来自[模板预览](site/public/template-previews/)。人物美术与标志的使用范围见上文，录屏不增加额外的素材授权。
+
+Loie UI recorded the README previews from the running examples. The planner features Xiaobaici with the website’s built-in animation sheets. The ticket copilot uses local sample replies. The separate artwork and brand terms above still apply.
+
 ## Companions
 
 [11 位桌宠轮播 / Companion reel](https://loie-ui.github.io/loie-ui/#/welcome/companions) · [录屏文件清单 / Media inventory](scripts/site-reel.json)
