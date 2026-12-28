@@ -82,7 +82,33 @@ try {
   } catch (error) {
     await page.screenshot({ path: join(folder, 'stop-' + stamp + '.jpg') }).catch(() => {})
     report.problem = error.message.slice(0, 500)
-    console.log('Stopped after', report.cases.at(-1), report.errors)
+    // Only non-sensitive layout and presentation state. Avoid field text,
+    // entire page dumps and request headers in public Actions output.
+    report.layout = await page
+      .evaluate(() => {
+        const box = (selector) => {
+          const r = document.querySelector(selector)?.getBoundingClientRect()
+          return r && [r.x, r.y, r.width, r.height].map(Math.round)
+        }
+        const dock = document.querySelector('.site-corner')
+        const buddy = dock?.querySelector('.site-buddy')
+        const clip = buddy?.querySelector('canvas')
+        return {
+          scrollY,
+          viewport: [innerWidth, innerHeight],
+          selected: document.querySelector('[data-cast][aria-pressed="true"]')?.getAttribute('data-cast'),
+          dockHidden: dock?.hidden,
+          visibility: buddy && getComputedStyle(buddy).visibility,
+          buddy: box('.site-buddy'),
+          actor: dock?.dataset.source,
+          variant: buddy?.dataset.variant,
+          sheet: clip && [clip.width, clip.height, clip.dataset.clip],
+          player: box('.switch-player'),
+          chooser: box('.cast-strip'),
+        }
+      })
+      .catch(() => null)
+    console.log('Stopped after', report.cases.at(-1), report.errors, report.layout)
     throw error
   }
 } finally {

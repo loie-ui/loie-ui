@@ -86,6 +86,16 @@ export async function checkRoles(page, site, report, folder) {
   }
   await page.goto(site)
   await hero.evaluate((image) => image.decode())
+  // Clicking a still-moving control can cause the browser driver to center
+  // it over the film. At that scroll position the companion must yield.
+  // Start this case at the settled hero and check the poster boundary below.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  await page.waitForFunction(() =>
+    document
+      .querySelector('.welcome-intro')
+      ?.getAnimations()
+      .every((a) => a.playState === 'finished'),
+  )
   await page.locator('.site-buddy canvas[data-clip=idle]').waitFor()
   assert.equal(await page.locator('.site-buddy').getAttribute('aria-label'), '小白瓷')
   assert.equal(await page.locator('meta[name="loie-catalog"]').getAttribute('content'), '1.1.0')
@@ -97,6 +107,11 @@ export async function checkRoles(page, site, report, folder) {
   await draft.fill('周六一起去看海')
   await top()
   await face('firefly-jk').click()
+  assert.equal(
+    await page.evaluate(() => window.scrollY),
+    0,
+    'The hero switch should leave the viewport at the top',
+  )
   await ready(roster.find((r) => r.id === 'firefly-jk'))
   await shot('hero-firefly')
   await page.evaluate(() => {
